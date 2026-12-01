@@ -1,9 +1,11 @@
+
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JOE FENIX METHOD // Metodo e Scienza • Protocolli Molecolari HAZR</title>
+<title>JOE FENIX METHOD // Motore Biochimico & Protocolli Molecolari HAZR</title>
 <style>
   :root { --bg:#0b0b0c; --card:#141417; --card2:#1b1b20; --border:#2b2b33; --accent:#ff5500; --gold:#e6b85c; --green:#5ce68a; --text:#ececec; --muted:#a5a5b0; }
   * { box-sizing:border-box; }
@@ -17,6 +19,7 @@
   h1 { font-size:25px; line-height:1.28; margin:0 0 14px; color:#fff; font-weight:800; }
   .sub { font-size:15px; line-height:1.6; color:var(--muted); margin:0 0 22px; }
 
+  /* BANNER DIAGNOSTICO DAL CALCOLATORE */
   .calc-banner { display:none; background:linear-gradient(135deg,#1d1712 0%,#12151c 100%); border:1px solid var(--gold); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin-bottom:22px; }
   .calc-banner-title { font-size:11px; font-weight:800; letter-spacing:1.2px; color:var(--gold); text-transform:uppercase; margin-bottom:6px; }
   .calc-metrics { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
@@ -25,17 +28,6 @@
 
   .rule-box { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:8px; padding:16px 18px; margin-bottom:26px; font-size:14px; line-height:1.6; }
   .rule-box strong { color:#fff; }
-
-  /* SEZIONE METODO E SCIENZA (MANIFESTO EFSA & CLEAN LABEL) */
-  .science-box { background:linear-gradient(180deg,#16161b 0%,#111115 100%); border:1px solid #353028; border-top:3px solid var(--gold); border-radius:10px; padding:22px; margin-bottom:28px; }
-  .science-title { font-size:19px; font-weight:800; color:#fff; margin:0 0 6px; }
-  .science-sub { font-size:13px; color:var(--gold); font-weight:700; margin:0 0 16px; }
-  .sci-block { background:#101014; border:1px solid #26262f; border-radius:8px; padding:15px 16px; margin-bottom:12px; font-size:13.5px; line-height:1.6; color:#dcdce6; }
-  .sci-block:last-child { margin-bottom:0; }
-  .sci-block h3 { margin:0 0 8px; font-size:14px; color:var(--gold); text-transform:uppercase; letter-spacing:0.6px; }
-  .sci-block ul { margin:8px 0 0; padding-left:18px; }
-  .sci-block li { margin-bottom:6px; }
-  .sci-block strong { color:#fff; }
 
   /* MOTORE BIOCHIMICO - 5 VETTORI */
   .engine-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:28px; }
@@ -60,7 +52,7 @@
   .prod-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px; margin-bottom:28px; }
   .prod-top { display:grid; grid-template-columns:190px 1fr; gap:22px; align-items:center; margin-bottom:20px; }
   @media(max-width:600px){ .prod-top { grid-template-columns:1fr; text-align:center; } }
-  .bottle-box { background:radial-gradient(circle at center,#26221c 0%,#101013 100%); border:1px solid #353028; border-radius:8px; padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:140px; }
+  .bottle-box { background:radial-gradient(circle at center,#26221c 0%,#101013 100%); border:1px solid #353028; border-radius:8px; padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
   .prod-tag { font-size:11px; font-weight:800; color:var(--gold); letter-spacing:1.2px; text-transform:uppercase; margin-bottom:6px; }
   .vec-matrix-pill { display:inline-block; background:rgba(230,184,92,0.12); border:1px solid rgba(230,184,92,0.4); color:var(--gold); font-size:11px; font-weight:800; padding:4px 9px; border-radius:4px; margin-bottom:10px; letter-spacing:0.6px; }
   .prod-name { font-size:22px; font-weight:800; color:#fff; margin:0 0 10px; }
@@ -91,11 +83,11 @@
   .lib-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px; margin-bottom:24px; }
   .books { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 12px; }
   @media(max-width:540px){ .books { grid-template-columns:1fr; } }
-  .btn-amz { display:block; background:#1f1f26; border:1px solid #3c3c48; color:#fff; padding:12px; border-radius:6px; text-align:center; text-decoration:none; font-size:12px; font-weight:800; }
-  .btn-amz:hover { border-color:var(--gold); color:var(--gold); }
-  .btn-amz-all { display:block; background:rgba(230,184,92,0.12); border:1px solid var(--gold); color:var(--gold); padding:12px; border-radius:6px; text-align:center; text-decoration:none; font-size:12px; font-weight:800; }
-  .btn-amz-all:hover { background:rgba(230,184,92,0.22); }
-  .footer { text-align:center; font-size:11px; color:#6e6e7a; letter-spacing:1.2px; margin-top:24px; }
+  .btn-amz { display:block; padding:13px; background:#1f1f25; color:#fff; border:1px solid #3a3a45; border-radius:6px; text-align:center; text-decoration:none; font-size:12px; font-weight:800; text-transform:uppercase; }
+  .btn-amz:hover { border-color:var(--accent); color:var(--accent); }
+  .btn-amz-all { display:block; padding:14px; border:1px solid var(--accent); color:#fff; border-radius:6px; text-align:center; text-decoration:none; font-size:13px; font-weight:800; text-transform:uppercase; }
+  .btn-amz-all:hover { background:var(--accent); }
+  .footer { text-align:center; font-size:11px; color:#666; margin-top:24px; }
 </style>
 </head>
 <body>
@@ -104,414 +96,371 @@
     <div class="brand">JOE FENIX METHOD // BUILD · PROTECT · FUEL</div>
     <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">EN / IT</button>
   </div>
-⚡ CALIBRAZIONE EPIGENETICA RILEVATA DAL CALCOLATORE JOE FENIX METHOD
-Il tuo profilo molecolare è stato pre-selezionato automaticamente in base ai tuoi parametri bio-elettrici:
 
-INGEGNERIA EPIGENETICA APPLICATA • LOTTI NUMERATI DI LABORATORIO
-HAZR è il processo bio-rigenerativo preciso di riattivazione della riprogrammazione epigenetica e ricarica mitocondriale che ti rende Never Better: ripolarizzazione cellulare a -70mV, zero stimolanti, zero dipendenze.
-Mentre l'analisi transazionale smantella i limiti psicologici dei copioni arcaici, il Protocollo HAZR opera sulla matrice cellulare attraverso 5 Vettori Molecolari calibrati sul tuo profilo neuro-endocrino.
-LA REGOLA D'ORO 90 + 4 (ZERO DIPENDENZE): Ogni protocollo lavora per 90 giorni ON sulla rigenerazione mitocondriale (-70mV) e prevede un 4° mese completamente OFF (zero flaconi, zero addebiti) per verificare sul campo che l'Adulto Biologico cammini in totale autonomia.
-METODO E SCIENZA • PROTOCOLLO CLINICO & REGOLATORIO
-JOE FENIX METHOD – HAZR PROTOCOL
-Bioenergetica Mitocondriale Clean Label • Conformità EFSA & Trasparenza Clinica
-1. Il Metodo in Breve: Rigore Bioenergetico
-Il Joe Fenix Method unisce forme molecolari ad alta biodisponibilità (Ubichinolo ridotto, Acetil-L-Carnitina, Niacinamide, PQQ Novel Food UE, Minerali Bisglicinati) in 5 formulazioni mirate, Caffeine-Free e prive di eccipienti chimici (zero biossido di titanio, zero magnesio stearato sintetico).
-• HAZR MAN (30 Stick-Pack – 1/die): Bioenergetica mitocondriale, microcircolo & tono-adattamento.
-• HAZR LADY (60 Cps HPMC 00 – 2/die): Bioenergetica mitocondriale & equilibrio neuro-ormonale.
-• HAZR APEX (30 Dosi polvere – 1/die): Bioenergetica pura & performance neuro-muscolare.
-• HAZR LONGEVITY 55+ (90 Cps HPMC 00 – 3/die): Supporto mitocondriale & neuroprotezione colinergica.
-• HAZR TEENS 14–22 (90 Cps HPMC 00 – 3/die): Energia cellulare & focus cognitivo senza stimolanti.
-2. Claim Salutistici Autorizzati (Reg. UE 432/2012 e Linee Guida Min. Salute)
-Ogni referenza HAZR utilizza dosaggi clinicamente validati che consentono di dichiarare in etichetta i seguenti benefici fisiologici ufficiali:
-• Energia Cellulare e Riduzione della Stanchezza (Tutta la linea): Magnesio e Niacina (Vitamina B3) contribuiscono al normale metabolismo energetico e alla riduzione della stanchezza e dell'affaticamento.
-• Funzione Cognitiva, Memoria e Sistema Nervoso (Tutta la linea): Zinco contribuisce alla normale funzione cognitiva; Magnesio e Niacina contribuiscono al normale funzionamento del sistema nervoso e alla normale funzione psicologica.
-• Difesa dallo Stress Ossidativo e Sintesi Proteica (Tutta la linea): Zinco contribuisce alla protezione delle cellule dallo stress ossidativo e alla normale sintesi proteica.
-• Performance Fisica e Funzione Muscolare (HAZR APEX e HAZR MAN): Creatina (3 g/die in APEX) incrementa le prestazioni fisiche in caso di attività ripetitive, di elevata intensità e di breve durata; Magnesio contribuisce alla normale funzione muscolare e all'equilibrio elettrolitico.
-• Sostegno Tonico-Adattogeno ed Equilibrio Femminile (Referenze specifiche): Ashwagandha (MAN) e Rodiola (LADY) esercitano azione tonico-adattogena e contrastano la stanchezza fisica e mentale; Agnocasto (LADY) contrasta i disturbi del ciclo mestruale.
-3. Trasparenza Assoluta sulle Avvertenze (Sicurezza & Reg. UE Novel Food)
-La sicurezza del consumatore è garantita da etichette chiare, conformi al Regolamento (UE) 2015/2283 e alle disposizioni del Ministero della Salute:
-• Protocollo Ciclico (Regola 90+4): Si consiglia l'assunzione per 90 giorni consecutivi, seguiti da 30 giorni di sospensione, per preservare la fisiologica sensibilità recettoriale e l'equilibrio redox naturale.
-• Avvertenza Novel Food PQQ (HAZR MAN, LADY, APEX, LONGEVITY 55+): Destinato esclusivamente agli adulti, escluse le donne in gravidanza e in allattamento. Non assumere se nello stesso giorno vengono consumati altri integratori contenenti sale disodico di pirrolochinolina chinone.
-• Tutela Fascia Giovane (HAZR TEENS 14–22 Anni): Formulato nel pieno rispetto dei limiti normativi europei per i minori: totalmente privo di PQQ, caffeina, stimolanti ed estratti ormonali.
-• Cautele Cliniche e Interazioni Farmacologiche: HAZR LADY sconsigliato in gravidanza, allattamento e in caso di terapie ormonali o anticoagulanti/antiaggreganti; HAZR LONGEVITY 55+ & MAN consultare il medico in caso di terapia con anticoagulanti cumarinici, ipoglicemizzanti o antipertensivi; HAZR APEX destinato ai soli adulti per la presenza di Creatina.
-ARCHITETTURA MOLECOLARE • MOTORE BIOCHIMICO FUNZIONALE
-I 5 Vettori Molecolari del Protocollo HAZR
-Senza il ripristino del potenziale elettrochimico a -70mV, l'asse stressogeno HPA resta sovrastimolato e costringe la mente a retrocedere nel Bambino difensivo o nel Genitore rigido. Esplora i 5 Vettori che alimentano i nostri protocolli:
-1. [HAZR-MVP]
--70mV Voltage
-2. [HAZR-COB]
-Cortisol Block
-3. [HAZR-EMR]
-Epigenetic Matrix
-4. [HAZR-SAS]
-38 Nodes Sync
-5. [HAZR-HPA]
-Systemic Seal
+ <!-- BANNER DINAMICO PER UTENTI PROVENIENTI DAL CALCOLATORE EPIGENETICO -->
+  <div class="calc-banner" id="calcBanner">
+    <div class="calc-banner-title" id="cb-title">⚡ CALIBRAZIONE EPIGENETICA RILEVATA DAL CALCOLATORE JOE FENIX METHOD</div>
+    <div style="font-size:13px;color:#e5e5ef;line-height:1.5;" id="cb-desc">Il tuo profilo molecolare è stato pre-selezionato automaticamente in base ai tuoi parametri bio-elettrici:</div>
+    <div class="calc-metrics" id="cb-metrics"></div>
+  </div>
 
+  <div class="badge-lot" id="t-badge">INGEGNERIA EPIGENETICA APPLICATA • LOTTI NUMERATI DI LABORATORIO</div>
+  <h1 id="t-h1">HAZR è il processo bio-rigenerativo preciso di riattivazione della riprogrammazione epigenetica e ricarica mitocondriale che ti rende Never Better: ripolarizzazione cellulare a -70mV, zero stimolanti, zero dipendenze.</h1>
+  <p class="sub" id="t-sub">Mentre l'analisi transazionale smantella i limiti psicologici dei copioni arcaici, il Protocollo HAZR opera sulla matrice cellulare attraverso 5 Vettori Molecolari calibrati sul tuo profilo neuro-endocrino.</p>
 
-2. SCEGLI IL TUO COMPILATORE OPERATIVO (MATRICE POLIVETTORIALE CALIBRATA)
+  <div class="rule-box" id="t-rule">
+    <strong>LA REGOLA D'ORO 90 + 4 (ZERO DIPENDENZE):</strong> Ogni protocollo lavora per <strong>90 giorni ON</strong> sulla rigenerazione mitocondriale (-70mV) e prevede un <strong>4° mese completamente OFF (zero flaconi, zero addebiti)</strong> per verificare sul campo che l'Adulto Biologico cammini in totale autonomia.
+  </div>
 
-MAN // Executive
-LADY // Leader
-APEX // Atleti
-LONGEVITY // 55+
-TEENS // Genitori
-ARCHITETTURA SCIENTIFICA & COLLANA UFFICIALE AMAZON
-The Joe Fenix Method: Build · Protect · Fuel
-Vuoi approfondire la biofisica del voltaggio cellulare a -70mV, la biogenesi mitocondriale via PGC-1α e l'attivazione endogena GLP-1 / NAD+? Accedi alla pagina ufficiale della collana e ai singoli manuali su Amazon.
-LIBRO MAI STATO MEGLIO (IT) →
-BOOK NEVER BETTER (EN / GLOBAL) →
+  <div class="engine-box" id="t-engine-box">
+    <div class="sec-label" id="t-eng-lbl">ARCHITETTURA MOLECOLARE • MOTORE BIOCHIMICO FUNZIONALE</div>
+    <h2 class="engine-title" id="t-eng-h2">I 5 Vettori Molecolari del Protocollo HAZR</h2>
+    <p class="engine-intro" id="t-eng-intro">Senza il ripristino del potenziale elettrochimico a <strong>-70mV</strong>, l'asse stressogeno HPA resta sovrastimolato e costringe la mente a retrocedere nel Bambino difensivo o nel Genitore rigido. Esplora i 5 Vettori che alimentano i nostri protocolli:</p>
+    <div class="vec-tabs">
+      <div class="vec-btn active" id="vbtn-mvp" onclick="selectVec('mvp')">1. [HAZR-MVP]<br>-70mV Voltage</div>
+      <div class="vec-btn" id="vbtn-cob" onclick="selectVec('cob')">2. [HAZR-COB]<br>Cortisol Block</div>
+      <div class="vec-btn" id="vbtn-emr" onclick="selectVec('emr')">3. [HAZR-EMR]<br>Epigenetic Matrix</div>
+      <div class="vec-btn" id="vbtn-sas" onclick="selectVec('sas')">4. [HAZR-SAS]<br>38 Nodes Sync</div>
+      <div class="vec-btn" id="vbtn-hpa" onclick="selectVec('hpa')">5. [HAZR-HPA]<br>Systemic Seal</div>
+    </div>
+    <div class="vec-detail" id="vecDetail"></div>
+  </div>
 
-ESPLORA LA COLLANA UFFICIALE & BIOGRAFIA SU AMAZON →
-JOE FENIX METHOD • NEVER BETTER • BUILD · PROTECT · FUEL
+  <div id="hazr-protocol-section">
+    <div class="sec-label" id="t-sel">2. SCEGLI IL TUO COMPILATORE OPERATIVO (MATRICE POLIVETTORIALE CALIBRATA)</div>
+    <div class="tabs">
+      <div class="tab active" id="tab-man" onclick="selectProd('man')">MAN // Executive</div>
+      <div class="tab" id="tab-lady" onclick="selectProd('lady')">LADY // Leader</div>
+      <div class="tab" id="tab-apex" onclick="selectProd('apex')">APEX // Atleti</div>
+      <div class="tab" id="tab-long" onclick="selectProd('long')">LONGEVITY // 55+</div>
+      <div class="tab" id="tab-teens" onclick="selectProd('teens')">TEENS // Genitori</div>
+    </div>
+
+    <div class="prod-card" id="prodCard"></div>
+  </div>
+
+  <div class="lib-box" id="never-better-book-section">
+    <div class="sec-label" id="t-lib-tag">ARCHITETTURA SCIENTIFICA & COLLANA UFFICIALE AMAZON</div>
+    <h2 style="margin:0 0 10px;font-size:20px;color:#fff;" id="t-lib-h2">The Joe Fenix Method: Build · Protect · Fuel</h2>
+    <p style="margin:0;font-size:14px;line-height:1.6;color:var(--muted);" id="t-lib-p">Vuoi approfondire la biofisica del voltaggio cellulare a -70mV, la biogenesi mitocondriale via PGC-1α e l'attivazione endogena GLP-1 / NAD+? Accedi alla pagina ufficiale della collana e ai singoli manuali su Amazon.</p>
+    <div class="books">
+      <a href="https://amazon.it/dp/B0HNT7W96R" target="_blank" class="btn-amz" id="t-b-it">LIBRO MAI STATO MEGLIO (IT) →</a>
+      <a href="https://amazon.com/dp/B0HP2233HJ" target="_blank" class="btn-amz" id="t-b-en">BOOK NEVER BETTER (EN / GLOBAL) →</a>
+    </div>
+    <a href="https://amazon.com/dp/B0H4L111N6" target="_blank" class="btn-amz-all" id="t-b-all">ESPLORA LA COLLANA UFFICIALE & BIOGRAFIA SU AMAZON →</a>
+  </div>
+
+  <div class="footer">JOE FENIX METHOD • NEVER BETTER • BUILD · PROTECT · FUEL</div>
+</div>
+
+<script>
 let lang = 'it';
 let currentKey = 'man';
 let currentVec = 'mvp';
-function u(id) {
-return 'stripe.com' + id;
-}
 const VECTORS = {
-mvp: {
-tagIt: "VETTORE 1 • MEMBRANE VOLTAGE POTENTIAL (-70mV)",
-tagEn: "VECTOR 1 • MEMBRANE VOLTAGE POTENTIAL (-70mV)",
-titleIt: "[HAZR - MVP]: Polarizzazione e Modulazione dei Canali Ionici",
-titleEn: "[HAZR - MVP]: Polarization & Ion Channel Modulation",
-bodyIt: "Agisce come substrato osmotico mirato (magnesio bisglicinato, zinco bisglicinato e cofattori ATP) per attivare la pompa Na+/K+-ATPasi. Estrudendo 3 ioni sodio per ogni 2 ioni potassio immessi, forza la ripolarizzazione della membrana al target fisiologico di -70mV, chiudendo i canali del calcio voltaggio-dipendenti e garantendo una conduzione bioelettrica pulita nei lobi frontali.",
-bodyEn: "Operates as a targeted substrate (magnesium bisglycinate, zinc bisglycinate, and ATP cofactors) to power the Na+/K+-ATPase pump. By extruding 3 Na+ ions for every 2 K+ ions imported, it clamps transmembrane potential at -70mV, closing voltage-gated calcium channels and eliminating neuronal excitotoxicity."
-},
-cob: {
-tagIt: "VETTORE 2 • CORTISOL OVERRIDE BLOCKER",
-tagEn: "VECTOR 2 • CORTISOL OVERRIDE BLOCKER",
-titleIt: "[HAZR - COB]: Inibizione della Cascata dei Glucocorticoidi",
-titleEn: "[HAZR - COB]: Glucocorticoid Cascade Inhibition",
-bodyIt: "Interruttore molecolare (withanolidi standardizzati ad alta titolazione, Rodiola + L-Teanina) che opera su due compartimenti stagni: a livello centrale modula i recettori GABA-A forzando la produzione di onde Alpha ed eliminando la frammentazione delle onde Beta alte; a livello periferico contiene la secrezione surrenalica di glucocorticoidi mantenendo attivo l'Adulto Biologico al comando.",
-bodyEn: "Molecular switch (high-standardization withanolides, Rhodiola + L-Theanine) operating across two compartments: centrally, it modulates GABA-A receptors to drive Alpha brainwaves and silence high-Beta fragmentation; peripherally, it curbs adrenal glucocorticoid over-secretion so the Biological Adult stays in command under peak pressure."
-},
-emr: {
-tagIt: "VETTORE 3 • EPIGENETIC MATRIX RESTORATION & BIOGENESIS",
-tagEn: "VECTOR 3 • EPIGENETIC MATRIX RESTORATION & BIOGENESIS",
-titleIt: "[HAZR - EMR]: Biogenesi Mitocondriale PGC-1α & Pool NAD+",
-titleEn: "[HAZR - EMR]: PGC-1α Mitochondrial Biogenesis & NAD+ Pool",
-bodyIt: "Interviene direttamente sulla matrice mitocondriale tramite PQQ Novel Food UE, Ubichinolo ridotto, Acetil-L-Carnitina e Niacinamide (Vitamina B3) alimentando la catena di trasporto degli elettroni e il pool cellulare di NAD+. Stimola la via PGC-1α e protegge l'integrità dei tessuti dallo stress ossidativo.",
-bodyEn: "Targets the mitochondrial matrix via EU Novel Food PQQ, Reduced Ubiquinol, Acetyl-L-Carnitine, and Niacinamide (Vitamin B3) fueling the electron transport chain and cellular NAD+ pool. Stimulates PGC-1α signaling and protects tissue integrity from oxidative stress."
-},
-sas: {
-tagIt: "VETTORE 4 • SOMATIC ALIGNMENT SYNCHRONIZER (38 NODI)",
-tagEn: "VECTOR 4 • SOMATIC ALIGNMENT SYNCHRONIZER (38 NODES)",
-titleIt: "[HAZR - SAS]: Sincronizzazione Neuro-Assiale e Chiarezza Sinaptica",
-titleEn: "[HAZR - SAS]: Neuro-Axial Synchronization & Synaptic Clarity",
-bodyIt: "Ottimizza la trasmissione colinergica e dopaminergica tramite Alfa-GPC, Citicolina CDP-Colina, Mio-Inositolo e L-Tirosina senza alcuno stimolante nervino. Elimina il rumore sinaptico da sovraccarico cognitivo e mantiene la corteccia prefrontale sintonizzata sul Flow State.",
-bodyEn: "Optimizes cholinergic and dopaminergic signaling via Alpha-GPC, Citicoline CDP-Choline, Myo-Inositol, and L-Tyrosine with zero nervous stimulants. Clears synaptic noise from cognitive overload and keeps the prefrontal cortex tuned to Flow State."
-},
-hpa: {
-tagIt: "VETTORE 5 • SYSTEMIC ENDOTHELIAL & HPA SEAL",
-tagEn: "VECTOR 5 • SYSTEMIC ENDOTHELIAL & HPA SEAL",
-titleIt: "[HAZR - HPA]: Perfusione Vascolare NO+ e Resilienza Sistemica",
-titleEn: "[HAZR - HPA]: NO+ Vascular Perfusion & Systemic Resilience",
-bodyIt: "Sostiene la sintesi endoteliale di Ossido Nitrico (NO+) e la disponibilità immediata di ATP attraverso L-Citrullina DL-Malato 2:1, L-Arginina AKG, Nitrati naturali da Barbabietola e Creatina Monoidrato 200 mesh, garantendo ossigenazione tissutale costante e recupero rapido.",
-bodyEn: "Supports endothelial Nitric Oxide (NO+) synthesis and immediate ATP availability via L-Citrulline DL-Malate 2:1, L-Arginine AKG, natural Beetroot nitrates, and 200-mesh Creatine Monohydrate, ensuring steady tissue oxygenation and rapid recovery."
-}
+  mvp: {
+    tagIt: 'VETTORE 1 • MEMBRANE VOLTAGE POTENTIAL (-70mV)',
+    tagEn: 'VECTOR 1 • MEMBRANE VOLTAGE POTENTIAL (-70mV)',
+    titleIt: '[HAZR - MVP]: Polarizzazione e Modulazione dei Canali Ionici',
+    titleEn: '[HAZR - MVP]: Polarization & Ion Channel Modulation',
+    bodyIt: 'Agisce come substrato osmotico mirato (sali minerali integrali bilanciati, potassio citrato, magnesio malato/bisglicinato e cofattori ATP) per attivare la pompa <strong>Na+/K+-ATPasi</strong>. Estrudendo 3 ioni sodio per ogni 2 ioni potassio immessi, forza la ripolarizzazione della membrana al target fisiologico di <strong>-70mV</strong>, chiudendo i canali del calcio voltaggio-dipendenti e garantendo una conduzione bioelettrica pulita nei lobi frontali.',
+    bodyEn: 'Operates as a targeted osmotic substrate (balanced mineral salts, potassium citrate, magnesium malate/bisglycinate, and ATP cofactors) to power the <strong>Na+/K+-ATPase</strong> pump. By extruding 3 Na+ ions for every 2 K+ ions imported, it clamps transmembrane potential at <strong>-70mV</strong>, closing voltage-gated calcium channels and eliminating neuronal excitotoxicity.'
+  },
+  cob: {
+    tagIt: 'VETTORE 2 • CORTISOL OVERRIDE BLOCKER',
+    tagEn: 'VECTOR 2 • CORTISOL OVERRIDE BLOCKER',
+    titleIt: '[HAZR - COB]: Inibizione della Cascata dei Glucocorticoidi',
+    titleEn: '[HAZR - COB]: Glucocorticoid Cascade Inhibition',
+    bodyIt: 'Interruttore molecolare (withanolidi standardizzati ad alta titolazione + L-Teanina) che opera su due compartimenti stagni: a livello centrale modula i recettori <strong>GABA-A</strong> forzando la produzione di <strong>onde Alpha</strong> ed eliminando la frammentazione delle onde Beta alte; a livello periferico contiene la secrezione surrenalica di glucocorticoidi mantenendo attivo l&apos;<strong>Adulto Biologico</strong> al comando.',
+    bodyEn: 'Molecular switch (high-standardization withanolides + L-Theanine) operating across two compartments: centrally, it modulates <strong>GABA-A</strong> receptors to drive <strong>Alpha brainwaves</strong> and silence high-Beta fragmentation; peripherally, it curbs adrenal glucocorticoid over-secretion so the <strong>Biological Adult</strong> stays in command under peak pressure.'
+  },
+  emr: {
+    tagIt: 'VETTORE 3 • EPIGENETIC MATRIX RESTORATION',
+    tagEn: 'VECTOR 3 • EPIGENETIC MATRIX RESTORATION',
+    titleIt: '[HAZR - EMR]: Modulazione Epigenetica e Metilazione Tessutale',
+    titleEn: '[HAZR - EMR]: Epigenetic Modulation & Tissue Methylation',
+    bodyIt: 'Interviene sul microambiente cellulare tramite donatori puri di gruppi metilici (trimetilglicina/betaina anidra e vitamine B coenzimate attive) alimentando il ciclo dell&apos;omocisteina e della <strong>S-adenosilmetionina (SAMe)</strong>. Permette agli enzimi DNA-metiltransferasi di silenziare i marker infiammatori e preservare la lunghezza dei telomeri.',
+    bodyEn: 'Targets the cellular microenvironment via pure methyl donors (trimethylglycine and active coenzyme B-vitamins) fueling the homocysteine-<strong>SAMe</strong> cycle. Enables DNA methyltransferases to silence pro-inflammatory gene promoters and protect telomere integrity.'
+  },
+  sas: {
+    tagIt: 'VETTORE 4 • SOMATIC ALIGNMENT SYNCHRONIZER (38 NODI)',
+    tagEn: 'VECTOR 4 • SOMATIC ALIGNMENT SYNCHRONIZER (38 NODES)',
+    titleIt: '[HAZR - SAS]: Sincronizzazione Neuro-Assiale e Polarizzazione dei Nodi',
+    titleEn: '[HAZR - SAS]: Neuro-Axial Synchronization & Node Polarization',
+    bodyIt: 'Modulatore della trasmittanza bioelettrica neuronale che ottimizza fluidita e conducibilita delle membrane sinaptiche lungo l&apos;asse cerebro-spinale. Favorisce la coordinazione bioelettrica tra i <strong>38 nodi di risonanza del sistema parasimpatico</strong> e incrementa la variabilita della frequenza cardiaca (<strong>HRV</strong>), sintonizzando il corpo sul <strong>Flow Permanente</strong>.',
+    bodyEn: 'Bioelectric neuronal transmittance modulator optimizing synaptic membrane fluidity and conductivity along the cerebro-spinal axis. Coordinates bioelectric resonance across the <strong>38 vital parasympathetic nodes</strong> and boosts Heart Rate Variability (<strong>HRV</strong>), shifting the nervous system into <strong>Permanent Flow</strong>.'
+  },
+  hpa: {
+    tagIt: 'VETTORE 5 • HIGH-PERFORMANCE AMPLIFICATION',
+    tagEn: 'VECTOR 5 • HIGH-PERFORMANCE AMPLIFICATION',
+    titleIt: '[HAZR - HPA]: Buffer Anti-Citochine e Sigillo Barriera Intestinale',
+    titleEn: '[HAZR - HPA]: Anti-Cytokine Buffer & Gut Barrier Seal',
+    bodyIt: 'Sigillo immunomodulatorio finale basato su polifenoli ad alta biodisponibilita e amminoacidi liberi purissimi. Blocca a monte la traslocazione nucleare di <strong>NF-kB</strong> (arrestando citochine IL-6 e TNF-alfa) e sigilla le <strong>Tight Junctions</strong> intestinali, impedendo il dirottamento del triptofano verso la chinurenina e garantendo sintesi piena di serotonina e melatonina.',
+    bodyEn: 'Final immunomodulatory seal powered by high-bioavailability polyphenols and pure free-form amino acids. Blocks nuclear translocation of <strong>NF-kB</strong> (halting IL-6 and TNF-alpha) and seals intestinal <strong>Tight Junctions</strong>, keeping tryptophan available for daytime serotonin and nighttime Delta-wave glymphatic clearance.'
+  }
 };
+  function u(id) { return 'https://buy.stripe.com/' + id; }
+
 const DATA = {
-man: {
-code: "HAZR MAN",
-vecMatrixIt: "ARCHITETTURA VETTORIALE: [HAZR-COB 40%] + [HAZR-MVP 35%] + [HAZR-HPA 25%]",
-vecMatrixEn: "VECTOR ARCHITECTURE: [HAZR-COB 40%] + [HAZR-MVP 35%] + [HAZR-HPA 25%]",
-formatIt: "Box 30 Stick-Pack Solubili Clean Label • 1 stick-pack/giorno al mattino",
-formatEn: "Box of 30 Clean Label Soluble Stick-Packs • 1 stick-pack/day",
-tagIt: "COMPILATORE BIOENERGETICA MITOCONDRIALE & SPINTA DECISIONALE (UOMO 25-55)",
-tagEn: "MITOCHONDRIAL BIOENERGETICS & DECISION DRIVE COMPILER (MEN 25-55)",
-nameIt: "HAZR MAN // Bioenergetica Mitocondriale, Microcircolo & Asse HPA",
-nameEn: "HAZR MAN // Mitochondrial Bioenergetics, Microcirculation & HPA Axis",
-painIt: "Per l'uomo di comando che non può mostrarsi stanco in ufficio, ma sente in silenzio che il cortisolo alto sta svuotando tono muscolare, lucidità pomeridiana e spinta vascolare.",
-painEn: "For men in command who cannot afford fatigue, silently facing high cortisol draining muscle tone, afternoon clarity, and vascular drive.",
-specIt: "Matrice Attiva (mg/die): L-Citrullina DL-Malato 2:1 (3.000 mg) + L-Arginina AKG (1.500 mg) + Magnesio Bisglicinato (1.100 mg = 200 mg Mg) + Barbabietola tit. 2% (600 mg) + Acetil-L-Carnitina HCl (500 mg) + Ashwagandha tit. 5% (400 mg) + L-Tirosina (400 mg) + L-Teanina (200 mg) + Ubichinolo ridotto (100 mg) + Zinco Bisglicinato (12,5 mg Zn) + PQQ Novel Food UE (20 mg) + Niacinamide Vit. B3 (16 mg - 100% VNR).",
-specEn: "Active Matrix (mg/day): L-Citrulline DL-Malate 2:1 (3,000 mg) + L-Arginine AKG (1,500 mg) + Magnesium Bisglycinate (1,100 mg = 200 mg Mg) + Beetroot 2% nitrates (600 mg) + Acetyl-L-Carnitine HCl (500 mg) + Ashwagandha 5% (400 mg) + L-Tyrosine (400 mg) + L-Theanine (200 mg) + Reduced Ubiquinol (100 mg) + Zinc Bisglycinate (12.5 mg Zn) + EU Novel Food PQQ (20 mg) + Niacinamide Vit. B3 (16 mg - 100% NRV).",
-dossierIt: "Dossier Tecnico HAZR MAN — Sinergia Vettoriale, Claim EFSA & Avvertenze1. Energia e Vitalità (Reg. UE 432/2012): Magnesio e Niacina (Vit. B3) contribuiscono al normale metabolismo energetico e alla riduzione della stanchezza e dell'affaticamento, in sinergia con Ubichinolo ridotto, Acetil-L-Carnitina e PQQ.
-2. Sostegno Tonico-Adattogeno: L'estratto titolato di Ashwagandha svolge un'azione tonico-adattogena, favorisce il rilassamento e il benessere mentale e contrasta la stanchezza fisica e mentale.
-3. Funzione Muscolare e Antiossidante: Il Magnesio contribuisce alla normale funzione muscolare e all'equilibrio elettrolitico; lo Zinco protegge le cellule dallo stress ossidativo e sostiene la normale funzione cognitiva; la Barbabietola rossa svolge azione antiossidante.
-4. Modalità d'uso & Regola 90+4: Sciogliere 1 stick-pack al giorno in 200 ml d'acqua al mattino a colazione. Ciclo di 90 giorni ON seguiti da 30 giorni OFF.
-5. Avvertenze (Reg. UE 2015/2283 & Min. Salute): Destinato esclusivamente agli adulti, escluse le donne in gravidanza e in allattamento. Non deve essere consumato se nello stesso giorno vengono assunti altri integratori contenenti sale disodico di pirrolochinolina chinone (PQQ). Consultare il medico in caso di terapia con anticoagulanti cumarinici o antipertensivi.",
-dossierEn: "Technical Dossier HAZR MAN — Vector Synergy, EFSA Claims & Safety1. Cellular Energy (Reg. EU 432/2012): Magnesium and Niacin (Vit. B3) contribute to normal energy-yielding metabolism and the reduction of tiredness and fatigue, paired with Reduced Ubiquinol, Acetyl-L-Carnitine, and PQQ.
-2. Tonic-Adaptogenic Support: Standardized Ashwagandha root extract supports mental well-being and counteracts physical and mental fatigue.
-3. Muscle & Antioxidant Function: Magnesium contributes to normal muscle function and electrolyte balance; Zinc protects cells from oxidative stress and supports normal cognitive function.
-4. Usage & 90+4 Rule: Dissolve 1 stick-pack daily in 200 ml water at breakfast. 90 days ON followed by 30 days OFF.
-5. Safety & Novel Food Notice (Reg. EU 2015/2283): Intended for adults only, excluding pregnant and lactating women. Should not be consumed if other food supplements containing pyrroloquinoline quinone disodium salt (PQQ) are consumed on the same day. Consult a physician if taking coumarin anticoagulants or antihypertensives.",
-p30: "67,00 €",
-u30: u("8x228t2RNeco5YJ5w61gs06"),
-p90: "147,00 €",
-saveIt: "Risparmi 54,00 € rispetto ai 3 singoli (201 €) + 4° Mese OFF Gratuito",
-saveEn: "Save €54.00 vs 3 single boxes (€201) + Free Month 4 OFF",
-u90: u("00wfZj1NJfgsgDncYy1gs08")
-},
-lady: {
-code: "HAZR LADY",
-vecMatrixIt: "ARCHITETTURA VETTORIALE: [HAZR-COB 45%] + [HAZR-SAS 35%] + [HAZR-MVP 20%]",
-vecMatrixEn: "VECTOR ARCHITECTURE: [HAZR-COB 45%] + [HAZR-SAS 35%] + [HAZR-MVP 20%]",
-formatIt: "Flacone Vetro Ambrato da 60 Capsule Vegetali HPMC 00 • 2 capsule/giorno al mattino",
-formatEn: "Amber Glass Bottle • 60 Vegan HPMC 00 Capsules • 2 caps/day",
-tagIt: "COMPILATORE BIOENERGETICA MITOCONDRIALE & EQUILIBRIO NEURO-ORMONALE",
-tagEn: "MITOCHONDRIAL BIOENERGETICS & NEURO-ENDOCRINE BALANCE COMPILER",
-nameIt: "HAZR LADY // Bioenergetica Mitocondriale & Equilibrio Neuro-Ormonale",
-nameEn: "HAZR LADY // Mitochondrial Bioenergetics & Neuro-Endocrine Balance",
-painIt: "Per la donna leader che regge insieme responsabilità professionali e personali senza cedere mai, ma la sera si ritrova con il sistema nervoso ancora acceso, sonno leggero e riserve bruciate.",
-painEn: "For women leaders carrying high professional and personal loads who experience wired nerves at night, light sleep, and depleted energy reserves.",
-specIt: "Matrice Attiva (mg/die): Magnesio Bisglicinato (650 mg = 120 mg Mg) + Rodiola tit. 3% rosavine/1% salidroside (250 mg) + N-Acetil-L-Tirosina (200 mg) + L-Teanina (150 mg) + Dong Quai tit. 1% (100 mg) + Ubichinolo ridotto (50 mg) + Zinco Bisglicinato (10 mg Zn) + Agnocasto tit. 0,5% (40 mg) + Niacinamide Vit. B3 (16 mg - 100% VNR) + PQQ Novel Food UE (10 mg) - Caffeine-Free.",
-specEn: "Active Matrix (mg/day): Magnesium Bisglycinate (650 mg = 120 mg Mg) + Rhodiola 3% rosavins/1% salidroside (250 mg) + N-Acetyl-L-Tyrosine (200 mg) + L-Theanine (150 mg) + Dong Quai 1% (100 mg) + Reduced Ubiquinol (50 mg) + Zinc Bisglycinate (10 mg Zn) + Chasteberry 0.5% (40 mg) + Niacinamide Vit. B3 (16 mg - 100% NRV) + EU Novel Food PQQ (10 mg) - Caffeine-Free.",
-dossierIt: "Dossier Tecnico HAZR LADY — Sinergia Vettoriale, Claim EFSA & Avvertenze1. Energia e Funzione Psicologica (Reg. UE 432/2012): Magnesio e Niacina (Vit. B3) contribuiscono al normale metabolismo energetico, alla normale funzione psicologica e alla riduzione della stanchezza e dell'affaticamento, affiancati da Ubichinolo ridotto e PQQ.
-2. Adattamento allo Stress e Umore: La Rodiola (titolata in rosavine e salidroside) è un tonico-adattogeno che favorisce il normale tono dell'umore e contrasta la stanchezza fisica e mentale.
-3. Equilibrio Femminile e Protezione Cellulare: L'Agnocasto aiuta a contrastare i disturbi del ciclo mestruale; lo Zinco contribuisce alla normale funzione cognitiva e alla protezione delle cellule dallo stress ossidativo.
-4. Modalità d'uso & Regola 90+4: Assumere 2 capsule al giorno con acqua al mattino a colazione. Ciclo di 90 giorni ON seguiti da 30 giorni OFF.
-5. Avvertenze (Reg. UE 2015/2283 & Min. Salute): Destinato esclusivamente agli adulti, escluse le donne in gravidanza e in allattamento. Non assumere se nello stesso giorno vengono consumati altri integratori contenenti PQQ. Sconsigliato in gravidanza, allattamento e in caso di terapie ormonali o farmaci anticoagulanti/antiaggreganti.",
-dossierEn: "Technical Dossier HAZR LADY — Vector Synergy, EFSA Claims & Safety1. Energy & Psychological Function (Reg. EU 432/2012): Magnesium and Niacin (Vit. B3) contribute to normal energy-yielding metabolism, normal psychological function, and reduction of tiredness and fatigue, paired with Reduced Ubiquinol and PQQ.
-2. Stress Adaptation & Mood: Standardized Rhodiola rosea supports normal mood tone and counteracts physical and mental fatigue.
-3. Female Balance & Cellular Protection: Chasteberry supports menstrual cycle comfort; Zinc contributes to normal cognitive function and protection of cells from oxidative stress.
-4. Usage & 90+4 Rule: Take 2 capsules daily with water at breakfast. 90 days ON followed by 30 days OFF.
-5. Safety & Novel Food Notice (Reg. EU 2015/2283): Intended for adults only, excluding pregnant and lactating women. Do not consume if other supplements containing PQQ are taken on the same day. Not recommended during pregnancy, lactation, hormone therapies, or anticoagulant/antiplatelet treatment.",
-p30: "67,00 €",
-u30: u("8x228t2RNeco5YJ5w61gs06"),
-p90: "147,00 €",
-saveIt: "Risparmi 54,00 € rispetto ai 3 singoli (201 €) + 4° Mese OFF Gratuito",
-saveEn: "Save €54.00 vs 3 single bottles (€201) + Free Month 4 OFF",
-u90: u("dRm4gB3VR8S42Mx4s21gs0d")
-},
-apex: {
-code: "HAZR APEX",
-vecMatrixIt: "ARCHITETTURA VETTORIALE: [HAZR-MVP 50%] + [HAZR-SAS 30%] + [HAZR-COB 20%]",
-vecMatrixEn: "VECTOR ARCHITECTURE: [HAZR-MVP 50%] + [HAZR-SAS 30%] + [HAZR-COB 20%]",
-formatIt: "Barattolo / Box 30 Dosi Polvere Solubile Clean Label • 1 dose/giorno al mattino",
-formatEn: "Clean Label Soluble Powder • 30 Servings • 1 serving/day",
-tagIt: "COMPILATORE BIOENERGETICA PURA, PRO ATHLETE & FOUNDER",
-tagEn: "PURE BIOENERGETICS, PRO ATHLETE & FOUNDER COMPILER",
-nameIt: "HAZR APEX // Bioenergetica Pura & Performance Neuro-Muscolare",
-nameEn: "HAZR APEX // Pure Bioenergetics & Neuromuscular Performance",
-painIt: "Per imprenditori giovani e sportivi agonisti che spingono al massimo ma subiscono il crollo di lucidità pomeridiano, la saturazione dopaminergica e tempi di recupero sempre più lunghi.",
-painEn: "For high-drive founders and competitive athletes facing afternoon brain fog, dopaminergic saturation, and slower nervous recovery.",
-specIt: "Matrice Attiva (mg/die): Creatina Monoidrato 200 mesh (3.000 mg) + L-Citrullina DL-Malato 2:1 (3.000 mg) + Beta-Alanina calibrata anti-parestesia (2.000 mg) + Acetil-L-Carnitina HCl (1.000 mg) + Magnesio Bisglicinato (1.100 mg = 200 mg Mg) + Alfa-GPC 50% (300 mg) + L-Teanina (200 mg) + Ubichinolo ridotto (100 mg) + Zinco Bisglicinato (12,5 mg Zn) + PQQ Novel Food UE (20 mg) + Niacinamide Vit. B3 (16 mg - 100% VNR).",
-specEn: "Active Matrix (mg/day): Creatine Monohydrate 200 mesh (3,000 mg) + L-Citrulline DL-Malate 2:1 (3,000 mg) + Non-paresthesia Beta-Alanine (2,000 mg) + Acetyl-L-Carnitine HCl (1,000 mg) + Magnesium Bisglycinate (1,100 mg = 200 mg Mg) + Alpha-GPC 50% (300 mg) + L-Theanine (200 mg) + Reduced Ubiquinol (100 mg) + Zinc Bisglycinate (12.5 mg Zn) + EU Novel Food PQQ (20 mg) + Niacinamide Vit. B3 (16 mg - 100% NRV).",
-dossierIt: "Dossier Tecnico HAZR APEX — Sinergia Vettoriale, Claim EFSA & Avvertenze1. Prestazioni Fisiche ad Alta Intensità (Reg. UE 432/2012): La Creatina (3.000 mg/die) incrementa le prestazioni fisiche in caso di attività ripetitive, di elevata intensità e di breve durata (l'effetto benefico si ottiene con l'assunzione giornaliera di 3 g di creatina).
-2. Metabolismo Energetico e Muscolare: Magnesio e Niacina (Vit. B3) contribuiscono al normale metabolismo energetico e riducono stanchezza e affaticamento; il Magnesio sostiene inoltre la normale funzione muscolare e l'equilibrio elettrolitico.
-3. Focus e Sintesi Proteica: Lo Zinco contribuisce alla normale funzione cognitiva, alla normale sintesi proteica e alla protezione delle cellule dallo stress ossidativo, in sinergia con Ubichinolo, ALCAR, Alfa-GPC e PQQ.
-4. Modalità d'uso & Regola 90+4: Sciogliere 1 dose in 250-300 ml d'acqua al mattino. Formula calibrata per uso continuativo senza parestesie; ciclo di 90 giorni ON seguiti da 30 giorni OFF.
-5. Avvertenze (Reg. UE 2015/2283 & Min. Salute): Per la presenza di creatina e PQQ il prodotto è destinato ai soli adulti. Non utilizzare in gravidanza e in allattamento. Non consumare se nello stesso giorno vengono assunti altri integratori contenenti PQQ. Consultare il medico in caso di terapia con anticoagulanti cumarinici.",
-dossierEn: "Technical Dossier HAZR APEX — Vector Synergy, EFSA Claims & Safety1. High-Intensity Physical Performance (Reg. EU 432/2012): Creatine (3,000 mg/day) increases physical performance in successive bursts of short-term, high-intensity exercise (the beneficial effect is obtained with a daily intake of 3 g of creatine).
-2. Energy & Muscle Metabolism: Magnesium and Niacin (Vit. B3) contribute to normal energy-yielding metabolism and reduction of tiredness and fatigue; Magnesium contributes to normal muscle function and electrolyte balance.
-3. Focus & Protein Synthesis: Zinc contributes to normal cognitive function, normal protein synthesis, and protection of cells from oxidative stress, paired with Ubiquinol, ALCAR, Alpha-GPC, and PQQ.
-4. Usage & 90+4 Rule: Dissolve 1 serving in 250-300 ml water in the morning. Calibrated for continuous daily use without paresthesia; 90 days ON followed by 30 days OFF.
-5. Safety & Novel Food Notice (Reg. EU 2015/2283): Due to creatine and PQQ, intended for adults only. Do not use during pregnancy or lactation. Do not consume if other supplements containing PQQ are taken on the same day. Consult a physician if taking coumarin anticoagulants.",
-p30: "67,00 €",
-u30: u("8x228t2RNeco5YJ5w61gs06"),
-p90: "147,00 €",
-saveIt: "Risparmi 54,00 € rispetto ai 3 singoli (201 €) + 4° Mese OFF Gratuito",
-saveEn: "Save €54.00 vs 3 single tubs (€201) + Free Month 4 OFF",
-u90: u("aFa8wR2RN3xK0Ep0bM1gs0c")
-},
+  man: {
+    code: 'HAZR MAN',
+    vecMatrixIt: 'ARCHITETTURA VETTORIALE: [HAZR-COB 50%] + [HAZR-MVP 35%] + [HAZR-HPA 15%]',
+    vecMatrixEn: 'VECTOR ARCHITECTURE: [HAZR-COB 50%] + [HAZR-MVP 35%] + [HAZR-HPA 15%]',
+    formatIt: 'Box 30 Stick-Pack Solubili (Gusto Neutro/Agrumi) • 1 dose/giorno',
+    formatEn: 'Box of 30 Soluble Stick-Packs • 1 serving/day',
+    tagIt: 'COMPILATORE EXECUTIVE & NO+ BOOST (UOMO 25-55 ANNI)',
+    tagEn: 'EXECUTIVE & NO+ BOOST COMPILER (MEN 25-55)',
+    nameIt: 'HAZR MAN // Reset Cortisolo & Spinta Decisionale',
+    nameEn: 'HAZR MAN // Cortisol Reset & Decision Drive',
+    painIt: 'Per l&apos;uomo di comando che non puo mostrarsi stanco in ufficio, ma sente in silenzio che il cortisolo alto sta svuotando tono muscolare, lucidita pomeridiana e spinta vascolare.',
+    painEn: 'For men in command who cannot afford fatigue, silently facing high cortisol draining muscle tone, afternoon clarity, and vascular drive.',
+    specIt: 'Matrice Attiva: L-Citrullina Malato + Arginina AKG + Polifenoli di Barbabietola + PQQ + Ashwagandha KSM-66 + L-Teanina + L-Tirosina + Zinco e Magnesio Bisglicinato.',
+    specEn: 'Active Matrix: L-Citrulline Malate + Arginine AKG + Beetroot Polyphenols + PQQ + Ashwagandha KSM-66 + L-Theanine + L-Tyrosine + Zinc & Magnesium Bisglycinate.',
+    dossierIt: '<h4>Dossier Tecnico HAZR MAN — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-COB] (Decompressione Surrenalica):</strong> Ashwagandha KSM-66 e L-Teanina abbassano l&apos;allarme dell&apos;asse HPA senza sedazione, mantenendo l&apos;Adulto Biologico lucido.<br><strong>2. Azione [HAZR-MVP] + [HAZR-HPA] (Perfusione NO+):</strong> Citrullina Malato, Arginina AKG, Polifenoli di Barbabietola e Magnesio/Zinco Bisglicinato ripolarizzano la membrana (-70mV) e contrastano il calo fisiologico di ossido nitrico.<br><strong>3. Modalita d&apos;uso:</strong> 1 stick-pack in 250 ml d&apos;acqua al mattino o 30 min prima della fascia di massima richiesta.<br><strong>4. Protocollo 90+4:</strong> 90 giorni ON + 4° mese completamente OFF.</p>',
+    dossierEn: '<h4>Technical Dossier HAZR MAN — Vector Synergy & Protocol</h4><p><strong>1. [HAZR-COB] Action:</strong> Ashwagandha KSM-66 & L-Theanine calm HPA-axis overload without sedation.<br><strong>2. [HAZR-MVP] + [HAZR-HPA] Action:</strong> Citrulline Malate, Arginine AKG, Beetroot Polyphenols & Magnesium/Zinc Bisglycinate restore -70mV cellular polarization and nitric oxide perfusion.<br><strong>3. Usage:</strong> 1 stick-pack in 250 ml water daily.<br><strong>4. 90+4 Rule:</strong> 90 days ON followed by Month 4 completely OFF.</p>',
+    p30: '67,00 €',
+    u30: u('8x228t2RNeco5YJ5w61gs06'),
+    p90: '147,00 €',
+    saveIt: 'Risparmi 54,00 € rispetto ai 3 singoli (201 €) + 4° Mese OFF Gratuito',
+    saveEn: 'Save €54.00 vs 3 single boxes (€201) + Free Month 4 OFF',
+    u90: u('00wfZj1NJfgsgDncYy1gs08')
+  },
+  lady: {
+    code: 'HAZR LADY',
+    vecMatrixIt: 'ARCHITETTURA VETTORIALE: [HAZR-COB 45%] + [HAZR-SAS 35%] + [HAZR-MVP 20%]',
+    vecMatrixEn: 'VECTOR ARCHITECTURE: [HAZR-COB 45%] + [HAZR-SAS 35%] + [HAZR-MVP 20%]',
+    formatIt: 'Flacone Vetro Ambrato da 60 Capsule Vegetali HPMC • 2 capsule/giorno',
+    formatEn: 'Amber Glass Bottle • 60 Vegan HPMC Capsules • 2 caps/day',
+    tagIt: 'COMPILATORE PEAK FLOW & SCUDO ENDOCRINO FEMMINILE',
+    tagEn: 'PEAK FLOW & FEMALE ENDOCRINE SHIELD COMPILER',
+    nameIt: 'HAZR LADY // Equilibrio Neuro-Endocrino & Sonno Profondo',
+    nameEn: 'HAZR LADY // Neuro-Endocrine Balance & Deep Sleep',
+    painIt: 'Per la donna leader che regge insieme responsabilita professionali e personali senza cedere mai, ma la sera si ritrova con il sistema nervoso ancora acceso, sonno leggero e riserve bruciate.',
+    painEn: 'For women leaders carrying high professional and personal loads who experience wired nerves at night, light sleep, and depleted energy reserves.',
+    specIt: 'Matrice Attiva: Agnocasto tit. + Dong Quai tit. + Rodiola Rosea + L-Teanina + N-Acetil-L-Tirosina + PQQ + Zinco e Magnesio Bisglicinato (Zero Stimolanti).',
+    specEn: 'Active Matrix: Chasteberry + Dong Quai + Rhodiola Rosea + L-Theanine + N-Acetyl-L-Tyrosine + PQQ + Zinc & Magnesium Bisglycinate (Zero Stimulants).',
+    dossierIt: '<h4>Dossier Tecnico HAZR LADY — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-COB] (Scudo Neuro-Endocrino):</strong> Agnocasto, Dong Quai e Rodiola stabilizzano la risposta allo stress sull&apos;asse HPA proteggendo l&apos;equilibrio ormonale femminile.<br><strong>2. Azione [HAZR-SAS] + [HAZR-MVP] (Onde Alfa & Sonno Delta):</strong> L-Teanina, PQQ e Magnesio Bisglicinato sincronizzano il tono parasimpatico (HRV), spegnendo l&apos;allarme serale e favorendo sonno profondo.<br><strong>3. Modalita d&apos;uso:</strong> 2 capsule al mattino con acqua.<br><strong>4. Protocollo 90+4:</strong> 3 flaconi per 90 giorni ON + 4° mese OFF a costo zero.</p>',
+    dossierEn: '<h4>Technical Dossier HAZR LADY — Vector Synergy & Protocol</h4><p><strong>1. [HAZR-COB] Action:</strong> Chasteberry, Dong Quai & Rhodiola stabilize HPA-axis stress response.<br><strong>2. [HAZR-SAS] + [HAZR-MVP] Action:</strong> L-Theanine, PQQ & Magnesium Bisglycinate synchronize parasympathetic HRV resonance and restorative sleep.<br><strong>3. Usage:</strong> 2 capsules every morning.<br><strong>4. 90+4 Rule:</strong> 3 bottles for 90 days ON + Month 4 completely OFF.</p>',
+    p30: '67,00 €',
+    u30: u('8x228t2RNeco5YJ5w61gs06'),
+    p90: '147,00 €',
+    saveIt: 'Risparmi 54,00 € rispetto ai 3 singoli (201 €) + 4° Mese OFF Gratuito',
+    saveEn: 'Save €54.00 vs 3 single bottles (€201) + Free Month 4 OFF',
+    u90: u('dRm4gB3VR8S42Mx4s21gs0d')
+  },
+  apex: {
+    code: 'HAZR APEX',
+    vecMatrixIt: 'ARCHITETTURA VETTORIALE: [HAZR-MVP 50%] + [HAZR-SAS 30%] + [HAZR-COB 20%]',
+    vecMatrixEn: 'VECTOR ARCHITECTURE: [HAZR-MVP 50%] + [HAZR-SAS 30%] + [HAZR-COB 20%]',
+    formatIt: 'Barattolo / Box 30 Dosi ad Alta Concentrazione • 1 dose/giorno',
+    formatEn: 'High-Potency Tub / 30 Servings • 1 serving/day',
+    tagIt: 'COMPILATORE PRO ATHLETE, FOUNDER & ALTA INTENSITA',
+    tagEn: 'PRO ATHLETE, FOUNDER & HIGH-INTENSITY COMPILER',
+    nameIt: 'HAZR APEX // Potenza Miofibrillare & Stop al Crollo delle 15:00',
+    nameEn: 'HAZR APEX // Myofibrillar Power & Zero 3 PM Crash',
+    painIt: 'Per imprenditori giovani e sportivi agonisti che spingono al massimo ma subiscono il crollo di lucidita pomeridiano, la saturazione dopaminergica e tempi di recupero sempre piu lunghi.',
+    painEn: 'For high-drive founders and competitive athletes facing afternoon brain fog, dopaminergic saturation, and slower nervous recovery.',
+    specIt: 'Matrice Attiva: Creatina Monoidrato Ultrapura + Beta-Alanina Tamponata + L-Citrullina Malato + Acetil-L-Carnitina + Alfa-GPC + PQQ + Ubichinolo CoQ10 + L-Teanina + Zinco e Magnesio Bisglicinato.',
+    specEn: 'Active Matrix: Ultrapure Creatine Monohydrate + Buffered Beta-Alanine + L-Citrulline Malate + Acetyl-L-Carnitine + Alpha-GPC + PQQ + Ubiquinol CoQ10 + L-Theanine + Zinc & Magnesium Bisglycinate.',
+    dossierIt: '<h4>Dossier Tecnico HAZR APEX — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-MVP] (Saturazione ATP & -70mV):</strong> Creatina ultrapura, Beta-Alanina, Ubichinolo CoQ10 e PQQ massimizzano la resa mitocondriale e la pompa Na+/K+-ATPasi.<br><strong>2. Azione [HAZR-SAS] + [HAZR-COB] (Focus Laser Zero Caffeina):</strong> Alfa-GPC, ALCAR e L-Teanina accelerano la conduzione sinaptica evitando il crash dopaminergico delle 15:00.<br><strong>3. Modalita d&apos;uso:</strong> 1 dose in 250–300 ml d&apos;acqua al mattino o pre-allenamento.<br><strong>4. Protocollo 90+4:</strong> 90 giorni ON + 4° mese OFF a costo zero.</p>',
+    dossierEn: '<h4>Technical Dossier HAZR APEX — Vector Synergy & Protocol</h4><p><strong>1. [HAZR-MVP] Action:</strong> Ultrapure Creatine, Beta-Alanine, Ubiquinol CoQ10 & PQQ saturate mitochondrial ATP and -70mV polarization.<br><strong>2. [HAZR-SAS] + [HAZR-COB] Action:</strong> Alpha-GPC, ALCAR & L-Theanine accelerate synaptic conductance without caffeine crashes.<br><strong>3. Usage:</strong> 1 serving daily in 250–300 ml water.<br><strong>4. 90+4 Rule:</strong> 90 days ON + Month 4 completely OFF.</p>',
+    p30: '67,00 €',
+    u30: u('8x228t2RNeco5YJ5w61gs06'),
+    p90: '147,00 €',
+    saveIt: 'Risparmi 54,00 € rispetto ai 3 singoli (201 €) + 4° Mese OFF Gratuito',
+    saveEn: 'Save €54.00 vs 3 single tubs (€201) + Free Month 4 OFF',
+    u90: u('aFa8wR2RN3xK0Ep0bM1gs0c')
+  },
 long: {
-code: "HAZR LONGEVITY",
-vecMatrixIt: "ARCHITETTURA VETTORIALE: [HAZR-MVP 45%] + [HAZR-EMR 35%] + [HAZR-SAS 20%]",
-vecMatrixEn: "VECTOR ARCHITECTURE: [HAZR-MVP 45%] + [HAZR-EMR 35%] + [HAZR-SAS 20%]",
-formatIt: "Flacone Vetro Ambrato da 90 Capsule Vegetali HPMC 00 • 3 capsule/giorno (2 colazione + 1 pranzo)",
-formatEn: "Amber Glass Bottle • 90 Vegan HPMC 00 Capsules • 3 caps/day (2 breakfast + 1 lunch)",
-tagIt: "COMPILATORE RIGENERAZIONE MITOCONDRIALE & NEUROPROTEZIONE (55+)",
-tagEn: "MITOCHONDRIAL REGENERATION & CHOLINERGIC NEUROPROTECTION (55+)",
-nameIt: "HAZR LONGEVITY 55+ // Rigenerazione Mitocondriale & Neuroprotezione Colinergica",
-nameEn: "HAZR LONGEVITY 55+ // Mitochondrial Regeneration & Cholinergic Neuroprotection",
-painIt: "Per chi ha costruito molto e non accetta il calo di brillantezza mnemonica e vigore fisico, cercando autonomia biologica vera senza palliativi.",
-painEn: "For seasoned leaders who refuse cognitive or physical decline and seek true cellular vitality without synthetic crutches.",
-specIt: "Matrice Attiva Master (mg/die): Acetil-L-Carnitina HCl (500 mg) + Magnesio Bisglicinato (500 mg = 90 mg Mg) + Hericium erinaceus corpo fruttifero tit. 30% polisaccaridi/15% beta-glucani (400 mg) + Alfa-GPC 50% (150 mg) + Ubichinolo ridotto (100 mg) + Zinco Bisglicinato (10 mg Zn) + PQQ Novel Food UE (20 mg) + Niacinamide Vit. B3 (16 mg - 100% VNR).",
-specEn: "Master Active Matrix (mg/day): Acetyl-L-Carnitine HCl (500 mg) + Magnesium Bisglycinate (500 mg = 90 mg Mg) + Hericium erinaceus fruiting body 30% polysaccharides/15% beta-glucans (400 mg) + Alpha-GPC 50% (150 mg) + Reduced Ubiquinol (100 mg) + Zinc Bisglycinate (10 mg Zn) + EU Novel Food PQQ (20 mg) + Niacinamide Vit. B3 (16 mg - 100% NRV).",
-dossierIt: "Dossier Tecnico HAZR LONGEVITY 55+ — Sinergia Vettoriale, Claim EFSA & Avvertenze1. Vitalità Cellulare e Riduzione della Stanchezza (Reg. UE 432/2012): Magnesio e Niacina (Vit. B3) contribuiscono al normale metabolismo energetico e alla riduzione della stanchezza e dell'affaticamento.
-2. Funzione Cognitiva e Sistema Nervoso: Lo Zinco contribuisce alla normale funzione cognitiva; Magnesio e Niacina favoriscono il normale funzionamento del sistema nervoso e la normale funzione psicologica.
-3. Difesa Antiossidante: Lo Zinco contribuisce alla protezione delle cellule dallo stress ossidativo, affiancato dall'azione sinergica di Ubichinolo ridotto, Acetil-L-Carnitina, PQQ ed estratto di Hericium erinaceus.
-4. Modalità d'uso & Regola 90+4: Assumere 3 capsule al giorno con acqua, suddivise in 2 capsule a colazione e 1 capsula a pranzo. Ciclo di 90 giorni ON seguiti da 30 giorni OFF.
-5. Avvertenze (Reg. UE 2015/2283 & Min. Salute): Destinato esclusivamente agli adulti, escluse le donne in gravidanza e in allattamento. Non deve essere consumato se nello stesso giorno vengono assunti altri integratori contenenti sale disodico di pirrolochinolina chinone (PQQ). Consultare il medico prima dell'uso in caso di terapia con anticoagulanti cumarinici.",
-dossierEn: "Technical Dossier HAZR LONGEVITY 55+ — Vector Synergy, EFSA Claims & Safety1. Cellular Vitality & Fatigue Reduction (Reg. EU 432/2012): Magnesium and Niacin (Vit. B3) contribute to normal energy-yielding metabolism and the reduction of tiredness and fatigue.
-2. Cognitive Function & Nervous System: Zinc contributes to normal cognitive function; Magnesium and Niacin contribute to normal functioning of the nervous system and normal psychological function.
-3. Antioxidant Defense: Zinc contributes to the protection of cells from oxidative stress, supported by Reduced Ubiquinol, Acetyl-L-Carnitine, PQQ, and standardized Hericium erinaceus.
-4. Usage & 90+4 Rule: Take 3 capsules daily with water (2 at breakfast and 1 at lunch). 90 days ON followed by 30 days OFF.
-5. Safety & Novel Food Notice (Reg. EU 2015/2283): Intended for adults only, excluding pregnant and lactating women. Do not consume if other food supplements containing PQQ are consumed on the same day. Consult a physician before use if taking coumarin anticoagulants.",
-p30: "67,00 €",
-u30: u("cNi00leAv6JW5YJ2jU1gs05"),
-p90: "197,00 €",
-saveIt: "Include Matrice Master Completa (90 cps/mese) + 4° Mese OFF Gratuito (Valore 261 €)",
-saveEn: "Includes Full Master Matrix (90 caps/mo) + Free Month 4 OFF (€261 Value)",
-u90: u("aFa4gB0JF5FS9aVgaK1gs0a")
-},
-teens: {
-code: "HAZR TEENS",
-vecMatrixIt: "ARCHITETTURA VETTORIALE: [HAZR-SAS 45%] + [HAZR-COB 35%] + [HAZR-EMR 20%]",
-vecMatrixEn: "VECTOR ARCHITECTURE: [HAZR-SAS 45%] + [HAZR-COB 35%] + [HAZR-EMR 20%]",
-formatIt: "Flacone da 90 Capsule Vegetali HPMC 00 • 3 capsule/giorno (2 colazione + 1 pranzo)",
-formatEn: "Bottle of 90 Vegan HPMC 00 Capsules • 3 caps/day (2 breakfast + 1 lunch)",
-tagIt: "RISERVATO AI GENITORI • RAGAZZI E STUDENTI (14-22 ANNI) • ZERO STIMOLANTI",
-tagEn: "FOR PARENTS • TEENS & STUDENTS (AGES 14-22) • ZERO STIMULANTS",
-nameIt: "HAZR TEENS 14-22 // Supporto Mitocondriale & Focus Cognitivo Caffeine-Free",
-nameEn: "HAZR TEENS 14-22 // Mitochondrial Support & Caffeine-Free Cognitive Focus",
-painIt: "La soluzione naturale e sicura per i genitori che vedono il proprio figlio stanco, irritabile, assorbito dagli schermi e senza concentrazione nello studio o nello sport.",
-painEn: "The clean, stimulant-free solution for parents seeing their teen drained by screens, irritable, and struggling to focus in school or sports.",
-specIt: "Matrice Attiva Protettiva (mg/die): Mio-Inositolo (750 mg) + Magnesio Bisglicinato (500 mg = 90 mg Mg) + Acetil-L-Carnitina HCl (250 mg) + Citicolina CDP-Colina Novel Food UE (150 mg) + L-Teanina (100 mg) + Ubichinolo ridotto (50 mg) + Zinco Bisglicinato (7,5 mg Zn) + Niacinamide Vit. B3 (16 mg - 100% VNR) - Zero PQQ, Zero Caffeina.",
-specEn: "Protective Active Matrix (mg/day): Myo-Inositol (750 mg) + Magnesium Bisglycinate (500 mg = 90 mg Mg) + Acetyl-L-Carnitine HCl (250 mg) + EU Novel Food Citicoline CDP-Choline (150 mg) + L-Theanine (100 mg) + Reduced Ubiquinol (50 mg) + Zinc Bisglycinate (7.5 mg Zn) + Niacinamide Vit. B3 (16 mg - 100% NRV) - Zero PQQ, Zero Caffeine.",
-dossierIt: "Dossier Tecnico HAZR TEENS (14-22 Anni) — Sinergia Vettoriale, Claim EFSA & Sicurezza1. Concentrazione e Funzione Cognitiva (Reg. UE 432/2012): Lo Zinco contribuisce alla normale funzione cognitiva e al normale metabolismo dei macronutrienti.
-2. Energia Mentale senza Stimolanti: Magnesio e Niacina (Vit. B3) contribuiscono al normale metabolismo energetico, al normale funzionamento del sistema nervoso, alla normale funzione psicologica e alla riduzione della stanchezza e dell'affaticamento.
-3. Protezione Cellulare: Lo Zinco contribuisce alla protezione delle cellule dallo stress ossidativo, in sinergia con Citicolina, Mio-Inositolo, L-Teanina, Acetil-L-Carnitina e Ubichinolo.
-4. Modalità d'uso & Regola 90+4: Assumere 3 capsule al giorno con acqua, suddivise in 2 capsule a colazione e 1 capsula a pranzo. Ciclo di 90 giorni ON seguiti da 30 giorni OFF.
-5. Sicurezza & Tutela Fascia Giovane (Reg. UE 2015/2283): Formulato nel pieno rispetto della normativa europea per adolescenti dai 14 anni e giovani adulti: totalmente privo di PQQ, caffeina, stimolanti nervini ed estratti ad attività ormonale.",
-dossierEn: "Technical Dossier HAZR TEENS (Ages 14-22) — Vector Synergy, EFSA Claims & Safety1. Concentration & Cognitive Function (Reg. EU 432/2012): Zinc contributes to normal cognitive function and normal macronutrient metabolism.
-2. Stimulant-Free Mental Energy: Magnesium and Niacin (Vit. B3) contribute to normal energy-yielding metabolism, normal functioning of the nervous system, normal psychological function, and reduction of tiredness and fatigue.
-3. Cellular Protection: Zinc contributes to the protection of cells from oxidative stress, paired with Citicoline, Myo-Inositol, L-Theanine, Acetyl-L-Carnitine, and Ubiquinol.
-4. Usage & 90+4 Rule: Take 3 capsules daily with water (2 at breakfast and 1 at lunch). 90 days ON followed by 30 days OFF.
-5. Youth Safety Compliance (Reg. EU 2015/2283): Formulated in full compliance with EU regulations for adolescents aged 14+ and young adults: completely free of PQQ, caffeine, nervous stimulants, and hormonal extracts.",
-p30: "47,00 €",
-u30: u("bJedRbdwr0ly3QB8Ii1gs04"),
-p90: "97,00 €",
-saveIt: "Risparmi 44,00 € rispetto ai 3 singoli (141 €) + 4° Mese OFF Gratuito",
-saveEn: "Save €44.00 vs 3 single bottles (€141) + Free Month 4 OFF",
-u90: u("8x2cN79gbfgsevf6Aa1gs0b")
-}
+    code: 'HAZR LONGEVITY',
+    vecMatrixIt: 'ARCHITETTURA VETTORIALE: [HAZR-EMR 40%] + [HAZR-MVP 35%] + [HAZR-SAS/HPA 25%]',
+    vecMatrixEn: 'VECTOR ARCHITECTURE: [HAZR-EMR 40%] + [HAZR-MVP 35%] + [HAZR-SAS/HPA 25%]',
+    formatIt: 'Flacone Vetro Ambrato da 60 Capsule Vegetali HPMC • 2 capsule/giorno',
+    formatEn: 'Amber Glass Bottle • 60 Vegan HPMC Capsules • 2 caps/day',
+    tagIt: 'COMPILATORE MASTER TIER & LONGEVITY (OVER 55)',
+    tagEn: 'MASTER TIER & LONGEVITY COMPILER (AGE 55+)',
+    nameIt: 'HAZR LONGEVITY // Biogenesi Mitocondriale & Voltaggio -70mV',
+    nameEn: 'HAZR LONGEVITY // Mitochondrial Biogenesis & -70mV Voltage',
+    painIt: 'Per chi ha costruito molto e non accetta il calo di brillantezza mnemonica e vigore fisico, cercando autonomia biologica vera senza palliativi.',
+    painEn: 'For seasoned leaders who refuse cognitive or physical decline and seek true cellular vitality without synthetic crutches.',
+    specIt: 'Matrice Attiva Master: Ubichinolo CoQ10 Ridotto + PQQ + Acetil-L-Carnitina + Alfa-GPC + Hericium Erinaceus + Zinco e Magnesio Bisglicinato.',
+    specEn: 'Master Active Matrix: Reduced Ubiquinol CoQ10 + PQQ + Acetyl-L-Carnitine + Alpha-GPC + Hericium Erinaceus + Zinc & Magnesium Bisglycinate.',
+    dossierIt: '<h4>Dossier Tecnico HAZR LONGEVITY — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-MVP] + [HAZR-EMR]:</strong> PQQ e Ubichinolo stimolano nuovi mitocondri stabilizzando il voltaggio a -70mV e proteggendo i tessuti.<br><strong>2. Azione [HAZR-SAS] + [HAZR-HPA]:</strong> Hericium, Alfa-GPC e ALCAR sostengono memoria attiva e neuroprotezione.<br><strong>3. Uso:</strong> 2 capsule al mattino.<br><strong>4. Regola 90+4:</strong> 90 giorni ON + 4° mese OFF a costo zero.</p>',
+    dossierEn: '<h4>Technical Dossier HAZR LONGEVITY — Vector Synergy & Protocol</h4><p><strong>1. [HAZR-MVP] + [HAZR-EMR] Action:</strong> PQQ & Ubiquinol stimulate mitochondrial biogenesis at -70mV and protect tissue resilience.<br><strong>2. [HAZR-SAS] + [HAZR-HPA] Action:</strong> Hericium, Alpha-GPC & ALCAR support memory and synaptic clarity.<br><strong>3. Usage:</strong> 2 capsules every morning.<br><strong>4. 90+4 Rule:</strong> 90 days ON + Month 4 OFF at zero cost.</p>',
+    p30: '67,00 €',
+    u30: u('cNi00leAv6JW5YJ2jU1gs05'),
+    p90: '197,00 €',
+    saveIt: 'Include Matrice Master Completa + 4° Mese OFF Gratuito (Valore 261 €)',
+    saveEn: 'Includes Full Master Matrix + Free Month 4 OFF (€261 Value)',
+    u90: u('aFa4gB0JF5FS9aVgaK1gs0a')
+  },
+  teens: {
+    code: 'HAZR TEENS',
+    vecMatrixIt: 'ARCHITETTURA VETTORIALE: [HAZR-SAS 45%] + [HAZR-COB 35%] + [HAZR-EMR 20%]',
+    vecMatrixEn: 'VECTOR ARCHITECTURE: [HAZR-SAS 45%] + [HAZR-COB 35%] + [HAZR-EMR 20%]',
+    formatIt: 'Flacone da 60 Capsule Vegetali HPMC • 2 capsule/giorno al mattino',
+    formatEn: 'Bottle of 60 Vegan HPMC Capsules • 2 caps every morning',
+    tagIt: 'RISERVATO AI GENITORI • RAGAZZI E STUDENTI (14-22 ANNI)',
+    tagEn: 'FOR PARENTS • TEENS & STUDENTS (AGES 14-22)',
+    nameIt: 'HAZR TEENS // Reset Dopaminergico & Focus Scolastico/Sportivo',
+    nameEn: 'HAZR TEENS // Dopaminergic Reset & Academic/Sports Focus',
+    painIt: 'La soluzione naturale e sicura per i genitori che vedono il proprio figlio stanco, irritabile, assorbito dagli schermi e senza concentrazione nello studio o nello sport.',
+    painEn: 'The clean, stimulant-free solution for parents seeing their teen drained by screens, irritable, and struggling to focus in school or sports.',
+    specIt: 'Matrice Attiva Protettiva: Mio-Inositolo + L-Teanina + Citicolina + Magnesio Bisglicinato + Zinco Bisglicinato (100% Senza Caffeina ne Eccitanti).',
+    specEn: 'Protective Active Matrix: Myo-Inositol + L-Theanine + Citicoline + Magnesium Bisglycinate + Zinc Bisglycinate (100% Caffeine & Stimulant Free).',
+    dossierIt: '<h4>Dossier Tecnico HAZR TEENS — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-SAS] + [HAZR-EMR]:</strong> Mio-Inositolo e Citicolina ripuliscono il rumore sinaptico da sovraesposizione agli schermi.<br><strong>2. Azione [HAZR-COB]:</strong> L-Teanina e Magnesio Bisglicinato favoriscono concentrazione calma senza caffeina.<br><strong>3. Uso:</strong> 2 capsule al mattino.<br><strong>4. Regola 90+4:</strong> 90 giorni ON + 4° mese OFF a costo zero.</p>',
+    dossierEn: '<h4>Technical Dossier HAZR TEENS — Vector Synergy & Protocol</h4><p><strong>1. [HAZR-SAS] + [HAZR-EMR] Action:</strong> Myo-Inositol & Citicoline recalibrate screen-overloaded dopamine pathways.<br><strong>2. [HAZR-COB] Action:</strong> L-Theanine & Magnesium Bisglycinate promote calm, stimulant-free focus.<br><strong>3. Usage:</strong> 2 capsules every morning.<br><strong>4. 90+4 Rule:</strong> 90 days ON + Month 4 OFF at zero cost.</p>',
+    p30: '47,00 €',
+    u30: u('bJedRbdwr0ly3QB8Ii1gs04'),
+    p90: '97,00 €',
+    saveIt: 'Risparmi 44,00 € rispetto ai 3 singoli (141 €) + 4° Mese OFF Gratuito',
+    saveEn: 'Save €44.00 vs 3 single bottles (€141) + Free Month 4 OFF',
+    u90: u('8x2cN79gbfgsevf6Aa1gs0b')
+  }
 };
+
 function bottleSVG(code) {
-return '' +
-'JOE FENIX METHOD' +
-'' + code + '' +
-'90 DAYS ON • MONTH 4 OFF' +
-'-70mV VOLTAGE' +
-'';
+return 'JOE FENIX METHOD' + code + '90 DAYS ON • MONTH 4 OFF-70mV CELLULAR VOLTAGE';
 }
 function selectVec(vKey) {
 if (!VECTORS[vKey]) return;
 currentVec = vKey;
 document.querySelectorAll('.vec-btn').forEach(el => el.classList.remove('active'));
-const btn = document.getElementById('vbtn-' + vKey);
-if (btn) btn.classList.add('active');
+document.getElementById('vbtn-' + vKey).classList.add('active');
 renderVec();
 }
 function renderVec() {
-const v = VECTORS[currentVec];
-const isEn = (lang === 'en');
-document.getElementById('vecDetail').innerHTML =
-'' + (isEn ? v.tagEn : v.tagIt) + '' +
-'' + (isEn ? v.titleEn : v.titleIt) + '' +
-'' + (isEn ? v.bodyEn : v.bodyIt) + '';
+  const v = VECTORS[currentVec];
+  const isEn = (lang === 'en');
+  document.getElementById('vecDetail').innerHTML =
+    '<div class="vec-tag">' + (isEn ? v.tagEn : v.tagIt) + '</div>' +
+    '<h4>' + (isEn ? v.titleEn : v.titleIt) + '</h4>' +
+    '<div>' + (isEn ? v.bodyEn : v.bodyIt) + '</div>';
 }
+
 function selectProd(key) {
-if (!DATA[key]) return;
-currentKey = key;
-document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
-const tab = document.getElementById('tab-' + key);
-if (tab) tab.classList.add('active');
-renderProd();
+  if (!DATA[key]) return;
+  currentKey = key;
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + key).classList.add('active');
+  renderProd();
 }
+
 function toggleDossier() {
-const p = document.getElementById('dossierPanel');
-if (p) p.style.display = (p.style.display === 'block') ? 'none' : 'block';
+  const p = document.getElementById('dossierPanel');
+  p.style.display = (p.style.display === 'block') ? 'none' : 'block';
 }
+
 function renderProd() {
-const item = DATA[currentKey];
-const isEn = (lang === 'en');
-document.getElementById('prodCard').innerHTML =
-'' +
-'' + bottleSVG(item.code) + 'LOTTO NUMERATO • IT/UE' +
-'' +
-'' + (isEn ? item.tagEn : item.tagIt) + '' +
-'' + (isEn ? item.vecMatrixEn : item.vecMatrixIt) + '' +
-'' + (isEn ? item.nameEn : item.nameIt) + '' +
-'' + (isEn ? item.painEn : item.painIt) + '' +
-'' + (isEn ? 'Format:' : 'Formato:') + ' ' + (isEn ? item.formatEn : item.formatIt) + '
-
-' + (isEn ? item.specEn : item.specIt) + '' +
-'' +
-'' +
-'' + (isEn ? '📄 VIEW FULL TECHNICAL DOSSIER, EFSA CLAIMS & SAFETY BEFORE ORDERING ▼' : '📄 CONSULTA SCHEDA TECNICA, CLAIM EFSA E AVVERTENZE ▼') + '' +
-'' + (isEn ? item.dossierEn : item.dossierIt) + '' + (isEn ? '🖨️ Print / Save Dossier as PDF' : '🖨️ Stampa / Salva Scheda in PDF') + '' +
-'' +
-'' +
-'' +
-'' + (isEn ? 'Option A • Single 30-Day Supply' : 'Opzione A • Singolo 30 Giorni') + '' +
-'' + item.p30 + '' +
-'' + (isEn ? '1 unit (30 days). Full freedom to start and test your first month of cellular calibration.' : '1 flacone/box (30 giorni). Massima libertà per iniziare e testare il primo mese di calibratura.') + '' +
-'' +
-'' + (isEn ? 'ORDER 30 DAYS →' : 'ORDINA SINGOLO 30 GG →') + '' +
-'' +
-'' +
-'' +
-'' + (isEn ? '★ RECOMMENDED BY PROTOCOL (90 + 4)' : '★ CONSIGLIATO DAL PROTOCOLLO (90 + 4)') + '' +
-'' + (isEn ? 'Option B • Full 90-Day Cycle + Month 4 OFF' : 'Opzione B • Ciclo Completo 90 Giorni + 4° Mese OFF') + '' +
-'' + item.p90 + '' +
-'' + (isEn ? item.saveEn : item.saveIt) + '' +
-'' + (isEn ? 'Complete 3-month supply (90 days ON) + Month 4 completely OFF at zero cost to verify autonomous energy.' : 'Fornitura completa per 3 mesi (90 giorni ON) + 4° mese completamente OFF a costo zero per verificare autonomia reale.') + '' +
-'' +
-'' + (isEn ? 'ACTIVATE 90+4 PROTOCOL →' : 'ATTIVA FORMULA 90+4 →') + '' +
-'' +
-'';
+  const item = DATA[currentKey];
+  const isEn = (lang === 'en');
+  document.getElementById('prodCard').innerHTML =
+    '<div class="prod-top">' +
+      '<div class="bottle-box">' + bottleSVG(item.code) + '<div style="font-size:10px;color:#e6b85c;font-weight:800;margin-top:8px;letter-spacing:0.8px;">LOTTO NUMERATO • IT/UE</div></div>' +
+      '<div>' +
+        '<div class="prod-tag">' + (isEn ? item.tagEn : item.tagIt) + '</div>' +
+        '<div class="vec-matrix-pill">' + (isEn ? item.vecMatrixEn : item.vecMatrixIt) + '</div>' +
+        '<h2 class="prod-name">' + (isEn ? item.nameEn : item.nameIt) + '</h2>' +
+        '<p class="prod-pain">' + (isEn ? item.painEn : item.painIt) + '</p>' +
+        '<div class="prod-spec"><strong>' + (isEn ? 'Format:' : 'Formato:') + '</strong> ' + (isEn ? item.formatEn : item.formatIt) + '<br><br>' + (isEn ? item.specEn : item.specIt) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<button type="button" class="btn-dossier" onclick="toggleDossier()">' + (isEn ? '📄 VIEW FULL TECHNICAL DOSSIER & VECTOR SYNERGY BEFORE ORDERING ▼' : '📄 CONSULTA SCHEDA TECNICA, SINERGIA VETTORIALE E DOSAGGI ▼') + '</button>' +
+    '<div class="dossier-panel" id="dossierPanel">' + (isEn ? item.dossierEn : item.dossierIt) + '<button type="button" class="btn-print" onclick="window.print()">' + (isEn ? '🖨️ Print / Save Dossier as PDF' : '🖨️ Stampa / Salva Scheda in PDF') + '</button></div>' +
+    '<div class="buy-grid">' +
+      '<div class="buy-opt">' +
+        '<div>' +
+          '<div class="opt-title">' + (isEn ? 'Option A • Single 30-Day Supply' : 'Opzione A • Singolo 30 Giorni') + '</div>' +
+          '<div class="opt-price">' + item.p30 + '</div>' +
+          '<div class="opt-desc">' + (isEn ? '1 unit (30 days). Full freedom to start and test your first month of cellular calibration.' : '1 flacone/box (30 giorni). Massima liberta per iniziare e testare il primo mese di calibratura.') + '</div>' +
+        '</div>' +
+        '<a href="' + item.u30 + '" target="_blank" class="btn-buy std">' + (isEn ? 'ORDER 30 DAYS →' : 'ORDINA SINGOLO 30 GG →') + '</a>' +
+      '</div>' +
+      '<div class="buy-opt best">' +
+        '<div>' +
+          '<span class="best-pill">' + (isEn ? '★ RECOMMENDED BY PROTOCOL (90 + 4)' : '★ CONSIGLIATO DAL PROTOCOLLO (90 + 4)') + '</span>' +
+          '<div class="opt-title">' + (isEn ? 'Option B • Full 90-Day Cycle + Month 4 OFF' : 'Opzione B • Ciclo Completo 90 Giorni + 4° Mese OFF') + '</div>' +
+          '<div class="opt-price">' + item.p90 + '</div>' +
+          '<div class="opt-save">' + (isEn ? item.saveEn : item.saveIt) + '</div>' +
+          '<div class="opt-desc">' + (isEn ? 'Complete 3-month supply (90 days ON) + Month 4 completely OFF at zero cost to verify autonomous energy.' : 'Fornitura completa per 3 mesi (90 giorni ON) + 4° mese completamente OFF a costo zero per verificare autonomia reale.') + '</div>' +
+        '</div>' +
+        '<a href="' + item.u90 + '" target="_blank" class="btn-buy prm">' + (isEn ? 'ACTIVATE 90+4 PROTOCOL →' : 'ATTIVA FORMULA 90+4 →') + '</a>' +
+      '</div>' +
+    '</div>';
 }
+
 function toggleLang() {
-lang = (lang === 'it') ? 'en' : 'it';
-const isEn = (lang === 'en');
-document.getElementById('t-badge').innerText = isEn ? 'APPLIED EPIGENETIC ENGINEERING • NUMBERED LAB BATCHES' : 'INGEGNERIA EPIGENETICA APPLICATA • LOTTI NUMERATI DI LABORATORIO';
-document.getElementById('t-h1').innerText = isEn ? 'HAZR is the precise bio-regenerative process that makes you Never Better: -70mV cellular repolarization, zero stimulants, zero dependencies.' : 'HAZR è il processo bio-rigenerativo preciso di riattivazione della riprogrammazione epigenetica e ricarica mitocondriale che ti rende Never Better: ripolarizzazione cellulare a -70mV, zero stimolanti, zero dipendenze.';
-document.getElementById('t-sub').innerText = isEn ? 'While Transactional Analysis dismantles limiting psychological life scripts, the HAZR Protocol operates on the cellular matrix through 5 Molecular Vectors calibrated to your neuro-endocrine profile.' : "Mentre l'analisi transazionale smantella i limiti psicologici dei copioni arcaici, il Protocollo HAZR opera sulla matrice cellulare attraverso 5 Vettori Molecolari calibrati sul tuo profilo neuro-endocrino.";
-document.getElementById('t-rule').innerHTML = isEn ? 'THE 90 + 4 GOLDEN RULE (ZERO DEPENDENCIES): Every protocol works for 90 days ON on mitochondrial regeneration (-70mV) followed by a 4th Month completely OFF (zero bottles, zero charges) to verify in the field that your Biological Adult runs autonomously.' : "LA REGOLA D'ORO 90 + 4 (ZERO DIPENDENZE): Ogni protocollo lavora per 90 giorni ON sulla rigenerazione mitocondriale (-70mV) e prevede un 4° mese completamente OFF (zero flaconi, zero addebiti) per verificare sul campo che l'Adulto Biologico cammini in totale autonomia.";
-document.getElementById('t-sci-lbl').innerText = isEn ? 'METHOD & SCIENCE • CLINICAL & REGULATORY PROTOCOL' : 'METODO E SCIENZA • PROTOCOLLO CLINICO & REGOLATORIO';
-document.getElementById('t-sci-sub').innerText = isEn ? 'Clean Label Mitochondrial Bioenergetics • EFSA Compliance & Clinical Transparency' : 'Bioenergetica Mitocondriale Clean Label • Conformità EFSA & Trasparenza Clinica';
-document.getElementById('t-eng-lbl').innerText = isEn ? 'MOLECULAR ARCHITECTURE • FUNCTIONAL BIOCHEMICAL ENGINE' : 'ARCHITETTURA MOLECOLARE • MOTORE BIOCHIMICO FUNZIONALE';
-document.getElementById('t-eng-h2').innerText = isEn ? 'The 5 Molecular Vectors of the HAZR Protocol' : 'I 5 Vettori Molecolari del Protocollo HAZR';
-document.getElementById('t-eng-intro').innerHTML = isEn ? 'Without restoring transmembrane electrical potential to -70mV, the HPA stress axis remains chronically overstimulated, forcing cognition back into defensive Child or rigid Parent states. Explore the 5 Vectors powering our protocols:' : "Senza il ripristino del potenziale elettrochimico a -70mV, l'asse stressogeno HPA resta sovrastimolato e costringe la mente a retrocedere nel Bambino difensivo o nel Genitore rigido. Esplora i 5 Vettori che alimentano i nostri protocolli:";
-document.getElementById('t-sel').innerText = isEn ? '2. SELECT YOUR OPERATIONAL COMPILER (CALIBRATED MULTI-VECTOR MATRIX)' : '2. SCEGLI IL TUO COMPILATORE OPERATIVO (MATRICE POLIVETTORIALE CALIBRATA)';
-document.getElementById('t-lib-tag').innerText = isEn ? 'SCIENTIFIC ARCHITECTURE & OFFICIAL AMAZON SERIES' : 'ARCHITETTURA SCIENTIFICA & COLLANA UFFICIALE AMAZON';
-document.getElementById('t-lib-h2').innerText = 'The Joe Fenix Method: Build · Protect · Fuel';
-document.getElementById('t-lib-p').innerText = isEn ? 'Want to master the biophysics of -70mV cellular voltage, PGC-1α mitochondrial biogenesis, and endogenous GLP-1 / NAD+ activation? Access the official Amazon series page and individual manuals.' : "Vuoi approfondire la biofisica del voltaggio cellulare a -70mV, la biogenesi mitocondriale via PGC-1α e l'attivazione endogena GLP-1 / NAD+? Accedi alla pagina ufficiale della collana e ai singoli manuali su Amazon.";
-document.getElementById('t-b-it').innerText = isEn ? 'BOOK MAI STATO MEGLIO (ITALIAN) →' : 'LIBRO MAI STATO MEGLIO (IT) →';
-document.getElementById('t-b-en').innerText = isEn ? 'BOOK NEVER BETTER (ENGLISH / GLOBAL) →' : 'BOOK NEVER BETTER (EN / GLOBALE) →';
-document.getElementById('t-b-all').innerText = isEn ? 'EXPLORE OFFICIAL AMAZON SERIES & AUTHOR BIO →' : 'ESPLORA LA COLLANA UFFICIALE & BIOGRAFIA SU AMAZON →';
-renderVec();
-renderProd();
+  lang = (lang === 'it') ? 'en' : 'it';
+  const isEn = (lang === 'en');
+  document.getElementById('t-badge').innerText = isEn ? 'APPLIED EPIGENETIC ENGINEERING • NUMBERED LAB BATCHES' : 'INGEGNERIA EPIGENETICA APPLICATA • LOTTI NUMERATI DI LABORATORIO';
+  document.getElementById('t-h1').innerText = isEn ? 'HAZR is the precise bio-regenerative process that makes you Never Better: -70mV cellular repolarization, zero stimulants, zero dependencies.' : 'HAZR è il processo bio-rigenerativo preciso che ti rende Never Better: ripolarizzazione cellulare a -70mV, zero stimolanti, zero dipendenze.';
+  document.getElementById('t-sub').innerText = isEn ? 'While Transactional Analysis dismantles limiting psychological life scripts, the HAZR Protocol operates on the cellular matrix through 5 Molecular Vectors calibrated to your neuro-endocrine profile.' : 'Mentre l&apos;analisi transazionale smantella i limiti psicologici dei copioni arcaici, il Protocollo HAZR opera sulla matrice cellulare attraverso 5 Vettori Molecolari calibrati sul tuo profilo neuro-endocrino.';
+  document.getElementById('t-rule').innerHTML = isEn ? '<strong>THE 90 + 4 GOLDEN RULE (ZERO DEPENDENCIES):</strong> Every protocol works for <strong>90 days ON</strong> on mitochondrial regeneration (-70mV) followed by a <strong>4th Month completely OFF (zero bottles, zero charges)</strong> to verify in the field that your Biological Adult runs autonomously.' : '<strong>LA REGOLA D&apos;ORO 90 + 4 (ZERO DIPENDENZE):</strong> Ogni protocollo lavora per <strong>90 giorni ON</strong> sulla rigenerazione mitocondriale (-70mV) e prevede un <strong>4° mese completamente OFF (zero flaconi, zero addebiti)</strong> per verificare sul campo che l&apos;Adulto Biologico cammini in totale autonomia.';
+  document.getElementById('t-eng-lbl').innerText = isEn ? 'MOLECULAR ARCHITECTURE • FUNCTIONAL BIOCHEMICAL ENGINE' : 'ARCHITETTURA MOLECOLARE • MOTORE BIOCHIMICO FUNZIONALE';
+  document.getElementById('t-eng-h2').innerText = isEn ? 'The 5 Molecular Vectors of the HAZR Protocol' : 'I 5 Vettori Molecolari del Protocollo HAZR';
+  document.getElementById('t-eng-intro').innerHTML = isEn ? 'Without restoring transmembrane electrical potential to <strong>-70mV</strong>, the HPA stress axis remains chronically overstimulated, forcing cognition back into defensive Child or rigid Parent states. Explore the 5 Vectors powering our protocols:' : 'Senza il ripristino del potenziale elettrochimico a <strong>-70mV</strong>, l&apos;asse stressogeno HPA resta sovrastimolato e costringe la mente a retrocedere nel Bambino difensivo o nel Genitore rigido. Esplora i 5 Vettori che alimentano i nostri protocolli:';
+  document.getElementById('t-sel').innerText = isEn ? '2. SELECT YOUR OPERATIONAL COMPILER (CALIBRATED MULTI-VECTOR MATRIX)' : '2. SCEGLI IL TUO COMPILATORE OPERATIVO (MATRICE POLIVETTORIALE CALIBRATA)';
+  document.getElementById('t-lib-tag').innerText = isEn ? 'SCIENTIFIC ARCHITECTURE & OFFICIAL AMAZON SERIES' : 'ARCHITETTURA SCIENTIFICA & COLLANA UFFICIALE AMAZON';
+  document.getElementById('t-lib-h2').innerText = 'The Joe Fenix Method: Build · Protect · Fuel';
+  document.getElementById('t-lib-p').innerText = isEn ? 'Want to master the biophysics of -70mV cellular voltage, PGC-1a mitochondrial biogenesis, and endogenous GLP-1 / NAD+ activation? Access the official Amazon series page and individual manuals.' : 'Vuoi approfondire la biofisica del voltaggio cellulare a -70mV, la biogenesi mitocondriale via PGC-1a e l&apos;attivazione endogena GLP-1 / NAD+? Accedi alla pagina ufficiale della collana e ai singoli manuali su Amazon.';
+  document.getElementById('t-b-it').innerText = isEn ? 'BOOK MAI STATO MEGLIO (ITALIAN) →' : 'LIBRO MAI STATO MEGLIO (IT) →';
+  document.getElementById('t-b-en').innerText = isEn ? 'BOOK NEVER BETTER (ENGLISH / GLOBAL) →' : 'BOOK NEVER BETTER (EN / GLOBALE) →';
+  document.getElementById('t-b-all').innerText = isEn ? 'EXPLORE OFFICIAL AMAZON SERIES & AUTHOR BIO →' : 'ESPLORA LA COLLANA UFFICIALE & BIOGRAFIA SU AMAZON →';
+  renderVec();
+  renderProd();
 }
-function initFromCalculator() {
-const params = new URLSearchParams(window.location.search);
-const urlLang = params.get('lang');
-if (urlLang === 'en') {
-lang = 'it';
-toggleLang();
-}
-const profile = (params.get('profile') || '').toLowerCase();
-const vector = (params.get('vector') || '').toLowerCase();
-const hpa = params.get('hpa');
-const status = params.get('status');
-const mvp = params.get('mvp');
-const cob = params.get('cob');
-if (DATA[profile]) { selectProd(profile); } else { renderProd(); }
-if (VECTORS[vector]) { selectVec(vector); } else { renderVec(); }
-if (hpa || status || mvp || cob) {
-const banner = document.getElementById('calcBanner');
-const metrics = document.getElementById('cb-metrics');
-banner.style.display = 'block';
-let html = '';
-if (hpa) html += 'HPA Overload: ' + hpa + '';
-if (status) html += 'Status: ' + status + '';
-if (mvp) html += 'MVP Target: ' + mvp + ' (-70mV)';
-if (cob) html += 'COB Override: ' + cob + '';
-metrics.innerHTML = html;
-}
-}
-initFromCalculator();
-(function initPartnerRef() {
-const p = new URLSearchParams(window.location.search);
-const refParam = (p.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-if (refParam) localStorage.setItem('jfm_partner_ref', refParam);
-const activeRef = localStorage.getItem('jfm_partner_ref');
-if (!activeRef) return;
-const topbar = document.querySelector('.topbar');
-if (topbar) {
-const badge = document.createElement('div');
-badge.style.cssText = 'background:#16161c;border:1px solid #d4af37;color:#f5f5f7;padding:8px 14px;border-radius:8px;font-size:12px;margin:10px auto 0;max-width:800px;text-align:center;';
-badge.innerHTML = 'PROTOCOLLO ATTIVATO IN COLLABORAZIONE CON PARTNER SCIENTIFICO: ' + activeRef + '';
-topbar.insertAdjacentElement('afterend', badge);
-}
-document.addEventListener('click', function(e) {
-const a = e.target.closest('a.btn-buy');
-if (a && a.href.indexOf('client_reference_id=') === -1) {
-a.href += (a.href.indexOf('?') === -1 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(activeRef);
-}
-});
-})();
 
+function initFromCalculator() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  if (urlLang === 'en') {
+    lang = 'it';
+    toggleLang();
+  }
+  const profile = (params.get('profile') || '').toLowerCase();
+  const vector = (params.get('vector') || '').toLowerCase();
+  const hpa = params.get('hpa');
+  const status = params.get('status');
+  const mvp = params.get('mvp');
+  const cob = params.get('cob');
+
+  if (DATA[profile]) { selectProd(profile); } else { renderProd(); }
+  if (VECTORS[vector]) { selectVec(vector); } else { renderVec(); }
+
+  if (hpa || status || mvp || cob) {
+    const banner = document.getElementById('calcBanner');
+    const metrics = document.getElementById('cb-metrics');
+    banner.style.display = 'block';
+    let html = '';
+    if (hpa) html += '<div class="calc-pill">HPA Overload: <span>' + hpa + '</span></div>';
+    if (status) html += '<div class="calc-pill">Status: <span>' + status + '</span></div>';
+    if (mvp) html += '<div class="calc-pill">MVP Target: <span>' + mvp + ' (-70mV)</span></div>';
+    if (cob) html += '<div class="calc-pill">COB Override: <span>' + cob + '</span></div>';
+    metrics.innerHTML = html;
+  }
+}
+
+initFromCalculator();
+  (function initPartnerRef() {
+  const p = new URLSearchParams(window.location.search);
+  const refParam = (p.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+  if (refParam) localStorage.setItem('jfm_partner_ref', refParam);
+  const activeRef = localStorage.getItem('jfm_partner_ref');
+  if (!activeRef) return;
+  const topbar = document.querySelector('.topbar');
+  if (topbar) {
+    const badge = document.createElement('div');
+    badge.style.cssText = 'background:#16161c;border:1px solid #d4af37;color:#f5f5f7;padding:8px 14px;border-radius:8px;font-size:12px;margin:10px auto 0;max-width:960px;text-align:center;';
+    badge.innerHTML = 'PROTOCOLLO ATTIVATO IN COLLABORAZIONE CON PARTNER SCIENTIFICO: <strong style="color:#d4af37;">' + activeRef + '</strong>';
+    topbar.insertAdjacentElement('afterend', badge);
+  }
+  document.addEventListener('click', function(e) {
+    const a = e.target.closest('a.btn-buy');
+    if (a && a.href.indexOf('client_reference_id=') === -1) {
+      a.href += (a.href.indexOf('?') === -1 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(activeRef);
+    }
+  });
+})();
+</script>
+</body>
+</html>
