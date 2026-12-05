@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOE FENIX METHOD // Biogenesi Mitocondriale & Sovranità Biologica HAZR</title>
+<style>
+  :root { --bg:#0b0b0c; --card:#141417; --card2:#1b1b20; --border:#2b2b33; --accent:#ff5500; --gold:#e6b85c; --green:#5ce68a; --text:#ececec; --muted:#a5a5b0; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 14px 56px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; display:flex; justify-content:center; }
+  .wrap { width:100%; max-width:800px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+  .brand { font-size:12px; font-weight:800; letter-spacing:1.6px; color:var(--accent); text-transform:uppercase; }
+  .lang-btn { background:#1f1f24; color:#fff; border:1px solid #3c3c46; padding:6px 12px; border-radius:5px; font-size:12px; font-weight:700; cursor:pointer; }
+  .lang-btn:hover { border-color:var(--accent); }
+  .badge-lot { display:inline-block; background:rgba(255,85,0,0.14); color:var(--accent); border:1px solid rgba(255,85,0,0.4); font-size:11px; font-weight:800; letter-spacing:1px; padding:5px 10px; border-radius:4px; text-transform:uppercase; margin-bottom:12px; }
+  h1 { font-size:25px; line-height:1.28; margin:0 0 14px; color:#fff; font-weight:800; }
+  .sub { font-size:15px; line-height:1.6; color:var(--muted); margin:0 0 22px; }
+
+  /* BANNER DIAGNOSTICO DAL CALCOLATORE */
+  .calc-banner { display:none; background:linear-gradient(135deg,#1d1712 0%,#12151c 100%); border:1px solid var(--gold); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; margin-bottom:22px; }
+  .calc-banner-title { font-size:11px; font-weight:800; letter-spacing:1.2px; color:var(--gold); text-transform:uppercase; margin-bottom:6px; }
+  .calc-metrics { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .calc-pill { background:#0e0e12; border:1px solid #33333d; padding:6px 10px; border-radius:5px; font-size:12px; color:#fff; font-weight:700; }
+  .calc-pill span { color:var(--accent); }
+
+  .rule-box { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:8px; padding:16px 18px; margin-bottom:26px; font-size:14px; line-height:1.6; }
+  .rule-box strong { color:#fff; }
+
+  /* MOTORE BIOCHIMICO - 5 VETTORI */
+  .engine-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:28px; }
+  .engine-title { font-size:18px; font-weight:800; color:#fff; margin:0 0 10px; }
+  .engine-intro { font-size:13.5px; line-height:1.65; color:#cfcfe0; margin:0 0 16px; }
+  .vec-tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:14px; }
+  @media(max-width:640px){ .vec-tabs { grid-template-columns:1fr 1fr; } }
+  .vec-btn { background:#1c1c22; border:1px solid #34343f; color:#ccc; padding:10px 6px; border-radius:6px; font-size:11px; font-weight:800; text-align:center; cursor:pointer; transition:0.15s; }
+  .vec-btn:hover { border-color:var(--gold); color:#fff; }
+  .vec-btn.active { background:rgba(230,184,92,0.16); border-color:var(--gold); color:var(--gold); }
+  .vec-detail { background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:16px; font-size:13.5px; line-height:1.65; color:#dcdce6; }
+  .vec-detail h4 { margin:0 0 6px; color:var(--gold); font-size:14px; }
+  .vec-tag { display:inline-block; font-size:11px; font-weight:800; color:var(--accent); text-transform:uppercase; margin-bottom:8px; letter-spacing:0.6px; }
+
+  .sec-label { font-size:11px; font-weight:800; letter-spacing:1.4px; color:var(--accent); text-transform:uppercase; margin-bottom:12px; }
+  .tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:20px; }
+  @media(max-width:640px){ .tabs { grid-template-columns:1fr 1fr; } }
+  .tab { background:var(--card); border:1px solid var(--border); color:#ddd; padding:12px 8px; border-radius:7px; font-size:12px; font-weight:800; text-align:center; cursor:pointer; text-transform:uppercase; transition:0.15s; }
+  .tab:hover { border-color:var(--accent); color:#fff; }
+  .tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  .prod-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px; margin-bottom:28px; }
+  .prod-top { display:grid; grid-template-columns:190px 1fr; gap:22px; align-items:center; margin-bottom:20px; }
+  @media(max-width:600px){ .prod-top { grid-template-columns:1fr; text-align:center; } }
+  .bottle-box { background:radial-gradient(circle at center,#26221c 0%,#101013 100%); border:1px solid #353028; border-radius:8px; padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .prod-tag { font-size:11px; font-weight:800; color:var(--gold); letter-spacing:1.2px; text-transform:uppercase; margin-bottom:6px; }
+  .vec-matrix-pill { display:inline-block; background:rgba(230,184,92,0.12); border:1px solid rgba(230,184,92,0.4); color:var(--gold); font-size:11px; font-weight:800; padding:4px 9px; border-radius:4px; margin-bottom:10px; letter-spacing:0.6px; }
+  .prod-name { font-size:22px; font-weight:800; color:#fff; margin:0 0 10px; }
+  .prod-pain { font-size:14px; line-height:1.6; color:#d2d2dc; margin:0 0 12px; }
+  .prod-spec { font-size:12px; color:var(--muted); background:var(--card2); padding:10px 12px; border-radius:6px; border:1px solid var(--border); line-height:1.5; }
+
+  .btn-dossier { display:block; width:100%; background:#1f1f26; color:#fff; border:1px solid #444452; padding:13px; border-radius:7px; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; cursor:pointer; margin-bottom:20px; text-align:center; }
+  .btn-dossier:hover { border-color:var(--gold); color:var(--gold); }
+  .dossier-panel { display:none; background:#101014; border:1px solid #3a352a; border-radius:8px; padding:18px; margin-bottom:20px; font-size:13px; line-height:1.65; color:#d8d8e0; }
+  .dossier-panel h4 { margin:0 0 8px; color:var(--gold); font-size:13px; text-transform:uppercase; letter-spacing:0.8px; }
+  .btn-print { background:transparent; border:1px solid var(--gold); color:var(--gold); padding:8px 14px; border-radius:5px; font-size:12px; font-weight:700; cursor:pointer; margin-top:10px; }
+
+  .buy-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:14px; }
+  @media(max-width:600px){ .buy-grid { grid-template-columns:1fr; } }
+  .buy-opt { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; }
+  .buy-opt.best { border:2px solid var(--accent); background:linear-gradient(180deg,#1f1814 0%,#18181d 100%); position:relative; }
+  .best-pill { display:inline-block; background:var(--accent); color:#fff; font-size:10px; font-weight:800; padding:4px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px; }
+  .opt-title { font-size:14px; font-weight:800; color:#fff; margin:0 0 6px; text-transform:uppercase; }
+  .opt-price { font-size:26px; font-weight:900; color:#fff; margin:4px 0; }
+  .opt-save { font-size:12px; color:var(--green); font-weight:700; margin-bottom:10px; }
+  .opt-desc { font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:16px; }
+  .btn-buy { display:block; width:100%; padding:14px 12px; border-radius:6px; text-align:center; text-decoration:none; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:0.8px; }
+  .btn-buy.std { background:#2a2a33; color:#fff; border:1px solid #454554; }
+  .btn-buy.std:hover { background:#383844; }
+  .btn-buy.prm { background:var(--accent); color:#fff; }
+  .btn-buy.prm:hover { background:#e04b00; }
+
+  .lib-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px; margin-bottom:24px; }
+  .books { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 12px; }
+  @media(max-width:540px){ .books { grid-template-columns:1fr; } }
+  .btn-amz { display:block; background:#1f1f26; color:#fff; border:1px solid #3c3c48; padding:13px 12px; border-radius:6px; text-align:center; text-decoration:none; font-size:12px; font-weight:800; }
+  .btn-amz:hover { border-color:var(--gold); color:var(--gold); }
+  .btn-amz-all { display:block; width:100%; background:rgba(230,184,92,0.12); color:var(--gold); border:1px solid rgba(230,184,92,0.45); padding:13px; border-radius:6px; text-align:center; text-decoration:none; font-size:12px; font-weight:800; }
+  .btn-amz-all:hover { background:rgba(230,184,92,0.2); }
+  .footer { text-align:center; font-size:11px; font-weight:800; letter-spacing:1.4px; color:var(--muted); padding-top:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">JOE FENIX METHOD // BUILD · PROTECT · FUEL</div>
+    <button type="button" class="lang-btn" onclick="toggleLang()">EN / IT</button>
+  </div>
+
+  <!-- BANNER DINAMICO PER UTENTI PROVENIENTI DAL CALCOLATORE -->
+  <div class="calc-banner" id="calcBanner">
+    <div class="calc-banner-title" id="cb-title">⚡ CALIBRAZIONE BIOENERGETICA RILEVATA DAL CALCOLATORE JOE FENIX METHOD</div>
+    <div style="font-size:13px;color:#e5e5ef;line-height:1.5;" id="cb-desc">Il tuo protocollo è stato pre-selezionato automaticamente in base ai tuoi parametri bio-elettrici:</div>
+    <div class="calc-metrics" id="cb-metrics"></div>
+  </div>
+<div class="badge-lot" id="t-badge">BIOGENESI MITOCONDRIALE &amp; SOVRANITÀ BIOLOGICA • LOTTI NUMERATI</div>
+  <h1 id="t-h1">HAZR è il protocollo di Biogenesi Mitocondriale che fonda la tua Sovranità Biologica: ripolarizzazione cellulare a -70mV, attivata dai 5 Vettori Biologici, senza stimolanti né dipendenze.</h1>
+  <p class="sub" id="t-sub">Il metodo integra la Biogenesi Mitocondriale con gli Stati dell'Io dell'Analisi Transazionale: mentre i 5 Vettori Biologici nutrono la matrice cellulare, liberi la mente dai copioni reattivi (Bambino e Genitore) per consolidare l'Adulto Biologico.</p>
+
+  <div class="rule-box" id="t-rule">
+    <strong>LA REGOLA D'ORO 90 + 4 (SOVRANITÀ BIOLOGICA MITOCONDRIALE):</strong> Ogni ciclo prevede <strong>90 giorni ON</strong> dedicati alla biogenesi mitocondriale (-70mV) seguiti da un <strong>4° mese completamente OFF (zero flaconi, zero addebiti)</strong> per verificare sul campo che l'Adulto Biologico operi in piena autonomia.
+  </div>
+
+  <div class="engine-box" id="t-engine-box">
+    <div class="sec-label" id="t-eng-lbl">ARCHITETTURA BIOENERGETICA • MOTORE DEL METODO</div>
+    <h2 class="engine-title" id="t-eng-h2">I 5 Vettori Biologici &amp; gli Stati dell'Io</h2>
+    <p class="engine-intro" id="t-eng-intro">Quando la biogenesi mitocondriale rallenta e il potenziale di membrana (-70mV) cala, l'asse HPA resta sovrastimolato e riporta la mente negli stati difensivi del Bambino o rigidi del Genitore. Esplora i 5 Vettori Biologici che sostengono l'Adulto Biologico:</p>
+    <div class="vec-tabs">
+      <div class="vec-btn active" id="vbtn-mvp" onclick="selectVec('mvp')">1. [HAZR-MVP]<br>-70mV Voltage</div>
+      <div class="vec-btn" id="vbtn-cob" onclick="selectVec('cob')">2. [HAZR-COB]<br>Cortisol Balance</div>
+      <div class="vec-btn" id="vbtn-emr" onclick="selectVec('emr')">3. [HAZR-EMR]<br>Epigenetic Matrix</div>
+      <div class="vec-btn" id="vbtn-sas" onclick="selectVec('sas')">4. [HAZR-SAS]<br>38 Nodes Sync</div>
+      <div class="vec-btn" id="vbtn-hpa" onclick="selectVec('hpa')">5. [HAZR-HPA]<br>Systemic Seal</div>
+    </div>
+    <div class="vec-detail" id="vecDetail"></div>
+  </div>
+  <div style="background:linear-gradient(180deg,#16161b 0%,#111115 100%);border:1px solid #353028;border-top:3px solid #e6b85c;border-radius:10px;padding:22px;margin-bottom:28px;">
+    <div style="font-size:11px;font-weight:800;letter-spacing:1.4px;color:#ff5500;text-transform:uppercase;margin-bottom:8px;">METODO E SCIENZA • RIGORE BIOENERGETICO &amp; TRASPARENZA CLINICA</div>
+    <h2 style="font-size:19px;font-weight:800;color:#fff;margin:0 0 6px;">Perché il Protocollo HAZR fonda la Sovranità Biologica Mitocondriale</h2>
+    <p style="font-size:13px;color:#e6b85c;font-weight:700;margin:0 0 16px;">Biogenesi Mitocondriale Clean Label • Conformità EFSA &amp; Linee Guida Ministero della Salute</p>
+
+    <div style="background:#101014;border:1px solid #26262f;border-radius:8px;padding:15px 16px;margin-bottom:12px;font-size:13.5px;line-height:1.65;color:#dcdce6;">
+      <h3 style="margin:0 0 6px;font-size:14px;color:#e6b85c;text-transform:uppercase;letter-spacing:0.6px;">1. Cosa sono i 5 Vettori Biologici HAZR</h3>
+      <p style="margin:0;">Nel <strong>Joe Fenix Method</strong>, i 5 Vettori Biologici sono calibrazioni fisiologiche di nutrienti ad altissima biodisponibilità (<strong>Ubichinolo ridotto, Acetil-L-Carnitina HCl, Niacinamide Vit. B3, PQQ Novel Food UE e Minerali Bisglicinati</strong>) progettate per sostenere la biogenesi mitocondriale e la normale bioenergetica cellulare in soggetti sani, senza stimolanti.</p>
+    </div>
+
+    <div style="background:#101014;border:1px solid #26262f;border-radius:8px;padding:15px 16px;margin-bottom:12px;font-size:13.5px;line-height:1.65;color:#dcdce6;">
+      <h3 style="margin:0 0 6px;font-size:14px;color:#e6b85c;text-transform:uppercase;letter-spacing:0.6px;">2. Rigore Scientifico &amp; Conformità Normativa</h3>
+      <p style="margin:0;">Ogni formula utilizza dosaggi reali dichiarati al milligrammo conformi al <strong>Reg. (UE) 432/2012</strong>, al <strong>Reg. (UE) 2015/2283 (Novel Food)</strong> e alle linee guida del <strong>Ministero della Salute</strong>, con avvertenze mirate per i singoli casi e tutela dedicata della fascia 14–22 anni (priva di PQQ e stimolanti).</p>
+    </div>
+    <div style="background:#101014;border:1px solid #26262f;border-radius:8px;padding:15px 16px;font-size:13.5px;line-height:1.65;color:#dcdce6;">
+      <h3 style="margin:0 0 8px;font-size:14px;color:#e6b85c;text-transform:uppercase;letter-spacing:0.6px;">3. Nucleo Mitocondriale Completo sulle 5 Referenze Clean Label</h3>
+      <ul style="margin:0;padding-left:18px;">
+        <li style="margin-bottom:5px;"><strong>HAZR MAN</strong>: Biogenesi mitocondriale e asse HPA (Ubichinolo, ALCAR, PQQ, Niacinamide).</li>
+        <li style="margin-bottom:5px;"><strong>HAZR LADY</strong>: Supporto mitocondriale ed equilibrio neuro-ormonale femminile (Rodiola, Agnocasto, Ubichinolo, PQQ).</li>
+        <li style="margin-bottom:5px;"><strong>HAZR APEX</strong>: Bioenergetica pura e vitalità neuromuscolare (Creatina, ALCAR, Ubichinolo, PQQ).</li>
+        <li style="margin-bottom:5px;"><strong>HAZR LONGEVITY 55+</strong>: Biogenesi mitocondriale e lucidità cognitiva (ALCAR, Hericium, Alfa-GPC, Ubichinolo, PQQ).</li>
+        <li><strong>HAZR TEENS 14–22</strong>: Supporto cognitivo e mitocondriale senza stimolanti né PQQ (Mio-Inositolo, ALCAR, Citicolina, L-Teanina).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="hazr-protocol-section">
+    <div class="sec-label" id="t-sel">2. SCEGLI IL TUO PROTOCOLLO (ATTIVAZIONE DEI 5 VETTORI BIOLOGICI)</div>
+    <div class="tabs">
+    <div class="lib-box" id="never-better-book-section">
+    <div class="sec-label" id="t-lib-tag">ARCHITETTURA SCIENTIFICA &amp; COLLANA UFFICIALE AMAZON</div>
+    <h2 style="margin:0 0 10px;font-size:20px;color:#fff;" id="t-lib-h2">The Joe Fenix Method: Build · Protect · Fuel</h2>
+    <p style="margin:0;font-size:14px;line-height:1.6;color:var(--muted);" id="t-lib-p">Vuoi approfondire la Biogenesi Mitocondriale, la Sovranità Biologica (-70mV) e l'integrazione con gli Stati dell'Io della Psicologia Transazionale? Accedi alla pagina ufficiale della collana e ai manuali su Amazon.</p>
+    <div class="books">
+      <a href="https://amazon.it" target="_blank" class="btn-amz" id="t-b-it">LIBRO MAI STATO MEGLIO (IT) →</a>
+      <a href="https://amazon.com" target="_blank" class="btn-amz" id="t-b-en">BOOK NEVER BETTER (EN / GLOBAL) →</a>
+    </div>
+    <a href="https://amazon.com" target="_blank" class="btn-amz-all" id="t-b-all">ESPLORA LA COLLANA UFFICIALE &amp; BIOGRAFIA SU AMAZON →</a>
+  </div>
+
+  <div class="footer">JOE FENIX METHOD • NEVER BETTER • BUILD · PROTECT · FUEL</div>
+</div>
+cob: {
+    tagIt: 'VETTORE BIOLOGICO 2 • CORTISOL BALANCE',
+    tagEn: 'BIOLOGICAL VECTOR 2 • CORTISOL BALANCE',
+    titleIt: '[HAZR - COB]: Equilibrio dell\'Asse HPA e Adulto Biologico',
+    titleEn: '[HAZR - COB]: HPA Axis Balance & Biological Adult',
+    bodyIt: 'Sinergia di adattogeni titolati e L-Teanina per favorire il rilassamento alfa senza sedazione, sostenendo la risposta fisiologica allo stress quotidiano e mantenendo attivo lo Stato dell\'Io dell\'<strong>Adulto Biologico</strong>.',
+    bodyEn: 'Synergy of standardized adaptogens and L-Theanine to promote non-sedating Alpha relaxation, supporting daily stress resilience and keeping the <strong>Biological Adult</strong> ego state in command.'
+  },
+  emr: {
+    tagIt: 'VETTORE BIOLOGICO 3 • EPIGENETIC MATRIX',
+    tagEn: 'BIOLOGICAL VECTOR 3 • EPIGENETIC MATRIX',
+    titleIt: '[HAZR - EMR]: Supporto alla Metilazione e Integrità Cellulare',
+    titleEn: '[HAZR - EMR]: Methylation Support & Cellular Integrity',
+    bodyIt: 'Apporta cofattori metilici e antiossidanti mitocondriali per sostenere il fisiologico ciclo dell\'omocisteina, la protezione dallo stress ossidativo e la longevità cellulare.',
+    bodyEn: 'Delivers methyl cofactors and mitochondrial antioxidants to support normal homocysteine metabolism, oxidative stress protection, and cellular longevity.'const DATA = {
+  man: {
+    code: 'HAZR MAN',
+    vecMatrixIt: 'VETTORI BIOLOGICI: [HAZR-COB 50%] + [HAZR-MVP 35%] + [HAZR-HPA 15%]',
+    vecMatrixEn: 'BIOLOGICAL VECTORS: [HAZR-COB 50%] + [HAZR-MVP 35%] + [HAZR-HPA 15%]',
+    formatIt: 'Box 30 Stick-Pack Solubili (Gusto Neutro/Agrumi) • 1 dose/giorno',
+    formatEn: 'Box of 30 Soluble Stick-Packs • 1 serving/day',
+    tagIt: 'PROTOCOLLO EXECUTIVE & VITALITÀ (UOMO 25-55 ANNI)',
+    tagEn: 'EXECUTIVE & VITALITY PROTOCOL (MEN 25-55)',
+    nameIt: 'HAZR MAN // Biogenesi Mitocondriale & Lucidità Decisionale',
+    nameEn: 'HAZR MAN // Mitochondrial Biogenesis & Decision Clarity',
+    painIt: 'Per l\'uomo di responsabilità che affronta ritmi elevati e desidera sostenere la biogenesi mitocondriale, la lucidità pomeridiana e l\'equilibrio dell\'asse dello stress senza stimolanti.',
+    painEn: 'For men of responsibility managing high workloads who want to support mitochondrial biogenesis, afternoon clarity, and stress-axis balance without stimulants.',
+    specIt: 'Matrice Attiva: Ubichinolo + ALCAR + PQQ + Niacinamide + L-Citrullina Malato + Arginina AKG + Polifenoli di Barbabietola + Ashwagandha KSM-66 + L-Teanina + Zinco e Magnesio Bisglicinato.',
+    specEn: 'Active Matrix: Ubiquinol + ALCAR + PQQ + Niacinamide + L-Citrulline Malate + Arginine AKG + Beetroot Polyphenols + Ashwagandha KSM-66 + L-Theanine + Zinc & Magnesium Bisglycinate.',
+    lady: {
+    code: 'HAZR LADY',
+    vecMatrixIt: 'VETTORI BIOLOGICI: [HAZR-COB 45%] + [HAZR-SAS 35%] + [HAZR-MVP 20%]',
+    vecMatrixEn: 'BIOLOGICAL VECTORS: [HAZR-COB 45%] + [HAZR-SAS 35%] + [HAZR-MVP 20%]',
+    formatIt: 'Flacone Vetro Ambrato da 60 Capsule Vegetali HPMC • 2 capsule/giorno',
+    formatEn: 'Amber Glass Bottle • 60 Vegan HPMC Capsules • 2 caps/day',
+    tagIt: 'PROTOCOLLO EQUILIBRIO & VITALITÀ FEMMINILE',
+    tagEn: 'FEMALE BALANCE & VITALITY PROTOCOL',
+    nameIt: 'HAZR LADY // Biogenesi Mitocondriale & Equilibrio Neuro-Endocrino',
+    nameEn: 'HAZR LADY // Mitochondrial Biogenesis & Neuro-Endocrine Balance',
+    painIt: 'Per la donna che sostiene alte responsabilità quotidiane e desidera proteggere le riserve mitocondriali, l\'equilibrio neuro-ormonale e un riposo notturno rigenerante.',
+    painEn: 'For women managing high daily responsibilities who want to protect mitochondrial reserves, neuro-hormonal balance, and restorative sleep.',
+    specIt: 'Matrice Attiva: Ubichinolo + PQQ + Niacinamide + Agnocasto tit. + Dong Quai tit. + Rodiola Rosea + L-Teanina + N-Acetil-L-Tirosina + Zinco e Magnesio Bisglicinato (Zero Stimolanti).',
+    specEn: 'Active Matrix: Ubiquinol + PQQ + Niacinamide + Chasteberry + Dong Quai + Rhodiola Rosea + L-Theanine + N-Acetyl-L-Tyrosine + Zinc & Magnesium Bisglycinate (Zero Stimulants).',
+    dossierIt: '<h4>Dossier Tecnico HAZR LADY — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-COB] + Adulto Biologico:</strong> Agnocasto, Dong Quai e Rodiola favoriscono il fisiologico equilibrio femminile.<br><strong>2. Azione [HAZR-SAS] + [HAZR-MVP]:</strong> Ubichinolo, PQQ, L-Teanina e Magnesio Bisglicinato sostengono la biogenesi mitocondriale (-70mV) e il tono parasimpatico serale.<br><strong>3. Modalità d\'uso:</strong> 2 capsule al mattino con acqua.<br><strong>4. Protocollo 90+4:</strong> 90 giorni ON + 4° mese OFF a costo zero.</p>',
+  apex: {
+    code: 'HAZR APEX',
+    vecMatrixIt: 'VETTORI BIOLOGICI: [HAZR-MVP 50%] + [HAZR-SAS 30%] + [HAZR-COB 20%]',
+    vecMatrixEn: 'BIOLOGICAL VECTORS: [HAZR-MVP 50%] + [HAZR-SAS 30%] + [HAZR-COB 20%]',
+    formatIt: 'Barattolo / Box 30 Dosi ad Alta Concentrazione • 1 dose/giorno',
+    formatEn: 'High-Potency Tub / 30 Servings • 1 serving/day',
+    tagIt: 'PROTOCOLLO SPORT, FOUNDER & ALTA INTENSITÀ',
+    tagEn: 'PRO ATHLETE, FOUNDER & HIGH-INTENSITY PROTOCOL',
+    nameIt: 'HAZR APEX // Biogenesi Mitocondriale & Tenuta Pomeridiana',
+    nameEn: 'HAZR APEX // Mitochondrial Biogenesis & Afternoon Drive',
+    painIt: 'Per imprenditori e sportivi ad alta intensità che vogliono massimizzare la biogenesi mitocondriale, la lucidità mentale continua e il recupero muscolare senza cali pomeridiani.',
+    painEn: 'For high-drive founders and athletes seeking peak mitochondrial biogenesis, sustained mental clarity, and faster recovery without afternoon crashes.',
+    specIt: 'Matrice Attiva: Creatina Monoidrato + Beta-Alanina + L-Citrullina Malato + ALCAR + Alfa-GPC + PQQ + Ubichinolo + Niacinamide + L-Teanina + Zinco e Magnesio Bisglicinato.',
+    specEn: 'Active Matrix: Creatine Monohydrate + Beta-Alanine + L-Citrulline Malate + ALCAR + Alpha-GPC + PQQ + Ubiquinol + Niacinamide + L-Theanine + Zinc & Magnesium Bisglycinate.',
+    dossierIt: '<h4>Dossier Tecnico HAZR APEX — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-MVP] (Biogenesi & -70mV):</strong> Creatina, Ubichinolo, PQQ e ALCAR sostengono la sintesi di ATP e il potenziale cellulare.<br><strong>2. Azione [HAZR-SAS] + [HAZR-COB]:</strong> Alfa-GPC e L-Teanina favoriscono lucidità mentale stabile senza stimolanti.<br><strong>3. Modalità d\'uso:</strong> 1 dose in 250–300 ml d\'acqua al mattino o pre-attività.<br><strong>4. Protocollo 90+4:</strong> 90 giorni ON + 4° mese OFF a costo zero.</p>',
+    dossierEn: '<h4>Technical Dossier HAZR APEX — Vector Synergy & Protocol</h4><p><strong>1. [HAZR-MVP] Action:</strong> Creatine, Ubiquinol, PQQ & ALCAR support mitochondrial ATP synthesis and -70mV polarization.<br><strong>2. [HAZR-SAS] + [HAZR-COB] Action:</strong> Alpha-GPC & L-Theanine promote steady focus without stimulants.<br><strong>3. Usage:</strong> 1 serving daily in 250–300 ml water.<br><strong>4. 90+4 Rule:</strong> 90 days ON + Month 4 completely OFF.</p>',
+    p30: '77,00 €',
+    u30: u('8x228t2RNeco5YJ5w61gs06'),
+    p90: '177,00 €',
+    saveIt: 'Risparmi 54,00 € rispetto ai 3 singoli (231 €) + 4° Mese OFF Gratuito',
+    saveEn: 'Save €54.00 vs 3 single tubs (€231) + Free Month 4 OFF',
+    u90: u('00wfZj1NJfgsgDncYy1gs08')
+  },
+    long: {
+    code: 'HAZR LONGEVITY',
+    vecMatrixIt: 'VETTORI BIOLOGICI: [HAZR-EMR 40%] + [HAZR-MVP 35%] + [HAZR-SAS/HPA 25%]',
+    vecMatrixEn: 'BIOLOGICAL VECTORS: [HAZR-EMR 40%] + [HAZR-MVP 35%] + [HAZR-SAS/HPA 25%]',
+    formatIt: 'Flacone Vetro Ambrato da 90 Capsule Vegetali HPMC • 3 capsule/giorno',
+    formatEn: 'Amber Glass Bottle • 90 Vegan HPMC Capsules • 3 caps/day',
+    tagIt: 'PROTOCOLLO MASTER TIER & LONGEVITY (OVER 55)',
+    tagEn: 'MASTER TIER & LONGEVITY PROTOCOL (AGE 55+)',
+    nameIt: 'HAZR LONGEVITY // Biogenesi Mitocondriale & Sovranità 55+',
+    nameEn: 'HAZR LONGEVITY // Mitochondrial Biogenesis & 55+ Sovereignty',
+    painIt: 'Per chi ha costruito esperienza e desidera preservare biogenesi mitocondriale, brillantezza mnemonica e sovranità biologica nel tempo senza palliativi.',
+    painEn: 'For seasoned leaders seeking to preserve mitochondrial biogenesis, memory clarity, and biological sovereignty without synthetic crutches.',
+    specIt: 'Matrice Attiva Master: Ubichinolo + PQQ + ALCAR + Niacinamide + Alfa-GPC + Hericium Erinaceus + Zinco e Magnesio Bisglicinato.',
+    specEn: 'Master Active Matrix: Ubiquinol + PQQ + ALCAR + Niacinamide + Alpha-GPC + Hericium Erinaceus + Zinc & Magnesium Bisglycinate.',
+    dossierIt: '<h4>Dossier Tecnico HAZR LONGEVITY — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-MVP] + [HAZR-EMR]:</strong> PQQ e Ubichinolo sostengono la biogenesi mitocondriale (-70mV) e la protezione cellulare.<br><strong>2. Azione [HAZR-SAS] + [HAZR-HPA]:</strong> Hericium, Alfa-GPC e ALCAR supportano memoria attiva e lucidità.<br><strong>3. Uso:</strong> 3 capsule al giorno (2 a colazione + 1 a pranzo).<br><strong>4. Regola 90+4:</strong> 90 giorni ON + 4° mese OFF a costo zero.</p>',
+    dossierEn: '<h4>Technical Dossier HAZR LONGEVITY — Vector Synergy & Protocol</h4><p><strong>1. [HAZR-MVP] + [HAZR-EMR] Action:</strong> PQQ & Ubiquinol support mitochondrial biogenesis (-70mV) and cellular protection.<br><strong>2. [HAZR-SAS] + [HAZR-HPA] Action:</strong> Hericium, Alpha-GPC & ALCAR support active memory and clarity.<br><strong>3. Usage:</strong> 3 capsules daily (2 at breakfast + 1 at lunch).<br><strong>4. 90+4 Rule:</strong> 90 days ON + Month 4 OFF at zero cost.</p>',
+     teens: {
+    code: 'HAZR TEENS',
+    vecMatrixIt: 'VETTORI BIOLOGICI: [HAZR-SAS 45%] + [HAZR-COB 35%] + [HAZR-EMR 20%]',
+    vecMatrixEn: 'BIOLOGICAL VECTORS: [HAZR-SAS 45%] + [HAZR-COB 35%] + [HAZR-EMR 20%]',
+    formatIt: 'Flacone da 90 Capsule Vegetali HPMC • 3 capsule/giorno',
+    formatEn: 'Bottle of 90 Vegan HPMC Capsules • 3 caps/day',
+    tagIt: 'RISERVATO AI GENITORI • RAGAZZI E STUDENTI (14-22 ANNI)',
+    tagEn: 'FOR PARENTS • TEENS & STUDENTS (AGES 14-22)',
+    nameIt: 'HAZR TEENS // Supporto Mitocondriale & Focus Senza Stimolanti',
+    nameEn: 'HAZR TEENS // Stimulant-Free Mitochondrial & Focus Support',
+    painIt: 'La formula dedicata ai genitori per sostenere l\'energia cellulare, l\'equilibrio emotivo e la concentrazione nello studio e nello sport dei ragazzi dai 14 ai 22 anni, senza stimolanti né PQQ.',
+    painEn: 'The clean, stimulant-free and PQQ-free formula for parents supporting cellular energy, emotional balance, and study/sports focus for teens ages 14–22.',
+    specIt: 'Matrice Attiva Protettiva: Mio-Inositolo + ALCAR + Citicolina + L-Teanina + Ubichinolo + Niacinamide + Magnesio e Zinco Bisglicinato (Zero Caffeina, Zero Stimolanti, Zero PQQ).',
+    specEn: 'Protective Active Matrix: Myo-Inositol + ALCAR + Citicoline + L-Theanine + Ubiquinol + Niacinamide + Magnesium & Zinc Bisglycinate (Zero Caffeine, Zero Stimulants, Zero PQQ).',
+    dossierIt: '<h4>Dossier Tecnico HAZR TEENS — Sinergia Vettoriale & Uso</h4><p><strong>1. Azione [HAZR-SAS] + [HAZR-EMR]:</strong> Mio-Inositolo e Citicolina sostengono la lucidità cognitiva e il focus.<br><strong>2. Azione [HAZR-COB] + Supporto Mitocondriale:</strong> L-Teanina, Ubichinolo e Magnesio Bisglicinato favoriscono concentrazione calma senza caffeina né PQQ.<br><strong>3. Uso:</strong> 3 capsule al giorno (2 a colazione + 1 a pranzo).<br><strong>4. Regola 90+4:</strong> 90 giorni ON + 4° mese OFF a costo zero.</p>',
+    dossierEn: '<h4>Technical Dossier HAZR TEENS — Vector Synergy & Protocol</h4><p><strong>1. [HAZR-SAS] + [HAZR-EMR] Action:</strong> Myo-Inositol & Citicoline support cognitive clarity and focus.<br><strong>2. [HAZR-COB] + Mitochondrial Support:</strong> L-Theanine, Ubiquinol & Magnesium Bisglycinate promote calm focus without caffeine or PQQ.<br><strong>3. Usage:</strong> 3 capsules daily (2 at breakfast + 1 at lunch).<br><strong>4. 90+4 Rule:</strong> 90 days ON + Month 4 OFF at zero cost.</p>',
+    p30: '47,00 €',
+    u30: u('bJedRbdwr0ly3QB8Ii1gs04'),
+    p90: '97,00 €',
+    saveIt: 'Risparmi 44,00 € rispetto ai 3 singoli (141 €) + 4° Mese OFF Gratuito',
+    saveEn: 'Save €44.00 vs 3 single bottles (€141) + Free Month 4 OFF',
+    u90: u('8x2cN79gbfgsevf6Aa1gs0b')
+  }
+};
+    function bottleSVG(code) {
+  return '<div style="font-size:10px;color:#a5a5b0;font-weight:800;letter-spacing:1px;">JOE FENIX METHOD</div><div style="font-size:16px;color:#fff;font-weight:900;margin:6px 0;">' + code + '</div><div style="font-size:10px;color:#5ce68a;font-weight:700;">90 DAYS ON • MONTH 4 OFF<br>-70mV CELLULAR VOLTAGE</div>';
+}
+
+function selectVec(vKey) {
+  if (!VECTORS[vKey]) return;
+  currentVec = vKey;
+  document.querySelectorAll('.vec-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('vbtn-' + vKey).classList.add('active');
+  renderVec();
+}
+
+function renderVec() {
+  const v = VECTORS[currentVec];
+  const isEn = (lang === 'en');
+  document.getElementById('vecDetail').innerHTML =
+    '<div class="vec-tag">' + (isEn ? v.tagEn : v.tagIt) + '</div>' +
+    '<h4>' + (isEn ? v.titleEn : v.titleIt) + '</h4>' +
+    '<div>' + (isEn ? v.bodyEn : v.bodyIt) + '</div>';
+}
+
+function selectProd(key) {
+  if (!DATA[key]) return;
+  currentKey = key;
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + key).classList.add('active');
+  renderProd();
+}
+
+function toggleDossier() {
+  const p = document.getElementById('dossierPanel');
+  p.style.display = (p.style.display === 'block') ? 'none' : 'block';
+}
+    function renderProd() {
+  const item = DATA[currentKey];
+  const isEn = (lang === 'en');
+  document.getElementById('prodCard').innerHTML =
+    '<div class="prod-top">' +
+      '<div class="bottle-box">' + bottleSVG(item.code) + '<div style="font-size:10px;color:#e6b85c;font-weight:800;margin-top:8px;letter-spacing:0.8px;">LOTTO NUMERATO • IT/UE</div></div>' +
+      '<div>' +
+        '<div class="prod-tag">' + (isEn ? item.tagEn : item.tagIt) + '</div>' +
+        '<div class="vec-matrix-pill">' + (isEn ? item.vecMatrixEn : item.vecMatrixIt) + '</div>' +
+        '<h2 class="prod-name">' + (isEn ? item.nameEn : item.nameIt) + '</h2>' +
+        '<p class="prod-pain">' + (isEn ? item.painEn : item.painIt) + '</p>' +
+        '<div class="prod-spec"><strong>' + (isEn ? 'Format:' : 'Formato:') + '</strong> ' + (isEn ? item.formatEn : item.formatIt) + '<br><br>' + (isEn ? item.specEn : item.specIt) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<button type="button" class="btn-dossier" onclick="toggleDossier()">' + (isEn ? '📄 VIEW FULL TECHNICAL DOSSIER & VECTOR SYNERGY ▼' : '📄 CONSULTA SCHEDA TECNICA, SINERGIA VETTORIALE E DOSAGGI ▼') + '</button>' +
+    '<div class="dossier-panel" id="dossierPanel">' + (isEn ? item.dossierEn : item.dossierIt) + '<button type="button" class="btn-print" onclick="window.print()">' + (isEn ? '🖨️ Print / Save Dossier as PDF' : '🖨️ Stampa / Salva Scheda in PDF') + '</button></div>' +
+    '<div class="buy-grid">' +
+      '<div class="buy-opt">' +
+        '<div>' +
+          '<div class="opt-title">' + (isEn ? 'Option A • Single 30-Day Supply' : 'Opzione A • Singolo 30 Giorni') + '</div>' +
+          '<div class="opt-price">' + item.p30 + '</div>' +
+          '<div class="opt-desc">' + (isEn ? '1 unit (30 days). Full freedom to start and test your first month.' : '1 flacone/box (30 giorni). Massima libertà per iniziare e testare il primo mese.') + '</div>' +
+        '</div>' +
+        '<a href="' + item.u30 + '" target="_blank" class="btn-buy std">' + (isEn ? 'ORDER 30 DAYS →' : 'ORDINA SINGOLO 30 GG →') + '</a>' +
+      '</div>' +
+      '<div class="buy-opt best">' +
+        '<div>' +
+          '<span class="best-pill">' + (isEn ? '★ RECOMMENDED BY PROTOCOL (90 + 4)' : '★ CONSIGLIATO DAL PROTOCOLLO (90 + 4)') + '</span>' +
+          '<div class="opt-title">' + (isEn ? 'Option B • Full 90-Day Cycle + Month 4 OFF' : 'Opzione B • Ciclo Completo 90 Giorni + 4° Mese OFF') + '</div>' +
+          '<div class="opt-price">' + item.p90 + '</div>' +
+          '<div class="opt-save">' + (isEn ? item.saveEn : item.saveIt) + '</div>' +
+          '<div class="opt-desc">' + (isEn ? 'Complete 3-month supply (90 days ON) + Month 4 completely OFF at zero cost to verify biological sovereignty.' : 'Fornitura completa per 3 mesi (90 giorni ON) + 4° mese completamente OFF a costo zero per verificare la tua sovranità biologica.') + '</div>' +
+        '</div>' +
+        '<a href="' + item.u90 + '" target="_blank" class="btn-buy prm">' + (isEn ? 'ACTIVATE 90+4 PROTOCOL →' : 'ATTIVA FORMULA 90+4 →') + '</a>' +
+      '</div>' +
+    '</div>';
+}
+    function toggleLang() {
+  lang = (lang === 'it') ? 'en' : 'it';
+  const isEn = (lang === 'en');
+  document.getElementById('t-badge').innerText = isEn ? 'MITOCHONDRIAL BIOGENESIS & BIOLOGICAL SOVEREIGNTY • NUMBERED BATCHES' : 'BIOGENESI MITOCONDRIALE & SOVRANITÀ BIOLOGICA • LOTTI NUMERATI';
+  document.getElementById('t-h1').innerText = isEn ? 'HAZR is the Mitochondrial Biogenesis protocol grounding your Biological Sovereignty: -70mV cellular repolarization activated by 5 Biological Vectors, zero stimulants, zero dependencies.' : 'HAZR è il protocollo di Biogenesi Mitocondriale che fonda la tua Sovranità Biologica: ripolarizzazione cellulare a -70mV, attivata dai 5 Vettori Biologici, senza stimolanti né dipendenze.';
+  document.getElementById('t-sub').innerText = isEn ? 'The method integrates Mitochondrial Biogenesis with Transactional Analysis Ego States: while the 5 Biological Vectors nourish the cellular matrix, you free your mind from reactive scripts (Child and Parent) to consolidate the Biological Adult.' : 'Il metodo integra la Biogenesi Mitocondriale con gli Stati dell\'Io dell\'Analisi Transazionale: mentre i 5 Vettori Biologici nutrono la matrice cellulare, liberi la mente dai copioni reattivi (Bambino e Genitore) per consolidare l\'Adulto Biologico.';
+  document.getElementById('t-rule').innerHTML = isEn ? '<strong>THE 90 + 4 GOLDEN RULE (MITOCHONDRIAL BIOLOGICAL SOVEREIGNTY):</strong> Every cycle runs <strong>90 days ON</strong> dedicated to mitochondrial biogenesis (-70mV) followed by a <strong>4th Month completely OFF (zero bottles, zero charges)</strong> to verify in the field that your Biological Adult operates in full autonomy.' : '<strong>LA REGOLA D\'ORO 90 + 4 (SOVRANITÀ BIOLOGICA MITOCONDRIALE):</strong> Ogni ciclo prevede <strong>90 giorni ON</strong> dedicati alla biogenesi mitocondriale (-70mV) seguiti da un <strong>4° mese completamente OFF (zero flaconi, zero addebiti)</strong> per verificare sul campo che l\'Adulto Biologico operi in piena autonomia.';
+  document.getElementById('t-eng-lbl').innerText = isEn ? 'BIOENERGETIC ARCHITECTURE • ENGINE OF THE METHOD' : 'ARCHITETTURA BIOENERGETICA • MOTORE DEL METODO';
+  document.getElementById('t-eng-h2').innerText = isEn ? 'The 5 Biological Vectors & Ego States' : 'I 5 Vettori Biologici & gli Stati dell\'Io';
+  document.getElementById('t-eng-intro').innerHTML = isEn ? 'When mitochondrial biogenesis slows and membrane potential (-70mV) drops, the HPA axis stays overstimulated and pulls cognition back into defensive Child or rigid Parent states. Explore the 5 Biological Vectors sustaining the Biological Adult:' : 'Quando la biogenesi mitocondriale rallenta e il potenziale di membrana (-70mV) cala, l\'asse HPA resta sovrastimolato e riporta la mente negli stati difensivi del Bambino o rigidi del Genitore. Esplora i 5 Vettori Biologici che sostengono l\'Adulto Biologico:';
+  document.getElementById('t-sel').innerText = isEn ? '2. SELECT YOUR PROTOCOL (ACTIVATION OF THE 5 BIOLOGICAL VECTORS)' : '2. SCEGLI IL TUO PROTOCOLLO (ATTIVAZIONE DEI 5 VETTORI BIOLOGICI)';
+  document.getElementById('t-lib-tag').innerText = isEn ? 'SCIENTIFIC ARCHITECTURE & OFFICIAL AMAZON SERIES' : 'ARCHITETTURA SCIENTIFICA & COLLANA UFFICIALE AMAZON';
+  document.getElementById('t-lib-h2').innerText = 'The Joe Fenix Method: Build · Protect · Fuel';
+  document.getElementById('t-lib-p').innerText = isEn ? 'Want to master Mitochondrial Biogenesis, Biological Sovereignty (-70mV), and Transactional Analysis Ego States? Access the official Amazon series page and manuals.' : 'Vuoi approfondire la Biogenesi Mitocondriale, la Sovranità Biologica (-70mV) e l\'integrazione con gli Stati dell\'Io della Psicologia Transazionale? Accedi alla pagina ufficiale della collana e ai manuali su Amazon.';
+  document.getElementById('t-b-it').innerText = isEn ? 'BOOK MAI STATO MEGLIO (ITALIAN) →' : 'LIBRO MAI STATO MEGLIO (IT) →';
+  document.getElementById('t-b-en').innerText = isEn ? 'BOOK NEVER BETTER (ENGLISH / GLOBAL) →' : 'BOOK NEVER BETTER (EN / GLOBAL) →';
+  document.getElementById('t-b-all').innerText = isEn ? 'EXPLORE OFFICIAL AMAZON SERIES & BIOGRAPHY →' : 'ESPLORA LA COLLANA UFFICIALE & BIOGRAFIA SU AMAZON →';
+  renderVec();
+  renderProd();
+}
+
+function initFromCalculator() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  if (urlLang === 'en') {
+    lang = 'it';
+    toggleLang();
+  }
+  const profile = (params.get('profile') || '').toLowerCase();
+  const vector = (params.get('vector') || '').toLowerCase();
+  const hpa = params.get('hpa');
+  const status = params.get('status');
+  const mvp = params.get('mvp');
+  const cob = params.get('cob');
+
+  if (DATA[profile]) { selectProd(profile); } else { renderProd(); }
+  if (VECTORS[vector]) { selectVec(vector); } else { renderVec(); }
+
+  if (hpa || status || mvp || cob) {
+    const banner = document.getElementById('calcBanner');
+    const metrics = document.getElementById('cb-metrics');
+    banner.style.display = 'block';
+    let html = '';
+    if (hpa) html += '<div class="calc-pill">HPA Overload: <span>' + hpa + '</span></div>';
+    if (status) html += '<div class="calc-pill">Status: <span>' + status + '</span></div>';
+    if (mvp) html += '<div class="calc-pill">MVP Target: <span>' + mvp + ' (-70mV)</span></div>';
+    if (cob) html += '<div class="calc-pill">COB Override: <span>' + cob + '</span></div>';
+    metrics.innerHTML = html;
+  }
+}
+
+initFromCalculator();
+
+(function initPartnerRef() {
+  const p = new URLSearchParams(window.location.search);
+  const refParam = (p.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+  if (refParam) localStorage.setItem('jfm_partner_ref', refParam);
+  const activeRef = localStorage.getItem('jfm_partner_ref');
+  if (!activeRef) return;
+  const topbar = document.querySelector('.topbar');
+  if (topbar) {
+    const badge = document.createElement('div');
+    badge.style.cssText = 'background:#16161c;border:1px solid #d4af37;color:#f5f5f7;padding:8px 14px;border-radius:8px;font-size:12px;margin:10px auto 0;max-width:960px;text-align:center;';
+    badge.innerHTML = 'PROTOCOLLO ATTIVATO IN COLLABORAZIONE CON PARTNER SCIENTIFICO: <strong style="color:#d4af37;">' + activeRef + '</strong>';
+    topbar.insertAdjacentElement('afterend', badge);
+  }
+  document.addEventListener('click', function(e) {
+    const a = e.target.closest('a.btn-buy');
+    if (a && a.href.indexOf('client_reference_id=') === -1) {
+      a.href += (a.href.indexOf('?') === -1 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(activeRef);
+    }
+  });
+})();
+</script>
+</body>
+</html>
