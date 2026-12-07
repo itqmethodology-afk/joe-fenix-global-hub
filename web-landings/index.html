@@ -1,163 +1,148 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JOE FENIX METHOD - EPIGENETIC MATRIX INTERACTIVE SYSTEM</title>
-    <style>
-        :root {
-            --bg-absolute: #050505;
-            --surface-dark: #0d0d0d;
-            --border-neon: #ff5500;
-            --text-sovereign: #ffffff;
-            --text-muted: #888888;
-        }
-        body {
-            background-color: var(--bg-absolute);
-            color: var(--text-sovereign);
-            font-family: 'Courier New', Courier, monospace;
-            margin: 0;
-            padding: 40px;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        header {
-            border-bottom: 2px solid var(--border-neon);
-            padding-bottom: 20px;
-            margin-bottom: 40px;
-        }
-        h1 {
-            font-size: 28px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin: 0;
-        }
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-top: 5px;
-        }
-        .grid-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-        .matrix-box {
-            background-color: var(--surface-dark);
-            border: 1px solid #222;
-            padding: 30px;
-            border-radius: 4px;
-        }
-        .matrix-box.active {
-            border-color: var(--border-neon);
-        }
-        h2 {
-            font-size: 18px;
-            text-transform: uppercase;
-            margin-top: 0;
-            border-left: 3px solid var(--border-neon);
-            padding-left: 10px;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            font-size: 12px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            color: var(--text-muted);
-        }
-        input, select {
-            width: 100%;
-            background: #151515;
-            border: 1px solid #333;
-            color: white;
-            padding: 12px;
-            font-family: monospace;
-            box-sizing: border-box;
-        }
-        input:focus, select:focus {
-            border-color: var(--border-neon);
-            outline: none;
-        }
-        .btn-action {
-            background-color: var(--border-neon);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            text-transform: uppercase;
-            font-weight: bold;
-            letter-spacing: 1px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 20px;
-        }
-        .vector-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .vector-item {
-            padding: 15px 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-        .vector-tag {
-            color: var(--border-neon);
-            font-weight: bold;
-            margin-right: 10px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joe Fenix Method — Epigenetic Matrix &amp; EM-Calc Hub</title>
+  <style>
+    :root { --bg:#0b0b0e; --card:#141419; --border:#26262f; --gold:#e5b869; --accent:#ff5e1a; --green:#2ecc71; --text:#f4f4f6; --muted:#9a9aa6; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .topbar { border-bottom:1px solid var(--border); padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .brand { font-weight:800; letter-spacing:1px; font-size:15px; color:#fff; text-decoration:none; }
+    .brand span { color:var(--gold); }
+    .wrap { max-width:860px; margin:0 auto; padding:28px 20px 60px; }
+    .box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:20px; }
+    .tag { font-size:11px; font-weight:800; letter-spacing:1.2px; color:var(--gold); text-transform:uppercase; margin-bottom:8px; }
+    h1 { margin:0 0 10px; font-size:26px; line-height:1.25; }
+    .sub { color:var(--muted); font-size:14.5px; line-height:1.6; margin:0; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+    @media(max-width:640px){ .steps { grid-template-columns:1fr; } .grid2 { grid-template-columns:1fr !important; } }
+    .step { background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:12px; font-size:12.5px; line-height:1.5; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    label { display:block; font-size:12px; font-weight:700; color:#d8d8e2; margin-bottom:6px; }
+    input, select { width:100%; background:#0f0f13; border:1px solid var(--border); border-radius:8px; padding:11px 12px; color:#fff; font-size:14px; }
+    .chk { display:flex; align-items:center; gap:10px; background:#0f0f13; border:1px solid var(--border); border-radius:8px; padding:11px 12px; cursor:pointer; font-size:13.5px; }
+    .chk input { width:auto; margin:0; }
+    .btn { width:100%; background:linear-gradient(135deg,var(--gold),#c9963e); color:#0b0b0e; border:none; border-radius:10px; padding:15px; font-size:15px; font-weight:800; cursor:pointer; text-transform:uppercase; letter-spacing:0.6px; }
+    .btn-go { display:block; text-align:center; background:linear-gradient(135deg,var(--green),#23a85b); color:#07130c; text-decoration:none; border-radius:10px; padding:15px; font-size:15px; font-weight:800; margin-top:14px; }
+    .res-box { display:none; border:1px solid var(--gold); background:#111116; border-radius:10px; padding:20px; margin-top:18px; }
+    .pill { display:inline-block; background:rgba(229,184,105,0.14); border:1px solid rgba(229,184,105,0.4); color:var(--gold); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; margin:3px 4px 3px 0; }
+  </style>
 </head>
 <body>
+  <div class="topbar">
+    <a class="brand" href="https://joe-fenix-method.com">JOE FENIX <span>METHOD</span> // EM-CALC HUB</a>
+    <a href="https://joe-fenix-method.com" style="color:var(--gold); font-size:12px; font-weight:700; text-decoration:none;">VAI AI PROTOCOLLI HAZR (90+4) →</a>
+  </div>
 
-<div class="container">
-    <header>
-        <h1>[ EPIGENETIC MATRIX CALCULATOR ]</h1>
-        <div class="subtitle">HAZR: The Regenerative Process that makes you Never Better. Master Core UI.</div>
-    </header>
-
-    <div class="grid-layout">
-        <!-- SEZIONE INPUT CALCOLATORE EM-CALC -->
-        <div class="matrix-box active" id="em-calc-ui">
-            <h2>Estrazione Parametri Biomeccanici</h2>
-            <div id="calculator-form">
-                <div class="form-group">
-                    <label>Pressione Cognitiva / Stress Score (1-100)</label>
-                    <input type="number" id="stressInput" min="1" max="100" value="50">
-                </div>
-                <div class="form-group">
-                    <label>Ore di Sonno Profondo / Sleep Hours</label>
-                    <input type="number" id="sleepInput" min="1" max="12" value="7">
-                </div>
-                <div class="form-group">
-                    <label>Rilevamento Asimmetria Posturale (38 Punti)</label>
-                    <select id="postureInput">
-                        <option value="false">Allineamento Sovrano (Stabile)</option>
-                        <option value="true">Disallineamento Somatico Rilevato</option>
-                    </select>
-                </div>
-                <button class="btn-action" id="bootCalcBtn">Esegui Boot Algoritmo</button>
-            </div>
-        </div>
-
-        <!-- SEZIONE OUTPUT HARDWARE HAZR -->
-        <div class="matrix-box" id="hazr-protocol-section">
-            <h2>Configurazione Vettori HAZR</h2>
-            <ul class="vector-list">
-                <li class="vector-item"><span class="vector-tag">[ HAZR-MVP ]</span> Membrane Voltage Potential (-70mV Base)</li>
-                <li class="vector-item"><span class="vector-tag">[ HAZR-COB ]</span> Cortisol Override Blocker</li>
-                <li class="vector-item"><span class="vector-tag">[ HAZR-EMR ]</span> Epigenetic Matrix Restoration</li>
-                <li class="vector-item"><span class="vector-tag">[ HAZR-SAS ]</span> Somatic Alignment Synchronizer (38 Nodes)</li>
-                <li class="vector-item"><span class="vector-tag">[ HAZR-HPA ]</span> High-Performance Amplification Seal</li>
-            </ul>
-        </div>
+  <div class="wrap">
+    <div class="box" style="border-top:3px solid var(--gold);">
+      <div class="tag">LA MAPPA EVOLUTIVA • DALLA NUTRIZIONE ALLA SOVRANITÀ BIOLOGICA</div>
+      <h1>Calcolatore Bioenergetico &amp; Telemetria EM-Calc</h1>
+      <p class="sub">Scopri il tuo Indice di Sovraccarico Asse HPA, i Vettori Biologici prioritari per ripristinare il potenziale cellulare a <strong>-70mV</strong> e il tuo percorso verso l'<strong>Adulto Biologico</strong>.</p>
+      <div class="steps">
+        <div class="step"><strong style="color:var(--accent);">1. Build · Protect · Fuel</strong><br>"La Migliore Versione di Te": spegni l'infiammazione a tavola.</div>
+        <div class="step" style="border-color:var(--gold);"><strong style="color:var(--gold);">2. Biogenesi (-70mV)</strong><br>"Never Better": 5 Vettori Biologici senza stimolanti (Ciclo 90+4).</div>
+        <div class="step"><strong style="color:var(--green);">3. Top the World</strong><br>Libertà psicologica e forza decisionale per costruire il tuo futuro.</div>
+      </div>
     </div>
-</div>
 
-<script src="../core-app/em-calculator.js"></script>
-<script src="../core-app/routing.js"></script>
+    <div class="box">
+      <div class="tag">INSERISCI I TUOI PARAMETRI DI TELEMETRIA</div>
+      <div class="grid2">
+        <div>
+          <label for="ageInput">Età (anni)</label>
+          <input type="number" id="ageInput" min="14" max="99" value="38">
+        </div>
+        <div>
+          <label for="genderInput">Profilo Biologico</label>
+          <select id="genderInput">
+            <option value="male">Uomo</option>
+            <option value="female">Donna</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="goalInput">Obiettivo / Stile di Vita</label>
+          <select id="goalInput">
+            <option value="executive">Executive / Lavoro &amp; Responsabilità</option>
+            <option value="apex">APEX / Alta Intensità, Sport &amp; Founder</option>
+            <option value="longevity">Longevity / Memoria &amp; Vitalità 55+</option>
+            <option value="student">Studio &amp; Concentrazione (14–22 anni)</option>
+          </select>
+        </div>
+        <div>
+          <label for="stressInput">Carico di Stress Quotidiano (1 - 100)</label>
+          <input type="number" id="stressInput" min="1" max="100" value="72">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="sleepInput">Qualità del Sonno &amp; Recupero (1 - 100)</label>
+          <input type="number" id="sleepInput" min="1" max="100" value="48">
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <label class="chk" style="width:100%;">
+            <input type="checkbox" id="posturalInput" checked>
+            <span>Tensione cervicale, postura rigida o calo pomeridiano</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="button" class="btn" id="bootCalcBtn">ESEGUI ANALISI EM-CALC &amp; GENERA PROTOCOLLO →</button>
+
+      <div class="res-box" id="resBox">
+        <div class="tag" id="resStatus">DIAGNOSI COMPLETATA</div>
+        <h2 style="margin:0 0 8px; font-size:20px; color:#fff;" id="resTitle">Profilo Consigliato</h2>
+        <p style="margin:0 0 12px; font-size:14px; line-height:1.6; color:#dcdce6;" id="resDesc"></p>
+        <div id="resPills"></div>
+        <a href="https://joe-fenix-method.com" class="btn-go" id="resLink">APRI IL TUO PROTOCOLLO PERSONALIZZATO SU WELCOME HUB →</a>
+      </div>
+    </div>
+  </div>
+  <script src="../core-app/em-calculator.js"></script>
+  <script>
+    const LABELS = {
+      man: 'HAZR MAN // Executive (Uomo 25–55 anni)',
+      lady: 'HAZR LADY // Leader (Donna 25–55 anni)',
+      apex: 'HAZR APEX // Atleti, Imprenditori & Founder',
+      long: 'HAZR LONGEVITY 55+ // Master Tier (Over 55)',
+      teens: 'HAZR TEENS 14–22 // Studenti & Giovani Sportivi (Riservato ai Genitori)'
+    };
+
+    document.getElementById('bootCalcBtn').addEventListener('click', function() {
+      const calc = new EMCalculator();
+      const data = calc.calculateMatrixProfile({
+        age: document.getElementById('ageInput').value,
+        gender: document.getElementById('genderInput').value,
+        goal: document.getElementById('goalInput').value,
+        stress: document.getElementById('stressInput').value,
+        sleep: document.getElementById('sleepInput').value,
+        posturalIssue: document.getElementById('posturalInput').checked
+      });
+
+      const p = data.recommendedProfile;
+      const hubDomain = 'https://welcome.joe-fenix-method.com';
+      const query = '?profile=' + p + '&hpa=' + data.hpaOverloadIndex + '&status=' + data.status + '&mvp=HIGH&cob=ACTIVE';
+
+      document.getElementById('resStatus').innerText = 'INDICE SOVRACCARICO HPA: ' + data.hpaOverloadIndex + '/100 • STATO: ' + data.status;
+      document.getElementById('resTitle').innerText = 'Protocollo Consigliato: ' + LABELS[p];
+      document.getElementById('resDesc').innerText = 'Step 1: avvia subito le 3 regole Build · Protect · Fuel per spegnere l\'infiammazione a tavola. Step 2: attiva la Biogenesi Mitocondriale (-70mV) senza stimolanti con il ciclo 90 giorni ON + 4° mese OFF.';
+      document.getElementById('resPills').innerHTML =
+        '<span class="pill">[HAZR-MVP] -70mV</span>' +
+        (data.vectors.cob.active ? '<span class="pill">[HAZR-COB] Cortisolo</span>' : '') +
+        '<span class="pill">[HAZR-EMR] Mitocondri</span>' +
+        (data.vectors.sas.active ? '<span class="pill">[HAZR-SAS] 38 Nodi</span>' : '') +
+        (data.vectors.hpa.active ? '<span class="pill">[HAZR-HPA] Scudo Asse</span>' : '');
+
+      document.getElementById('resLink').href = hubDomain + '/' + query;
+      document.getElementById('resBox').style.display = 'block';
+    });
+  </script>
 </body>
 </html>
+
