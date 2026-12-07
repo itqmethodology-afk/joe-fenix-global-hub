@@ -33,6 +33,8 @@
   .engine-intro { font-size:13.5px; line-height:1.65; color:#cfcfe0; margin:0 0 16px; }
   .vec-tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:14px; }
   @media(max-width:640px){ .vec-tabs { grid-template-columns:1fr 1fr; } }
+    @media(max-width:640px){ #t-map-steps { grid-template-columns:1fr !important; } }
+
   .vec-btn { background:#1c1c22; border:1px solid #34343f; color:#ccc; padding:10px 6px; border-radius:6px; font-size:11px; font-weight:800; text-align:center; cursor:pointer; transition:0.15s; }
   .vec-btn:hover { border-color:var(--gold); color:#fff; }
   .vec-btn.active { background:rgba(230,184,92,0.16); border-color:var(--gold); color:var(--gold); }
@@ -101,6 +103,37 @@
     <div style="font-size:13px;color:#e5e5ef;line-height:1.5;" id="cb-desc">Il tuo protocollo è stato pre-selezionato automaticamente in base ai tuoi parametri bio-elettrici:</div>
     <div class="calc-metrics" id="cb-metrics"></div>
   </div>
+    <div class="engine-box" id="t-map-box" style="border-top:3px solid var(--gold); margin-bottom:24px;">
+    <div class="sec-label" id="t-map-lbl">LA MAPPA EVOLUTIVA DEL METODO • DAL CORPO AL FUTURO</div>
+    <h2 class="engine-title" id="t-map-h2" style="font-size:21px;">Il Cammino verso l'Adulto Biologico: dalla tua Migliore Versione fino a <em>Top the World</em></h2>
+    <p class="engine-intro" id="t-map-intro">Un percorso progressivo in 3 tappe per portarti in uno stato di completa <strong>libertà psicologica</strong> e <strong>Sovranità Biologica Mitocondriale</strong> — la condizione in cui puoi dire davvero: <em>"Never Better — Mai Stato Meglio"</em>.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px;" id="t-map-steps">
+      <div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;">
+        <div style="font-size:10px; font-weight:800; color:var(--accent); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 1 • LA FONDAMENTA</div>
+        <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"La Migliore Versione di Te"</div>
+        <div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Spegni l'infiammazione silente a tavola con le 3 regole quotidiane <strong>Build · Protect · Fuel</strong> e ripulisci il terreno cellulare.</div>
+      </div>
+      <div style="background:#101014; border:1px solid var(--gold); border-radius:8px; padding:14px;">
+        <div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 2 • L'ATTIVAZIONE</div>
+        <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Never Better" (Adulto Biologico)</div>
+        <div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">I <strong>5 Vettori Biologici</strong> attivano la <strong>Biogenesi Mitocondriale (-70mV)</strong> senza stimolanti, liberandoti dai copioni reattivi verso la <strong>Sovranità Biologica</strong>.</div>
+      </div>
+      <div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;">
+        <div style="font-size:10px; font-weight:800; color:var(--green); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 3 • L'ESPANSIONE</div>
+        <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Top the World"</div>
+        <div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Uscito dall'emergenza biologica, trasformi l'energia in visione strategica e piena padronanza per <strong>costruire il tuo futuro</strong>.</div>
+      </div>
+    </div>
+
+    <div style="background:#101014; border:1px solid #26262f; border-radius:8px; padding:14px 16px; font-size:13px; line-height:1.6; color:#dcdce6;" id="t-map-ben">
+      <div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">I 3 BENEFICI CONCRETI CHE CONQUISTI LUNGO IL CAMMINO</div>
+      <div><strong style="color:#fff;">• Benefici Fisici:</strong> Energia mitocondriale pulita tutto il giorno, recupero rapido e sonno profondo — zero caffeina né stimolanti.</div>
+      <div><strong style="color:#fff;">• Benefici Psicologici:</strong> Libertà dagli automatismi dello stress, calma interiore e stabilità emotiva fuori dagli stati reattivi.</div>
+      <div><strong style="color:#fff;">• Capacità Decisionale:</strong> Lucidità mentale superiore, chiarezza strategica e forza d'azione per guidare il tuo futuro.</div>
+    </div>
+  </div>
+
 <div class="badge-lot" id="t-badge">BIOGENESI MITOCONDRIALE &amp; SOVRANITÀ BIOLOGICA • LOTTI NUMERATI</div>
   <h1 id="t-h1">HAZR è il protocollo di Biogenesi Mitocondriale che fonda la tua Sovranità Biologica: ripolarizzazione cellulare a -70mV, attivata dai 5 Vettori Biologici, senza stimolanti né dipendenze.</h1>
   <p class="sub" id="t-sub">Il metodo integra la Biogenesi Mitocondriale con gli Stati dell'Io dell'Analisi Transazionale: mentre i 5 Vettori Biologici nutrono la matrice cellulare, liberi la mente dai copioni reattivi (Bambino e Genitore) per consolidare l'Adulto Biologico.</p>
@@ -427,6 +460,16 @@ function renderProd() {
 function toggleLang() {
   lang = (lang === 'it') ? 'en' : 'it';
   const isEn = (lang === 'en');
+    document.getElementById('t-map-lbl').innerText = isEn ? 'EVOLUTIONARY MAP OF THE METHOD • FROM BODY TO FUTURE' : 'LA MAPPA EVOLUTIVA DEL METODO • DAL CORPO AL FUTURO';
+  document.getElementById('t-map-h2').innerHTML = isEn ? 'The Path to the Biological Adult: from your Best Version to <em>Top the World</em>' : 'Il Cammino verso l\'Adulto Biologico: dalla tua Migliore Versione fino a <em>Top the World</em>';
+  document.getElementById('t-map-intro').innerHTML = isEn ? 'A progressive 3-step journey leading you to complete <strong>psychological freedom</strong> and <strong>Mitochondrial Biological Sovereignty</strong> — the state where you can truly say: <em>"Never Better"</em>.' : 'Un percorso progressivo in 3 tappe per portarti in uno stato di completa <strong>libertà psicologica</strong> e <strong>Sovranità Biologica Mitocondriale</strong> — la condizione in cui puoi dire davvero: <em>"Never Better — Mai Stato Meglio"</em>.';
+  document.getElementById('t-map-steps').innerHTML = isEn
+    ? '<div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--accent); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 1 • THE FOUNDATION</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"The Best Version of You"</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Extinguish silent inflammation at the table with the 3 daily rules <strong>Build · Protect · Fuel</strong> and clean your cellular terrain.</div></div><div style="background:#101014; border:1px solid var(--gold); border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 2 • THE ACTIVATION</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Never Better" (Biological Adult)</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">The <strong>5 Biological Vectors</strong> activate <strong>Mitochondrial Biogenesis (-70mV)</strong> without stimulants, freeing you from reactive scripts toward <strong>Biological Sovereignty</strong>.</div></div><div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--green); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 3 • THE EXPANSION</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Top the World"</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Free from biological emergency, you turn energy into strategic vision and full mastery to <strong>build your future</strong>.</div></div>'
+    : '<div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--accent); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 1 • LA FONDAMENTA</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"La Migliore Versione di Te"</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Spegni l\'infiammazione silente a tavola con le 3 regole quotidiane <strong>Build · Protect · Fuel</strong> e ripulisci il terreno cellulare.</div></div><div style="background:#101014; border:1px solid var(--gold); border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 2 • L\'ATTIVAZIONE</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Never Better" (Adulto Biologico)</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">I <strong>5 Vettori Biologici</strong> attivano la <strong>Biogenesi Mitocondriale (-70mV)</strong> senza stimolanti, liberandoti dai copioni reattivi verso la <strong>Sovranità Biologica</strong>.</div></div><div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--green); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 3 • L\'ESPANSIONE</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Top the World"</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Uscito dall\'emergenza biologica, trasformi l\'energia in visione strategica e piena padronanza per <strong>costruire il tuo futuro</strong>.</div></div>';
+  document.getElementById('t-map-ben').innerHTML = isEn
+    ? '<div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">THE 3 CONCRETE BENEFITS YOU GAIN ALONG THE PATH</div><div><strong style="color:#fff;">• Physical Benefits:</strong> Clean mitochondrial energy all day, fast recovery, and deep sleep — zero caffeine or stimulants.</div><div><strong style="color:#fff;">• Psychological Benefits:</strong> Freedom from stress automatisms, inner calm, and emotional stability outside reactive states.</div><div><strong style="color:#fff;">• Decision-Making Capacity:</strong> Superior mental clarity, strategic focus, and drive to lead your future.</div>'
+    : '<div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">I 3 BENEFICI CONCRETI CHE CONQUISTI LUNGO IL CAMMINO</div><div><strong style="color:#fff;">• Benefici Fisici:</strong> Energia mitocondriale pulita tutto il giorno, recupero rapido e sonno profondo — zero caffeina né stimolanti.</div><div><strong style="color:#fff;">• Benefici Psicologici:</strong> Libertà dagli automatismi dello stress, calma interiore e stabilità emotiva fuori dagli stati reattivi.</div><div><strong style="color:#fff;">• Capacità Decisionale:</strong> Lucidità mentale superiore, chiarezza strategica e forza d\'azione per guidare il tuo futuro.</div>';
+
   document.getElementById('t-badge').innerText = isEn ? 'APPLIED EPIGENETIC ENGINEERING • NUMBERED LAB BATCHES' : 'INGEGNERIA EPIGENETICA APPLICATA • LOTTI NUMERATI DI LABORATORIO';
   document.getElementById('t-h1').innerText = isEn ? 'HAZR is the precise bio-regenerative process that makes you Never Better: -70mV cellular repolarization, zero stimulants, zero dependencies.' : 'HAZR è il processo bio-rigenerativo preciso che ti rende Never Better: ripolarizzazione cellulare a -70mV, zero stimolanti, zero dipendenze.';
   document.getElementById('t-sub').innerText = isEn ? 'While Transactional Analysis dismantles limiting psychological life scripts, the 
