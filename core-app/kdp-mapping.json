@@ -1,32 +1,46 @@
 {
   "distributionPlatform": "Amazon KDP",
   "author": "Joe Fenix",
-  "trilogyTitle": "Joe Fenix Method Somatic Core",
+  "seriesTitle": "The Joe Fenix Method: Build · Protect · Fuel — Never Better",
+  "seriesCatalogUrl": "https://amazon.com/dp/B0H4L111N6",
   "books": {
-    "book3_never_better": {
-      "title": "Never Better: Il Protocollo di Reset Biologico per Leader ad Alta Performance",
-      "formats": {
-        "hardcover_stampa": {
-          "status": "pending_deployment",
-          "targetMarketplaces": {
-            "it": "https://amazon.it",
-            "us": "https://amazon.com",
-            "uk": "https://amazon.co.uk"
-          }
-        },
-        "digital_epub_pdf": {
-          "status": "pending_deployment",
-          "targetMarketplaces": {
-            "it": "https://amazon.it",
-            "us": "https://amazon.com"
-          }
-        }
-      }
+    "phase1_anti_inflammatory_ebook": {
+      "phase": "Step 1 • Build · Protect · Fuel (La Migliore Versione di Te)",
+      "title": "Cucina Antinfiammatoria — Guida Pratica Build · Protect · Fuel",
+      "asin": "B0H98F9V8D",
+      "format": "digital_ebook",
+      "status": "live",
+      "url": "https://amazon.com/dp/B0H98F9V8D"
+    },
+    "phase1_10_regole_paperback": {
+      "phase": "Step 1 • Build · Protect · Fuel (La Migliore Versione di Te)",
+      "title": "10 Regole, 1 Obiettivo — Il Metodo Nutrizionale Antinfiammatorio",
+      "asin": "B0HFD2BTGK",
+      "format": "paperback",
+      "status": "live",
+      "url": "https://amazon.com/dp/B0HFD2BTGK"
+    },
+    "phase2_mai_stato_meglio_it": {
+      "phase": "Step 2 • Biogenesi Mitocondriale & Sovranità Biologica (Adulto Biologico)",
+      "title": "Mai Stato Meglio — Biogenesi Mitocondriale, 5 Vettori Biologici e Stati dell'Io",
+      "asin": "B0HNT7W96R",
+      "format": "paperback_ebook",
+      "status": "live",
+      "url": "https://amazon.it/dp/B0HNT7W96R"
+    },
+    "phase2_never_better_en": {
+      "phase": "Step 2 • Mitochondrial Biogenesis & Biological Sovereignty (Biological Adult)",
+      "title": "Never Better — Mitochondrial Biogenesis, 5 Biological Vectors & Ego States",
+      "asin": "B0HP2233HJ",
+      "format": "paperback_ebook",
+      "status": "live",
+      "url": "https://amazon.com/dp/B0HP2233HJ"
     }
   },
   "routingLogic": {
     "autoRedirectByGeoIP": true,
     "fallbackMarketplace": "us",
-    "trustLevel": "HIGH-NET-WORTH INTERNATIONAL PERFORMANCE"
+    "officialHub": "https://welcome.joe-fenix-method.com"
   }
 }
+
