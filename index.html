@@ -151,6 +151,21 @@
       <a href="http://amazon.com/dp/B0HFD2BTGK" target="_blank" class="btn-amz" id="t-bpf-b2">PAPERBACK: 10 REGOLE, 1 OBIETTIVO (IL METODO) →</a>
         <a href="http://amazon.com/dp/B0HKFF979L" target="_blank" class="btn-amz" id="t-bpf-b3">PAPERBACK: CORTISOLO ZERO (REGOLA FUEL &amp; ASSE HPA) →</a>
     </div>
+    <div style="margin-top:18px;padding-top:18px;border-top:1px dashed #353028;">
+      <div style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:#e6b85c;text-transform:uppercase;margin-bottom:6px;">CHECK-UP BIOMETRICO GRATUITO • BUILD · PROTECT · FUEL + GH &amp; OSSIDO NITRICO</div>
+      <h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Calcola subito Fabbisogno Calorico, Macro, Finestra Ossido Nitrico e Picco GH</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:#b8b8c4;">Inserisci i tuoi parametri per ottenere una prima diagnosi metabolica e ormonale gratuita.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px;">
+        <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Sesso</label><select id="bioSex" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"><option value="m">Uomo</option><option value="f">Donna</option></select></div>
+        <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Età (anni)</label><input type="number" id="bioAge" value="40" min="14" max="99" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"></div>
+        <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Peso (kg)</label><input type="number" id="bioWeight" value="78" min="35" max="220" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"></div>
+        <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Altezza (cm)</label><input type="number" id="bioHeight" value="176" min="120" max="230" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"></div>
+        <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Attività / Obiettivo</label><select id="bioAct" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"><option value="1.35">Sedentario / Reset</option><option value="1.55" selected>Attivo (2-3 allenamenti)</option><option value="1.75">Atleta / Alta Intensità</option></select></div>
+        <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Ora in cui dormi</label><select id="bioSleep" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"><option value="22:30">22:30</option><option value="23:00" selected>23:00</option><option value="23:30">23:30</option><option value="00:00">00:00</option></select></div>
+      </div>
+      <button type="button" onclick="calcBioReset()" style="width:100%;padding:13px;border:none;border-radius:8px;background:linear-gradient(135deg,#ff5500,#e67e22);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;text-transform:uppercase;letter-spacing:0.6px;">CALCOLA IL MIO QUADRO BIOMETRICO &amp; ORMONALE →</button>
+      <div id="bioRes" style="display:none;margin-top:14px;background:#0d0d11;border:1px solid #e6b85c;border-radius:8px;padding:16px;font-size:13px;line-height:1.65;color:#e4e4ec;"></div>
+    </div>
 
   </div>
   <div class="rule-box" id="t-rule">
@@ -556,6 +571,42 @@ initFromCalculator();
     }
   });
 })();
+  function calcBioReset() {
+  const sex = document.getElementById('bioSex').value;
+  const age = Number(document.getElementById('bioAge').value) || 40;
+  const w = Number(document.getElementById('bioWeight').value) || 78;
+  const h = Number(document.getElementById('bioHeight').value) || 176;
+  const act = Number(document.getElementById('bioAct').value) || 1.55;
+  const sleep = document.getElementById('bioSleep').value;
+
+  const bmr = Math.round((10 * w) + (6.25 * h) - (5 * age) + (sex === 'm' ? 5 : -161));
+  const tdee = Math.round(bmr * act);
+  const targetKcal = Math.round(tdee * 0.92);
+  const bmi = (w / ((h / 100) * (h / 100))).toFixed(1);
+  const prot = Math.round(w * (act >= 1.7 ? 1.9 : 1.6));
+  const fat = Math.round(w * 0.85);
+  const carb = Math.max(60, Math.round((targetKcal - (prot * 4) - (fat * 9)) / 4));
+  const water = (w * 0.033).toFixed(1);
+
+  const ghMap = { '22:30': '19:00', '23:00': '19:30', '23:30': '20:00', '00:00': '20:30' };
+  const ghStop = ghMap[sleep] || '19:30';
+  const hazrLine = age <= 22 ? 'HAZR TEENS 14–22 (Zero stimolanti e zero PQQ)' : (age >= 55 ? 'HAZR LONGEVITY 55+' : (act >= 1.7 ? 'HAZR APEX' : (sex === 'f' ? 'HAZR LADY' : 'HAZR MAN')));
+  const stripeUrl = 'https://buy.stripe.com/fZu5kFeAv1pC1It9Mm1gs0e';
+
+  const box = document.getElementById('bioRes');
+  box.style.display = 'block';
+  box.innerHTML =
+    '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">DIAGNOSI METABOLICA &amp; ORMONALE ISTANTANEA</div>' +
+    '<div>• <strong>Metabolismo Basale (BMR):</strong> ' + bmr + ' kcal/giorno | <strong>Fabbisogno Reale (TDEE):</strong> ' + tdee + ' kcal</div>' +
+    '<div>• <strong>Target Reset Antinfiammatorio:</strong> <span style="color:#2ecc71;font-weight:800;">' + targetKcal + ' kcal/giorno</span> (IMC: ' + bmi + ')</div>' +
+    '<div>• <strong>Ripartizione Build · Protect · Fuel:</strong> <strong>' + prot + 'g</strong> Proteine (Build) • <strong>' + fat + 'g</strong> Grassi (Protect) • <strong>' + carb + 'g</strong> Carboidrati (Fuel)</div>' +
+    '<div>• <strong>Idratazione Bioelettrica (-70mV):</strong> ' + water + ' Litri/giorno</div>' +
+    '<div>• <strong>Finestra Ossido Nitrico (NO):</strong> Stop zuccheri/insulina 3 ore prima dello sforzo + nitrati naturali per vasodilatazione e perfusione muscolare senza stimolanti.</div>' +
+    '<div>• <strong>Picco Notturno Ormone della Crescita (GH):</strong> Ultimo pasto entro le <strong>' + ghStop + '</strong> (3,5 ore prima di dormire) per abbassare l\'insulina e sbloccare il rilascio naturale di GH.</div>' +
+    '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #26262f;">• <strong>Estensione Molecolare Consigliata:</strong> <span style="color:#ff5500;font-weight:800;">' + hazrLine + '</span> (Ciclo 90+4)</div>' +
+    '<a href="' + stripeUrl + '" target="_blank" style="display:block;text-align:center;margin-top:12px;padding:13px;border-radius:8px;background:linear-gradient(135deg,#2ecc71,#23a85b);color:#07130c;font-weight:800;text-decoration:none;font-size:13px;">RICHIEDI IL TUO DOSSIER PDF PERSONALIZZATO + MEAL PREP + MOVIMENTO (67 € • BONUS 100% HAZR) →</a>';
+}
+
 </script>
 </body>
 </html>
