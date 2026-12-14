@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://welcome.joe-fenix-method.com/sitemap.xml
