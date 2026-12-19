@@ -186,6 +186,10 @@
         <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Altezza (cm)</label><input type="number" id="bioHeight" value="176" min="120" max="230" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"></div>
         <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Attività / Obiettivo</label><select id="bioAct" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"><option value="1.35">Sedentario / Reset</option><option value="1.55" selected>Attivo (2-3 allenamenti)</option><option value="1.75">Atleta / Alta Intensità</option></select></div>
         <div><label style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Ora in cui dormi</label><select id="bioSleep" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"><option value="22:30">22:30</option><option value="23:00" selected>23:00</option><option value="23:30">23:30</option><option value="00:00">00:00</option></select></div>
+        <div><label id="lblCortWake" style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Energia al risveglio (30 min)</label><select id="bioCortWake" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"><option value="flat">Stanco / lento senza caffè</option><option value="ok" selected>Subito lucido e attivo</option><option value="wired">Già teso o agitato</option></select></div>
+<div><label id="lblCortCaff" style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Caffè / stimolanti al giorno</label><select id="bioCortCaff" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"><option value="low" selected>0–1 (solo entro le 11:00)</option><option value="mid">2–3 (anche pomeriggio)</option><option value="high">4+ o dopo le 15:00</option></select></div>
+<div><label id="lblCortEve" style="display:block;font-size:11px;color:#aaa;margin-bottom:4px;">Sera e qualità del sonno</label><select id="bioCortEve" style="width:100%;padding:9px;border-radius:6px;border:1px solid #333;background:#0d0d11;color:#fff;"><option value="calm" selected>Mente calma, sonno continuo</option><option value="crave">Fame nervosa o calo serale</option><option value="awake">Mente accesa / risvegli 02–04</option></select></div>
+
       </div>
       <button type="button" onclick="calcBioReset()" style="width:100%;padding:13px;border:none;border-radius:8px;background:linear-gradient(135deg,#ff5500,#e67e22);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;text-transform:uppercase;letter-spacing:0.6px;">CALCOLA IL MIO QUADRO BIOMETRICO &amp; ORMONALE →</button>
       <div id="bioRes" style="display:none;margin-top:14px;background:#0d0d11;border:1px solid #e6b85c;border-radius:8px;padding:16px;font-size:13px;line-height:1.65;color:#e4e4ec;"></div>
@@ -647,13 +651,17 @@ initFromCalculator();
     }
   });
 })();
-  function calcBioReset() {
+function calcBioReset() {
+  const isEn = (lang === 'en');
   const sex = document.getElementById('bioSex').value;
   const age = Number(document.getElementById('bioAge').value) || 40;
   const w = Number(document.getElementById('bioWeight').value) || 78;
   const h = Number(document.getElementById('bioHeight').value) || 176;
   const act = Number(document.getElementById('bioAct').value) || 1.55;
   const sleep = document.getElementById('bioSleep').value;
+  const cWake = document.getElementById('bioCortWake').value;
+  const cCaff = document.getElementById('bioCortCaff').value;
+  const cEve = document.getElementById('bioCortEve').value;
 
   const bmr = Math.round((10 * w) + (6.25 * h) - (5 * age) + (sex === 'm' ? 5 : -161));
   const tdee = Math.round(bmr * act);
@@ -666,23 +674,52 @@ initFromCalculator();
 
   const ghMap = { '22:30': '19:00', '23:00': '19:30', '23:30': '20:00', '00:00': '20:30' };
   const ghStop = ghMap[sleep] || '19:30';
-  const hazrLine = age <= 22 ? 'HAZR TEENS 14–22 (Zero stimolanti e zero PQQ)' : (age >= 55 ? 'HAZR LONGEVITY 55+' : (act >= 1.7 ? 'HAZR APEX' : (sex === 'f' ? 'HAZR LADY' : 'HAZR MAN')));
-  const stripeUrl = 'https://buy.stripe.com/fZu5kFeAv1pC1It9Mm1gs0e';
+  const hazrLine = age <= 22 ? 'HAZR TEENS 14-22 (Zero stimolanti e zero PQQ)' : (age >= 55 ? 'HAZR LONGEVITY 55+' : (act >= 1.7 ? 'HAZR APEX' : (sex === 'f' ? 'HAZR LADY' : 'HAZR MAN')));
+ const stripeUrl = 'https://buy.stripe.com/fZu5kFeAv1pC1It9Mm1gs0e
+';
+  const cortBookUrl = 'http://amazon.com/dp/B0HKFF979L';
+
+  let cortDiagIt = '';
+  let cortDiagEn = '';
+  if (cWake === 'flat' && (cEve === 'awake' || cCaff === 'high')) {
+    cortDiagIt = 'CURVA INVERTITA (Piatta al mattino + Iper-attiva la sera): al risveglio il cortisolo fatica a salire (stanchezza), mentre la sera resta alto bloccando sonno profondo e lipolisi addominale.';
+    cortDiagEn = 'INVERTED CURVE (Flat morning + High evening): cortisol struggles to rise upon waking (fatigue), while staying elevated at night, blocking deep sleep and abdominal fat loss.';
+  } else if (cWake === 'flat') {
+    cortDiagIt = 'CURVA MATUTINA BASSA (Deficit di spinta iniziale): serve sostenere fisiologicamente il picco mattutino con nutrienti adattogeni e cofattori mitocondriali (-70mV) senza dipendere dal caffè.';
+    cortDiagEn = 'LOW MORNING CURVE (Blunted morning drive): your morning peak needs physiological support via adaptogenic nutrients and mitochondrial cofactors (-70mV) without relying on caffeine.';
+  } else if (cEve === 'awake' || cEve === 'crave' || cCaff === 'high') {
+    cortDiagIt = 'IPER-ATTIVAZIONE SERALE (Asse HPA sovrastimolato): il cortisolo resta troppo alto nel tardo pomeriggio/sera, favorendo fame nervosa, accumulo adiposo addominale e catabolismo muscolare.';
+    cortDiagEn = 'EVENING HYPER-AROUSAL (Overstimulated HPA Axis): cortisol stays too high in the late afternoon/evening, triggering cravings, abdominal fat storage, and muscle breakdown.';
+  } else {
+    cortDiagIt = 'CURVA CIRCADIANA IN EQUILIBRIO: l\'obiettivo è stabilizzare modularmente questo ritmo (alto il giusto al mattino, basso quanto basta la sera) per proteggere massa magra ed energia.';
+    cortDiagEn = 'BALANCED CIRCADIAN CURVE: the goal is modular stabilization (optimal in the morning, low enough in the evening) to protect lean muscle mass and sustained energy.';
+  }
 
   const box = document.getElementById('bioRes');
   box.style.display = 'block';
-  box.innerHTML =
-    '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">DIAGNOSI METABOLICA &amp; ORMONALE ISTANTANEA</div>' +
-    '<div>• <strong>Metabolismo Basale (BMR):</strong> ' + bmr + ' kcal/giorno | <strong>Fabbisogno Reale (TDEE):</strong> ' + tdee + ' kcal</div>' +
-    '<div>• <strong>Target Reset Antinfiammatorio:</strong> <span style="color:#2ecc71;font-weight:800;">' + targetKcal + ' kcal/giorno</span> (IMC: ' + bmi + ')</div>' +
-    '<div>• <strong>Ripartizione Build · Protect · Fuel:</strong> <strong>' + prot + 'g</strong> Proteine (Build) • <strong>' + fat + 'g</strong> Grassi (Protect) • <strong>' + carb + 'g</strong> Carboidrati (Fuel)</div>' +
-    '<div>• <strong>Idratazione Bioelettrica (-70mV):</strong> ' + water + ' Litri/giorno</div>' +
-    '<div>• <strong>Finestra Ossido Nitrico (NO):</strong> Stop zuccheri/insulina 3 ore prima dello sforzo + nitrati naturali per vasodilatazione e perfusione muscolare senza stimolanti.</div>' +
-    '<div>• <strong>Picco Notturno Ormone della Crescita (GH):</strong> Ultimo pasto entro le <strong>' + ghStop + '</strong> (3,5 ore prima di dormire) per abbassare l\'insulina e sbloccare il rilascio naturale di GH.</div>' +
-    '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #26262f;">• <strong>Estensione Molecolare Consigliata:</strong> <span style="color:#ff5500;font-weight:800;">' + hazrLine + '</span> (Ciclo 90+4)</div>' +
-    '<div style="margin-top:10px;padding:10px 12px;background:#141419;border-left:3px solid #2ecc71;border-radius:6px;font-size:12.5px;color:#d8d8e4;"><strong style="color:#2ecc71;">Perché il Dossier Personalizzato è unico:</strong> Il medico cura la patologia; noi facciamo <strong>ingegneria bioenergetica applicata</strong>. Il tuo piano viene elaborato integrando i pilastri del <em>Joe Fenix Method</em> con una <strong>AI specialistica guidata da prompt proprietari</strong> che incrocia i tuoi parametri con milioni di modelli biochimici (più dati ci invii, più precisa e su misura diventa la tua strategia).</div>' +
-    '<a href="' + stripeUrl + '" target="_blank" style="display:block;text-align:center;margin-top:12px;padding:13px;border-radius:8px;background:linear-gradient(135deg,#2ecc71,#23a85b);color:#07130c;font-weight:800;text-decoration:none;font-size:13px;">RICHIEDI IL TUO DOSSIER PDF PERSONALIZZATO + MEAL PREP + MOVIMENTO (67 € • BONUS 100% HAZR) →</a>';
+  box.innerHTML = isEn ? (
+    '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">BIOMETRIC, CORTISOL &amp; HORMONAL DIAGNOSIS • JOE FENIX METHOD</div>' +
+    '<div style="margin-bottom:8px;">• <strong>Metabolism &amp; Build · Protect · Fuel:</strong> BMR <strong>' + bmr + ' kcal</strong> | TDEE <strong>' + tdee + ' kcal</strong> | Operational Target: <strong>' + targetKcal + ' kcal/day</strong> (' + prot + 'g Protein · ' + fat + 'g Fats · ' + carb + 'g Carbs · ' + water + 'L Water).</div>' +
+    '<div style="margin-bottom:8px;padding:10px;background:#14141a;border-left:3px solid #ff5500;border-radius:6px;">• <strong>Cortisol Curve Diagnosis:</strong> ' + cortDiagEn + '<br><span style="font-size:12px;color:#bbb;"><em>Physiological Note:</em> Cortisol must never drop literally to zero (which would be harmful); our method aims at <strong>modular curve stabilization</strong>—supporting it in the morning when low and lowering evening excess.</span></div>' +
+    '<div style="margin-bottom:8px;">• <strong>Nitric Oxide (NO) &amp; Nocturnal GH Window:</strong> Stop sugars 3h before training for peak Nitric Oxide; finish dinner by <strong>' + ghStop + '</strong> (3.5h before ' + sleep + ' bedtime) to unlock nocturnal Growth Hormone (GH).</div>' +
+    '<div style="margin-bottom:10px;padding:10px;background:#14141a;border-left:3px solid #2ecc71;border-radius:6px;">• <strong>Modular Protocol Assigned — ' + hazrLine + ':</strong> All 5 HAZR protocols (<em>Man, Lady, Apex, Longevity 55+, Teens</em>) regulate the cortisol curve first—raising or lowering it via adaptogenic nutrition according to individual biological need—delivering <strong>3 core results</strong>: <strong>1) Abdominal fat reduction</strong>, <strong>2) Lean muscle mass gain &amp; preservation</strong>, and <strong>3) Sustained available energy all day</strong>.</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">' +
+      '<a href="' + stripeUrl + '" target="_blank" style="flex:1;min-width:220px;padding:12px 14px;border-radius:8px;background:linear-gradient(135deg,#2ecc71,#23a85b);color:#07130c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">GET YOUR PERSONALIZED PDF DOSSIER (67 €) →</a>' +
+      '<a href="' + cortBookUrl + '" target="_blank" style="flex:1;min-width:200px;padding:12px 14px;border-radius:8px;background:#1f1f28;border:1px solid #e6b85c;color:#e6b85c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">BOOK: ZERO CORTISOL (AMAZON) →</a>' +
+    '</div>'
+  ) : (
+    '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">DIAGNOSI METABOLICA, CORTISOLO &amp; ORMONALE • JOE FENIX METHOD</div>' +
+    '<div style="margin-bottom:8px;">• <strong>Metabolismo &amp; Ripartizione Build · Protect · Fuel:</strong> BMR <strong>' + bmr + ' kcal</strong> | TDEE <strong>' + tdee + ' kcal</strong> | Target Operativo: <strong>' + targetKcal + ' kcal/giorno</strong> (' + prot + 'g Proteine · ' + fat + 'g Grassi · ' + carb + 'g Carboidrati · ' + water + 'L Acqua).</div>' +
+    '<div style="margin-bottom:8px;padding:10px;background:#14141a;border-left:3px solid #ff5500;border-radius:6px;">• <strong>Diagnosi Curva del Cortisolo:</strong> ' + cortDiagIt + '<br><span style="font-size:12px;color:#bbb;"><em>Nota Fisiologica:</em> Il cortisolo non va mai portato letteralmente a zero (sarebbe dannoso): il nostro obiettivo è la <strong>stabilizzazione modulare della curva</strong>, sostenendolo al mattino quando è basso e abbassando l\'eccesso serale quanto basta.</span></div>' +
+    '<div style="margin-bottom:8px;">• <strong>Finestra Ossido Nitrico (NO) &amp; Picco GH Notturno:</strong> Stop zuccheri 3h prima dello sforzo per massimizzare l\'Ossido Nitrico; chiudi la cena entro le <strong>' + ghStop + '</strong> (3,5h prima di dormire alle ' + sleep + ') per sbloccare il rilascio notturno di Ormone della Crescita (GH).</div>' +
+    '<div style="margin-bottom:10px;padding:10px;background:#14141a;border-left:3px solid #2ecc71;border-radius:6px;">• <strong>Protocollo Modulare Assegnato — ' + hazrLine + ':</strong> Tutti e 5 i protocolli HAZR (<em>Man, Lady, Apex, Longevity 55+, Teens</em>) regolano prima di tutto il cortisolo abbassandolo o alzandolo secondo la necessità biologica individuale tramite nutrienti adattogeni senza stimolanti, generando <strong>3 benefici chiave</strong>: <strong>1) Riduzione del grasso addominale</strong>, <strong>2) Aumento e mantenimento della massa magra muscolare</strong>, <strong>3) Aumento e mantenimento dell\'energia disponibile</strong>.</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">' +
+      '<a href="' + stripeUrl + '" target="_blank" style="flex:1;min-width:220px;padding:12px 14px;border-radius:8px;background:linear-gradient(135deg,#2ecc71,#23a85b);color:#07130c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">RICEVI IL TUO DOSSIER PDF PERSONALIZZATO (67 €) →</a>' +
+      '<a href="' + cortBookUrl + '" target="_blank" style="flex:1;min-width:200px;padding:12px 14px;border-radius:8px;background:#1f1f28;border:1px solid #e6b85c;color:#e6b85c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">LIBRO: CORTISOLO ZERO (AMAZON) →</a>' +
+    '</div>'
+  );
 }
+
 
 </script>
 </body>
