@@ -194,6 +194,22 @@
     </div>
   </div>
 </div>
+<!-- MODULO MICRO-IMPEGNO ANNO NUOVO • USCIRE DALLA COMFORT ZONE -->
+<div class="engine-box" id="t-micro-box" style="border-top:3px solid #2ed573; margin-bottom:24px; background:linear-gradient(145deg,#131618 0%,#0f1014 100%);">
+  <div class="sec-label" id="t-micro-lbl" style="color:#2ed573;">ANNO NUOVO, VITA NUOVA • LA REGOLA DEL MICRO-IMPEGNO</div>
+  <h2 class="engine-title" id="t-micro-h2" style="font-size:21px;">Non stravolgere le tue abitudini: fai un solo piccolo passo a zero costo</h2>
+  <p class="engine-intro" id="t-micro-intro" style="margin-bottom:14px;">
+    La vera trappola che blocca il cambiamento è la <strong>comfort zone</strong>: anche quando ci si sente stanchi o appesantiti, l'idea di dover stravolgere tutto genera resistenza. Nel <strong>Joe Fenix Method</strong> non ti chiediamo atti di forza né sacrifici estremi: ti basta un <strong>micro-impegno di 60 secondi a costo zero</strong> per misurare i tuoi parametri reali e avviare una rigenerazione graduale e naturale.
+  </p>
+  <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:#0d0d11; border:1px solid rgba(46,213,115,0.3); border-radius:10px; padding:14px 18px;">
+    <div style="font-size:13.5px; color:#e5e5ef; line-height:1.5; max-width:620px;">
+      <strong style="color:#2ed573;">✓ Zero attrito iniziale:</strong> parti dalla fotografia del tuo metabolismo, esplori il percorso al tuo ritmo e decidi in totale libertà.
+    </div>
+    <a href="https://welcome.joe-fenix-method.com" style="background:#2ed573; color:#07130c; font-weight:800; font-size:13px; padding:11px 16px; border-radius:8px; text-decoration:none; letter-spacing:0.3px; white-space:nowrap;">
+      INIZIA IL MICRO-PASSO GRATUITO →
+    </a>
+  </div>
+</div>
 
     <div class="engine-box" id="t-map-box" style="border-top:3px solid var(--gold); margin-bottom:24px;">
     <div class="sec-label" id="t-map-lbl">LA MAPPA EVOLUTIVA DEL METODO • DAL CORPO AL FUTURO</div>
@@ -211,11 +227,12 @@
         <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Never Better" (Adulto Biologico)</div>
         <div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">I <strong>5 Vettori Biologici</strong> attivano la <strong>Biogenesi Mitocondriale (-70mV)</strong> senza stimolanti, liberandoti dai copioni reattivi verso la <strong>Sovranità Biologica</strong>.</div>
       </div>
-      <div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;">
-        <div style="font-size:10px; font-weight:800; color:var(--green); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 3 • L'ESPANSIONE</div>
-        <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Top the World"</div>
-        <div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Uscito dall'emergenza biologica, trasformi l'energia in visione strategica e piena padronanza per <strong>costruire il tuo futuro</strong>.</div>
-      </div>
+            <div style="background:#101014; border:1px solid rgba(46,213,115,0.45); border-radius:8px; padding:14px;">
+          <div style="font-size:10px; font-weight:800; color:var(--green); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 3 • L'ESPANSIONE &amp; NEURO-PROGETTAZIONE</div>
+          <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Top the World" · Attivazione RAS</div>
+          <div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Uscito dall'emergenza biologica (-70mV), riattivi il <strong>Sistema Reticolare Attivante (RAS)</strong> e la visualizzazione di processo: trasformi la visione mentale in esecuzione strategica lucida per <strong>costruire il tuo futuro</strong>.</div>
+        </div>
+
     </div>
 
     <div style="background:#101014; border:1px solid #26262f; border-radius:8px; padding:14px 16px; font-size:13px; line-height:1.6; color:#dcdce6;" id="t-map-ben">
@@ -817,41 +834,54 @@ function renderProd() {
 function toggleLang() {
   lang = (lang === 'it') ? 'en' : 'it';
   const isEn = (lang === 'en');
-    document.getElementById('t-map-lbl').innerText = isEn ? 'EVOLUTIONARY MAP OF THE METHOD • FROM BODY TO FUTURE' : 'LA MAPPA EVOLUTIVA DEL METODO • DAL CORPO AL FUTURO';
-  document.getElementById('t-map-h2').innerHTML = isEn ? 'The Path to the Biological Adult: from your Best Version to <em>Top the World</em>' : 'Il Cammino verso l\'Adulto Biologico: dalla tua Migliore Versione fino a <em>Top the World</em>';
-  document.getElementById('t-map-intro').innerHTML = isEn ? 'A progressive 3-step journey leading you to complete <strong>psychological freedom</strong> and <strong>Mitochondrial Biological Sovereignty</strong> — the state where you can truly say: <em>"Never Better"</em>.' : 'Un percorso progressivo in 3 tappe per portarti in uno stato di completa <strong>libertà psicologica</strong> e <strong>Sovranità Biologica Mitocondriale</strong> — la condizione in cui puoi dire davvero: <em>"Never Better — Mai Stato Meglio"</em>.';
-  document.getElementById('t-map-steps').innerHTML = isEn
-    ? '<div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--accent); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 1 • THE FOUNDATION</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"The Best Version of You"</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Extinguish silent inflammation at the table with the 3 daily rules <strong>Build · Protect · Fuel</strong> and clean your cellular terrain.</div></div><div style="background:#101014; border:1px solid var(--gold); border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 2 • THE ACTIVATION</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Never Better" (Biological Adult)</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">The <strong>5 Biological Vectors</strong> activate <strong>Mitochondrial Biogenesis (-70mV)</strong> without stimulants, freeing you from reactive scripts toward <strong>Biological Sovereignty</strong>.</div></div><div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--green); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 3 • THE EXPANSION</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Top the World"</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Free from biological emergency, you turn energy into strategic vision and full mastery to <strong>build your future</strong>.</div></div>'
-    : '<div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--accent); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 1 • LA FONDAMENTA</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"La Migliore Versione di Te"</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Spegni l\'infiammazione silente a tavola con le 3 regole quotidiane <strong>Build · Protect · Fuel</strong> e ripulisci il terreno cellulare.</div></div><div style="background:#101014; border:1px solid var(--gold); border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--gold); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 2 • L\'ATTIVAZIONE</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Never Better" (Adulto Biologico)</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">I <strong>5 Vettori Biologici</strong> attivano la <strong>Biogenesi Mitocondriale (-70mV)</strong> senza stimolanti, liberandoti dai copioni reattivi verso la <strong>Sovranità Biologica</strong>.</div></div><div style="background:#101014; border:1px solid #2d2a24; border-radius:8px; padding:14px;"><div style="font-size:10px; font-weight:800; color:var(--green); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">STEP 3 • L\'ESPANSIONE</div><div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:6px;">"Top the World"</div><div style="font-size:12.5px; line-height:1.55; color:#cfcfe0;">Uscito dall\'emergenza biologica, trasformi l\'energia in visione strategica e piena padronanza per <strong>costruire il tuo futuro</strong>.</div></div>';
-  document.getElementById('t-map-ben').innerHTML = isEn
-    ? '<div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">THE 3 CONCRETE BENEFITS YOU GAIN ALONG THE PATH</div><div><strong style="color:#fff;">• Physical Benefits:</strong> Clean mitochondrial energy all day, fast recovery, and deep sleep — zero caffeine or stimulants.</div><div><strong style="color:#fff;">• Psychological Benefits:</strong> Freedom from stress automatisms, inner calm, and emotional stability outside reactive states.</div><div><strong style="color:#fff;">• Decision-Making Capacity:</strong> Superior mental clarity, strategic focus, and drive to lead your future.</div>'
-    : '<div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px;">I 3 BENEFICI CONCRETI CHE CONQUISTI LUNGO IL CAMMINO</div><div><strong style="color:#fff;">• Benefici Fisici:</strong> Energia mitocondriale pulita tutto il giorno, recupero rapido e sonno profondo — zero caffeina né stimolanti.</div><div><strong style="color:#fff;">• Benefici Psicologici:</strong> Libertà dagli automatismi dello stress, calma interiore e stabilità emotiva fuori dagli stati reattivi.</div><div><strong style="color:#fff;">• Capacità Decisionale:</strong> Lucidità mentale superiore, chiarezza strategica e forza d\'azione per guidare il tuo futuro.</div>';
+  const setHtml = (id, en, it) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!el.dataset.it) el.dataset.it = el.innerHTML;
+    el.innerHTML = isEn ? en : (it || el.dataset.it);
+  };
 
-  document.getElementById('t-badge').innerText = isEn ? 'APPLIED EPIGENETIC ENGINEERING • NUMBERED LAB BATCHES' : 'INGEGNERIA EPIGENETICA APPLICATA • LOTTI NUMERATI DI LABORATORIO';
-  document.getElementById('t-h1').innerText = isEn ? 'HAZR is the precise bio-regenerative process that makes you Never Better: -70mV cellular repolarization, zero stimulants, zero dependencies.' : 'HAZR è il processo bio-rigenerativo preciso che ti rende Never Better: ripolarizzazione cellulare a -70mV, zero stimolanti, zero dipendenze.';
-   document.getElementById('t-sub').innerText = isEn ? 'The method integrates Mitochondrial Biogenesis with Transactional Analysis Ego States: while the 5 Biological Vectors nourish the cellular matrix, you free your mind from reactive scripts (Child and Parent) to consolidate the Biological Adult.' : 'Il metodo integra la Biogenesi Mitocondriale con gli Stati dell\'Io dell\'Analisi Transazionale: mentre i 5 Vettori Biologici nutrono la matrice cellulare, liberi la mente dai copioni reattivi (Bambino e Genitore) per consolidare l\'Adulto Biologico.';
+  setHtml('t-man-lbl', 'A PARADIGM SHIFT • TRANSFORMATIVE JOURNEY');
+  setHtml('t-man-h2', 'Not a diet. Not a supplement sales pitch.');
+  setHtml('t-micro-lbl', 'NEW YEAR, NEW LIFE • THE MICRO-COMMITMENT RULE');
+  setHtml('t-micro-h2', 'Do not disrupt your habits: take one zero-cost step');
 
-    document.getElementById('t-bpf-lbl').innerText = isEn ? 'LEVEL 1 • THE FOUNDATION OF THE METHOD' : 'LIVELLO 1 • LE FONDAMENTA DEL METODO';
-  document.getElementById('t-bpf-h2').innerText = isEn ? 'Anti-Inflammatory Nutrition: Build · Protect · Fuel' : 'Nutrizione Antinfiammatoria: Build · Protect · Fuel';
-  document.getElementById('t-bpf-intro').innerText = isEn ? 'Before any protocol, silent inflammation is extinguished at the table through three daily rules that prepare the cellular terrain:' : 'Prima ancora di qualsiasi protocollo, si spegne l\'infiammazione silente a tavola con tre regole quotidiane che preparano il terreno cellulare:';
-  document.getElementById('t-bpf-list').innerHTML = isEn ? '<li style="margin-bottom:8px;"><strong style="color:var(--gold);">BUILD:</strong> Targeted protein intake and essential amino acids to regenerate tissues, enzymes, and neurotransmitters.</li><li style="margin-bottom:8px;"><strong style="color:var(--gold);">PROTECT:</strong> Polyphenols, antioxidants, and functional lipids to modulate inflammation, protect the gut barrier, and preserve cell membrane integrity.</li><li style="margin-bottom:0;"><strong style="color:var(--gold);">FUEL:</strong> Clean, low-glycemic energy to sustain cellular metabolism without insulin spikes or cortisol surges.</li>' : '<li style="margin-bottom:8px;"><strong style="color:var(--gold);">BUILD (Costruire):</strong> Apporto proteico mirato e amminoacidi essenziali per rigenerare tessuti, enzimi e neurotrasmettitori.</li><li style="margin-bottom:8px;"><strong style="color:var(--gold);">PROTECT (Proteggere):</strong> Polifenoli, antiossidanti e lipidi funzionali per modulare l\'infiammazione, proteggere la barriera intestinale e preservare l\'integrità delle membrane cellulari.</li><li style="margin-bottom:0;"><strong style="color:var(--gold);">FUEL (Alimentare):</strong> Energia pulita a basso impatto glicemico per sostenere il metabolismo cellulare senza picchi insulinici né sbalzi di cortisolo.</li>';
-  document.getElementById('t-bpf-b1').innerText = isEn ? 'ANTI-INFLAMMATORY EBOOK (PRACTICAL GUIDE) →' : 'EBOOK CUCINA ANTINFIAMMATORIA (PARTE PRATICA) →';
-  document.getElementById('t-bpf-b2').innerText = isEn ? 'PAPERBACK: 10 RULES, 1 GOAL (THE METHOD) →' : 'PAPERBACK: 10 REGOLE, 1 OBIETTIVO (IL METODO) →';
-document.getElementById('t-bpf-b3').innerText = isEn ? 'PAPERBACK: CORTISOL ZERO (FUEL RULE & HPA AXIS) →' : 'PAPERBACK: CORTISOLO ZERO (REGOLA FUEL & ASSE HPA) →';  
-const sciEn = '<div style="font-size:11px;font-weight:800;letter-spacing:1.4px;color:#ff5500;text-transform:uppercase;margin-bottom:8px;">METHOD &amp; SCIENCE • BIOENERGETIC RIGOR &amp; CLINICAL TRANSPARENCY</div><h2 style="font-size:19px;font-weight:800;color:#fff;margin:0 0 6px;">Why the HAZR Protocol Founds Mitochondrial Biological Sovereignty</h2><p style="font-size:13px;color:#e6b85c;font-weight:700;margin:0 0 16px;">Clean Label Mitochondrial Biogenesis • EFSA &amp; Ministry of Health Compliance</p><div style="background:#101014;border:1px solid #26262f;border-radius:8px;padding:15px 16px;margin-bottom:12px;font-size:13.5px;line-height:1.65;color:#dcdce6;"><h3 style="margin:0 0 6px;font-size:14px;color:#e6b85c;text-transform:uppercase;letter-spacing:0.6px;">1. Bioenergetic Architecture (-70mV)</h3><p style="margin:0;">Every cell depends on transmembrane potential (-70mV) and mitochondrial ATP production. When chronic stress overactivates the HPA axis, bioelectric signaling drops and reactive Ego States (Child and Parent) prevail. The 5 Biological Vectors nourish the cellular matrix without synthetic stimulants to consolidate the Biological Adult.</p></div><div style="background:#101014;border:1px solid #26262f;border-radius:8px;padding:15px 16px;margin-bottom:12px;font-size:13.5px;line-height:1.65;color:#dcdce6;"><h3 style="margin:0 0 6px;font-size:14px;color:#e6b85c;text-transform:uppercase;letter-spacing:0.6px;">2. Scientific Rigor &amp; Regulatory Compliance</h3><p style="margin:0;">Every formula uses declared milligram dosages compliant with <strong>Reg. (EU) 432/2012</strong>, <strong>Reg. (EU) 2015/2283 (Novel Food)</strong>, and <strong>Ministry of Health</strong> guidelines, with targeted warnings and dedicated protection for ages 14–22 (100% free from PQQ and stimulants).</p></div><div style="background:#101014;border:1px solid #26262f;border-radius:8px;padding:15px 16px;font-size:13.5px;line-height:1.65;color:#dcdce6;"><h3 style="margin:0 0 8px;font-size:14px;color:#e6b85c;text-transform:uppercase;letter-spacing:0.6px;">3. Complete Mitochondrial Core Across 5 Clean Label Lines</h3><ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><strong>HAZR MAN:</strong> Mitochondrial biogenesis &amp; HPA axis (Ubiquinol, ALCAR, PQQ, Niacinamide).</li><li style="margin-bottom:5px;"><strong>HAZR LADY:</strong> Mitochondrial support &amp; female neuro-endocrine balance (Rhodiola, Chasteberry, Ubiquinol, PQQ).</li><li style="margin-bottom:5px;"><strong>HAZR APEX:</strong> Pure bioenergetics &amp; neuromuscular vitality (Creatine, ALCAR, Ubiquinol, PQQ).</li><li style="margin-bottom:5px;"><strong>HAZR LONGEVITY 55+:</strong> Mitochondrial biogenesis &amp; cognitive clarity (ALCAR, Hericium, Alpha-GPC, Ubiquinol, PQQ).</li><li><strong>HAZR TEENS 14–22:</strong> Cognitive &amp; mitochondrial support with zero stimulants or PQQ (Myo-Inositol, ALCAR, Citicoline, L-Theanine).</li></ul></div>';
-  const sciIt = document.getElementById('t-sci-box').dataset.it || (document.getElementById('t-sci-box').dataset.it = document.getElementById('t-sci-box').innerHTML);
-  document.getElementById('t-sci-box').innerHTML = isEn ? sciEn : sciIt;
-  document.getElementById('t-rule').innerHTML = isEn ? '<strong>THE 90 + 4 GOLDEN RULE (ZERO DEPENDENCIES):</strong> Every protocol works for <strong>90 days ON</strong> on mitochondrial regeneration (-70mV) followed by a <strong>4th Month completely OFF (zero bottles, zero charges)</strong> to verify in the field that your Biological Adult runs autonomously.' : '<strong>LA REGOLA D&apos;ORO 90 + 4 (ZERO DIPENDENZE):</strong> Ogni protocollo lavora per <strong>90 giorni ON</strong> sulla rigenerazione mitocondriale (-70mV) e prevede un <strong>4° mese completamente OFF (zero flaconi, zero addebiti)</strong> per verificare sul campo che l&apos;Adulto Biologico cammini in totale autonomia.';
-  document.getElementById('t-eng-lbl').innerText = isEn ? 'MOLECULAR ARCHITECTURE • FUNCTIONAL BIOCHEMICAL ENGINE' : 'ARCHITETTURA MOLECOLARE • MOTORE BIOCHIMICO FUNZIONALE';
-  document.getElementById('t-eng-h2').innerText = isEn ? 'The 5 Molecular Vectors of the HAZR Protocol' : 'I 5 Vettori Molecolari del Protocollo HAZR';
-  document.getElementById('t-eng-intro').innerHTML = isEn ? 'Without restoring transmembrane electrical potential to <strong>-70mV</strong>, the HPA stress axis remains chronically overstimulated, forcing cognition back into defensive Child or rigid Parent states. Explore the 5 Vectors powering our protocols:' : 'Senza il ripristino del potenziale elettrochimico a <strong>-70mV</strong>, l&apos;asse stressogeno HPA resta sovrastimolato e costringe la mente a retrocedere nel Bambino difensivo o nel Genitore rigido. Esplora i 5 Vettori che alimentano i nostri protocolli:';
-  document.getElementById('t-sel').innerText = isEn ? '2. SELECT YOUR OPERATIONAL COMPILER (CALIBRATED MULTI-VECTOR MATRIX)' : '2. SCEGLI IL TUO COMPILATORE OPERATIVO (MATRICE POLIVETTORIALE CALIBRATA)';
-  document.getElementById('t-lib-tag').innerText = isEn ? 'SCIENTIFIC ARCHITECTURE & OFFICIAL AMAZON SERIES' : 'ARCHITETTURA SCIENTIFICA & COLLANA UFFICIALE AMAZON';
-  document.getElementById('t-lib-h2').innerText = 'The Joe Fenix Method: Build · Protect · Fuel';
-  document.getElementById('t-lib-p').innerText = isEn ? 'Want to master the biophysics of -70mV cellular voltage, PGC-1a mitochondrial biogenesis, and endogenous GLP-1 / NAD+ activation? Access the official Amazon series page and individual manuals.' : 'Vuoi approfondire la biofisica del voltaggio cellulare a -70mV, la biogenesi mitocondriale via PGC-1a e l&apos;attivazione endogena GLP-1 / NAD+? Accedi alla pagina ufficiale della collana e ai singoli manuali su Amazon.';
-  document.getElementById('t-b-it').innerText = isEn ? 'BOOK MAI STATO MEGLIO (ITALIAN) →' : 'LIBRO MAI STATO MEGLIO (IT) →';
-  document.getElementById('t-b-en').innerText = isEn ? 'BOOK NEVER BETTER (ENGLISH / GLOBAL) →' : 'BOOK NEVER BETTER (EN / GLOBALE) →';
-  document.getElementById('t-b-all').innerText = isEn ? 'EXPLORE OFFICIAL AMAZON SERIES & AUTHOR BIO →' : 'ESPLORA LA COLLANA UFFICIALE & BIOGRAFIA SU AMAZON →';
+  setHtml('t-map-lbl', 'EVOLUTIONARY MAP OF THE METHOD • FROM BODY TO FUTURE');
+  setHtml('t-map-h2', 'The Path to the Biological Adult: from your Best Version to <em>Top the World</em>');
+  setHtml('t-map-intro', 'A progressive 3-step journey leading you to complete <strong>psychological freedom</strong> and <strong>Mitochondrial Biological Sovereignty</strong>.');
+  setHtml('t-map-steps',
+    '<div style="background:#101014;border:1px solid #2d2a24;border-radius:8px;padding:14px;"><div style="font-size:10px;font-weight:800;color:var(--accent);letter-spacing:0.8px;margin-bottom:4px;">STEP 1 • THE FOUNDATION</div><div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:6px;">"The Best Version of You"</div><div style="font-size:12.5px;line-height:1.55;color:#cfcfe0;">Extinguish silent inflammation with the 3 daily rules <strong>Build · Protect · Fuel</strong>.</div></div>' +
+    '<div style="background:#101014;border:1px solid var(--gold);border-radius:8px;padding:14px;"><div style="font-size:10px;font-weight:800;color:var(--gold);letter-spacing:0.8px;margin-bottom:4px;">STEP 2 • THE ACTIVATION</div><div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:6px;">"Never Better" (Biological Adult)</div><div style="font-size:12.5px;line-height:1.55;color:#cfcfe0;">The <strong>5 Biological Vectors</strong> activate <strong>Mitochondrial Biogenesis (-70mV)</strong> without stimulants.</div></div>' +
+    '<div style="background:#101014;border:1px solid rgba(46,213,115,0.45);border-radius:8px;padding:14px;"><div style="font-size:10px;font-weight:800;color:var(--green);letter-spacing:0.8px;margin-bottom:4px;">STEP 3 • EXPANSION &amp; NEURO-DESIGN</div><div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:6px;">"Top the World" · RAS Activation</div><div style="font-size:12.5px;line-height:1.55;color:#cfcfe0;">Reactivate your <strong>Reticular Activating System (RAS)</strong> and process visualization for clear strategic execution.</div></div>'
+  );
+  setHtml('t-map-ben',
+    '<div style="background:#101014;border:1px solid #2d2e24;border-radius:8px;padding:16px;margin-bottom:12px;"><div style="font-size:13.5px;font-weight:700;color:var(--gold);margin-bottom:10px;">• CONCRETE PHYSICAL BENEFITS (ZERO CAFFEINE OR STIMULANTS)</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;font-size:13.5px;color:#e5e5ef;"><div>✓ <strong>Reduction of abdominal fat</strong></div><div>✓ <strong>Increase in lean muscle mass</strong></div><div>✓ <strong>Increase in physical strength</strong></div><div>✓ <strong>Clean mitochondrial energy</strong> all day</div><div>✓ <strong>Rapid recovery &amp; deep sleep</strong></div><div>✓ <strong>Restored &amp; enhanced sexual vitality</strong></div></div></div>' +
+    '<div><strong style="color:#fff;">• Psychological Benefits:</strong> Freedom from reactive stress scripts and emotional stability.</div>' +
+    '<div style="margin-top:6px;"><strong style="color:#fff;">• Decision-Making Mastery:</strong> Strategic focus to achieve personal and professional goals.</div>'
+  );
+
+  setHtml('t-sub', 'The method integrates Mitochondrial Biogenesis with Transactional Analysis Ego States to consolidate the Biological Adult.');
+  setHtml('t-bpf-lbl', 'LEVEL 1 • THE FOUNDATION OF THE METHOD');
+  setHtml('t-bpf-h2', 'Anti-Inflammatory Nutrition: Build · Protect · Fuel');
+  setHtml('t-bpf-intro', 'Before any protocol, silent inflammation is extinguished at the table through three daily rules.');
+  setHtml('t-bpf-list',
+    '<li style="margin-bottom:8px;"><strong style="color:var(--gold);">BUILD:</strong> Targeted protein intake to regenerate tissues and neurotransmitters.</li>' +
+    '<li style="margin-bottom:8px;"><strong style="color:var(--gold);">PROTECT:</strong> Polyphenols and antioxidants to calm inflammation and protect gut integrity.</li>' +
+    '<li><strong style="color:var(--gold);">FUEL:</strong> Smart carbohydrates and healthy fats for steady energy without cortisol spikes.</li>'
+  );
+
+  setHtml('t-rule', '<strong>THE 90 + 4 GOLDEN RULE (ZERO DEPENDENCIES):</strong> Every protocol runs for <strong>90 days ON</strong> followed by a <strong>4th Month completely OFF</strong> (zero bottles, zero charges) to verify autonomous energy.');
+  setHtml('t-eng-lbl', 'MOLECULAR ARCHITECTURE • FUNCTIONAL BIOCHEMICAL ENGINE');
+  setHtml('t-eng-h2', 'The 5 Molecular Vectors of the HAZR Protocol');
+  setHtml('t-eng-intro', 'Explore the 5 Vectors restoring transmembrane potential (<strong>-70mV</strong>) and calming HPA overload.');
+  setHtml('t-sel', '2. SELECT YOUR OPERATIONAL COMPILER (CALIBRATED MULTI-VECTOR MATRIX)');
+  setHtml('t-lib-tag', 'SCIENTIFIC ARCHITECTURE &amp; OFFICIAL AMAZON SERIES');
+  setHtml('t-lib-h2', 'The Joe Fenix Method: Build · Protect · Fuel');
+  setHtml('t-lib-p', 'Master the biophysics of -70mV cellular voltage and mitochondrial biogenesis on the official Amazon author page.');
+  setHtml('t-b-it', 'BOOK MAI STATO MEGLIO (ITALIAN) →');
+  setHtml('t-b-en', 'BOOK NEVER BETTER (ENGLISH / GLOBAL) →');
+  setHtml('t-b-all', 'EXPLORE OFFICIAL AMAZON SERIES &amp; BIO →');
+
   renderVec();
   renderProd();
 }
