@@ -882,10 +882,72 @@ function toggleLang() {
   setHtml('t-b-en', 'BOOK NEVER BETTER (ENGLISH / GLOBAL) →');
   setHtml('t-b-all', 'EXPLORE OFFICIAL AMAZON SERIES &amp; BIO →');
 
-  renderVec();
-  renderProd();
+  if (!window._jfmDict) {
+    window._jfmDict = [
+      ["Il <strong>Joe Fenix Method</strong> è un percorso evolutivo e rigenerante progettato per accompagnarti verso obiettivi fisici e mentali reali. Ti forniamo i mezzi operativi per spegnere l'infiammazione, eliminare la dipendenza dagli stimolanti e raggiungere la tua piena <strong>Sovranità Biologica</strong>.", "The <strong>Joe Fenix Method</strong> is an evolutionary and regenerative journey designed to guide you toward real physical and mental goals. We provide the operational tools to extinguish inflammation, eliminate stimulant dependency, and achieve full <strong>Biological Sovereignty</strong>."],
+      ["✕ COSA NON TROVERAI QUI", "✕ WHAT YOU WILL NOT FIND HERE"],
+      ["Tagli calorici punitivi che affamano il metabolismo", "Punitive calorie cuts that starve your metabolism"],
+      ["Abbonamenti infiniti o dipendenza da flaconi a vita", "Endless subscriptions or lifelong supplement dependency"],
+      ["Caffeina o stimolanti nascosti per darti energia finta", "Hidden caffeine or stimulants for fake energy"],
+      ["Tabelle standard uguali per tutti", "One-size-fits-all standard charts"],
+      ["✓ I MEZZI CHE METTIAMO NELLE TUE MANI", "✓ THE TOOLS WE PUT IN YOUR HANDS"],
+      ["<strong>Nutrizione Build · Protect · Fuel:</strong> sazi le cellule e spegni l'infiammazione", "<strong>Build · Protect · Fuel Nutrition:</strong> nourish your cells and extinguish inflammation"],
+      ["<strong>Check-up Biometrico &amp; Dossier:</strong> grammature, Meal Prep e finestre ormonali", "<strong>Biometric Check-up &amp; Dossier:</strong> exact grams, Meal Prep &amp; hormonal windows"],
+      ["<strong>Ciclo 90 + 4:</strong> 90 giorni di attivazione e 1 mese OFF di verifica autonoma", "<strong>90 + 4 Cycle:</strong> 90 days of activation and 1 month OFF for autonomous verification"],
+      ["<strong>4 Manuali Ufficiali:</strong> tutta la scienza del metodo spiegata in modo chiaro", "<strong>4 Official Manuals:</strong> the entire science of the method explained clearly"],
+      ["La vera trappola che blocca il cambiamento è la <strong>comfort zone</strong>: anche quando ci si sente stanchi o appesantiti, l'idea di dover stravolgere tutto genera resistenza. Nel <strong>Joe Fenix Method</strong> non ti chiediamo atti di forza né sacrifici estremi: ti basta un <strong>micro-impegno di 60 secondi a costo zero</strong> per misurare i tuoi parametri reali e avviare una rigenerazione graduale e naturale.", "The real trap blocking change is the <strong>comfort zone</strong>: even when feeling tired or weighed down, the idea of disrupting everything creates resistance. In the <strong>Joe Fenix Method</strong> we ask for no extreme sacrifices: just a <strong>zero-cost 60-second micro-commitment</strong> to measure your real parameters and begin gradual regeneration."],
+      ["<strong style=\"color:#2ed573;\">✓ Zero attrito iniziale:</strong> parti dalla fotografia del tuo metabolismo, esplori il percorso al tuo ritmo e decidi in totale libertà.", "<strong style=\"color:#2ed573;\">✓ Zero initial friction:</strong> start from a clear snapshot of your metabolism, explore at your own pace, and decide in complete freedom."],
+      ["INIZIA IL MICRO-PASSO GRATUITO →", "START YOUR FREE MICRO-STEP →"],
+      ["BIOGENESI MITOCONDRIALE &amp; SOVRANITÀ BIOLOGICA • LOTTI NUMERATI", "MITOCHONDRIAL BIOGENESIS &amp; BIOLOGICAL SOVEREIGNTY • NUMBERED BATCHES"],
+      ["HAZR è il protocollo di Biogenesi Mitocondriale che fonda la tua Sovranità Biologica: ripolarizzazione cellulare a -70mV, attivata dai 5 Vettori Biologici, senza stimolanti né dipendenze.", "HAZR is the Mitochondrial Biogenesis protocol powering your Biological Sovereignty: cellular repolarization at -70mV, activated by the 5 Biological Vectors, with zero stimulants or dependencies."],
+      ["CHECK-UP BIOMETRICO GRATUITO • BUILD · PROTECT · FUEL + GH &amp; OSSIDO NITRICO", "FREE BIOMETRIC CHECK-UP • BUILD · PROTECT · FUEL + GH &amp; NITRIC OXIDE"],
+      ["Calcola subito Fabbisogno Calorico, Macro, Finestra Ossido Nitrico e Picco GH", "Instantly Calculate Calorie Needs, Macros, Nitric Oxide Window & GH Peak"],
+["Inserisci i tuoi parametri per ottenere una prima diagnosi metabolica e ormonale gratuita.", "Enter your parameters to get an instant free metabolic and hormonal assessment."],
+["CALCOLA IL MIO QUADRO BIOMETRICO & ORMONALE →", "CALCULATE MY BIOMETRIC & HORMONAL PROFILE →"],
+["METODO E SCIENZA • RIGORE BIOENERGETICO & TRASPARENZA CLINICA", "METHOD & SCIENCE • BIOENERGETIC RIGOR & CLINICAL TRANSPARENCY"],
+["Perché il Protocollo HAZR fonda la Sovranità Biologica Mitocondriale", "Why the HAZR Protocol Establishes Mitochondrial Biological Sovereignty"],
+["STRUMENTI OPERATIVI • IL TUO ARSENALE", "OPERATIONAL TOOLS • YOUR ARSENAL"],
+["I mezzi concreti per raggiungere i tuoi obiettivi", "Concrete tools to achieve your goals"],
+["Non ti lasciamo mai solo con regole teoriche. Lungo il percorso hai a disposizione quattro strumenti integrati per misurare, pianificare, attivare e consolidare la tua trasformazione.", "We never leave you alone with abstract theory. Along the journey you have four integrated tools to measure, plan, activate, and consolidate your transformation."],
+["01 · MISURA", "01 · MEASURE"],
+["Check-up Biometrico", "Biometric Check-up"],
+["Calcola gratis fabbisogno calorico, macro e le tue finestre ottimali per GH e Ossido Nitrico.", "Calculate calories, macros, and optimal GH & Nitric Oxide windows for free."],
+["02 · PIANIFICA", "02 · PLAN"],
+["Dossier Bioenergetico", "Bioenergetic Dossier"],
+["Il tuo piano PDF con grammature esatte, Meal Prep settimanale e movimento (scalabile al 100%).", "Your custom PDF plan with exact grams, weekly Meal Prep & movement (100% deductible)."],
+["03 · ATTIVA", "03 · ACTIVATE"],
+["Ciclo HAZR 90 + 4", "HAZR 90 + 4 Cycle"],
+["90 giorni di biogenesi cellulare senza stimolanti, seguiti da 30 giorni OFF di verifica autonoma.", "90 days of stimulant-free cellular biogenesis, followed by 30 days OFF for autonomous verification."],
+["04 · APPROFONDISCI", "04 · MASTER"],
+["Collana Editoriale", "Official Book Series"],
+["4 manuali ufficiali su Cortisolo, Cucina Antinfiammatoria e Sovranità Biologica per restare libero.", "4 official manuals on Cortisol, Anti-Inflammatory Cooking & Biological Sovereignty."],
+["IL PONTE OPERATIVO • DALLA TEORIA AI RISULTATI REALI", "THE OPERATIONAL BRIDGE • FROM THEORY TO REAL RESULTS"],
+["Vuoi la mappa esatta per trasformare il metodo in risultati concreti?", "Want the exact roadmap to turn the method into concrete results?"],
+["RICEVI ORA IL TUO DOSSIER PERSONALIZZATO (67 €) →", "GET YOUR PERSONALIZED DOSSIER NOW (€67) →"],
+["L'AUTORE & L'ARCHITETTURA SCIENTIFICA DEL DOSSIER", "THE AUTHOR & SCIENTIFIC ARCHITECTURE OF THE DOSSIER"],
+["Chi guida il percorso e perché l'elaborazione del tuo Dossier è unica", "Who guides the journey and why your Dossier calibration is unique"],
+["BIOGRAFIA & LIBRI SU AMAZON →", "AUTHOR BIO & BOOKS ON AMAZON →"],
+["CHIAREZZA & TRASPARENZA • DOMANDE FREQUENTI", "CLARITY & TRANSPARENCY • FREQUENTLY ASKED QUESTIONS"],
+["Dubbi risolti prima di iniziare il tuo percorso", "Questions answered before you start your journey"],
+["Devo assumere integratori per sempre?", "Do I have to take supplements forever?"],
+["È una dieta restrittiva in cui devo pesare ogni singolo alimento?", "Is this a restrictive diet where I must weigh every single food?"],
+["Come funziona lo storno del Dossier Bioenergetico da 67 €?", "How does the €67 Bioenergetic Dossier full credit work?"],
+["I protocolli contengono caffeina o stimolanti nascosti?", "Do the protocols contain caffeine or hidden stimulants?"]
+];
+window._jfmTargets = [];
+document.querySelectorAll('h1,h2,h3,p,li,div,span,a,summary,button').forEach(el => {
+if (el.children.length > 3) return;
+const html = el.innerHTML.trim();
+const match = window._jfmDict.find(pair => pair[0] === html);
+if (match) window._jfmTargets.push({ el, it: match[0], en: match[1] });
+});
 }
-
+window._jfmTargets.forEach(item => {
+item.el.innerHTML = isEn ? item.en : item.it;
+});
+renderVec();
+renderProd();
+}
 function initFromCalculator() {
   const params = new URLSearchParams(window.location.search);
   const urlLang = params.get('lang');
