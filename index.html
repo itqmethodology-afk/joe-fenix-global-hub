@@ -942,19 +942,35 @@ function toggleLang() {
 ["Devo assumere integratori per sempre?", "Do I have to take supplements forever?"],
 ["È una dieta restrittiva in cui devo pesare ogni singolo alimento?", "Is this a restrictive diet where I must weigh every single food?"],
 ["Come funziona lo storno del Dossier Bioenergetico da 67 €?", "How does the €67 Bioenergetic Dossier full credit work?"],
-["I protocolli contengono caffeina o stimolanti nascosti?", "Do the protocols contain caffeine or hidden stimulants?"]
-];
-window._jfmTargets = [];
-document.querySelectorAll('h1,h2,h3,p,li,div,span,a,summary,button').forEach(el => {
-if (el.children.length > 3) return;
-const html = el.innerHTML.trim();
-const match = window._jfmDict.find(pair => pair[0] === html);
-if (match) window._jfmTargets.push({ el, it: match[0], en: match[1] });
-});
-}
-window._jfmTargets.forEach(item => {
-item.el.innerHTML = isEn ? item.en : item.it;
-});
+      ["I protocolli contengono caffeina o stimolanti nascosti?", "Do the protocols contain caffeine or hidden stimulants?"],
+      ["Joe Fenix — Bioenergetica Applicata &amp; Ingegneria Quotidiana", "Joe Fenix — Applied Bioenergetics & Daily Engineering"],
+      ["NUTRIZIONE PRATICA", "PRACTICAL NUTRITION"],
+      ["Cucina Antinfiammatoria", "Anti-Inflammatory Cuisine"],
+      ["MOVIMENTO &amp; RESPIRO", "MOVEMENT & BREATH"],
+      ["Allineamento Somatico", "Somatic Alignment"],
+      ["PERCHÉ IL DOSSIER DA 67 € NON È UNA TABELLA AUTOMATICA NÉ UNA RISPOSTA GENERICA", "WHY THE €67 DOSSIER IS NOT AN AUTOMATED CHART OR GENERIC ANSWER"],
+      ["Sesso", "Sex"],
+      ["Età (anni)", "Age (years)"],
+      ["Peso (kg)", "Weight (kg)"],
+      ["Altezza (cm)", "Height (cm)"],
+      ["Attività Fisica", "Physical Activity"],
+      ["Orario Sonno", "Bedtime"],
+      ["Cortisolo Mattino", "Morning Cortisol"],
+      ["Caffeina / Stimolanti", "Caffeine / Stimulants"],
+      ["Cortisolo Sera", "Evening Cortisol"]
+    ];
+    window._jfmTargets = [];
+    document.querySelectorAll('h1,h2,h3,p,li,div,span,a,summary,button,label').forEach(el => {
+      if (el.children.length > 4) return;
+      const html = el.innerHTML.trim();
+      const match = window._jfmDict.find(pair => pair[0] === html);
+      if (match) window._jfmTargets.push({ el, it: match[0], en: match[1] });
+    });
+  }
+  window._jfmTargets.forEach(item => {
+    item.el.innerHTML = isEn ? item.en : item.it;
+  });
+
 renderVec();
 renderProd();
 }
@@ -1058,7 +1074,8 @@ function calcBioReset() {
     '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">BIOMETRIC, CORTISOL &amp; HORMONAL DIAGNOSIS • JOE FENIX METHOD</div>' +
     '<div style="margin-bottom:8px;">• <strong>Metabolism &amp; Build · Protect · Fuel:</strong> BMR <strong>' + bmr + ' kcal</strong> | TDEE <strong>' + tdee + ' kcal</strong> | Operational Target: <strong>' + targetKcal + ' kcal/day</strong> (' + prot + 'g Protein · ' + fat + 'g Fats · ' + carb + 'g Carbs · ' + water + 'L Water).</div>' +
     '<div style="margin-bottom:8px;padding:10px;background:#14141a;border-left:3px solid #ff5500;border-radius:6px;">• <strong>Cortisol Curve Diagnosis:</strong> ' + cortDiagEn + '<br><span style="font-size:12px;color:#bbb;"><em>Physiological Note:</em> Cortisol must never drop literally to zero (which would be harmful); our method aims at <strong>modular curve stabilization</strong>—supporting it in the morning when low and lowering evening excess.</span></div>' +
-    '<div style="margin-bottom:8px;">• <strong>Nitric Oxide (NO) &amp; Nocturnal GH Window:</strong> Stop sugars 3h before training for peak Nitric Oxide; finish dinner by <strong>' + ghStop + '</strong> (3.5h before ' + sleep + ' bedtime) to unlock nocturnal Growth Hormone (GH).</div>' +
+   '<div style="margin-bottom:8px;">• <strong>Nitric Oxide (NO), Intimate Vitality &amp; Nocturnal GH:</strong> Practice 3 Physiological Sighs (60 sec) to lower cortisol that inhibits endothelial eNOS; stop sugars 3h before exertion to maximize Nitric Oxide (vascular perfusion, muscular strength &amp; natural intimate vitality); finish dinner by <strong>' + ghStop + '</strong> (3.5h before sleeping at ' + sleep + ') to unlock nocturnal GH.</div>' +
+
     '<div style="margin-bottom:10px;padding:10px;background:#14141a;border-left:3px solid #2ecc71;border-radius:6px;">• <strong>Modular Protocol Assigned — ' + hazrLine + ':</strong> All 5 HAZR protocols (<em>Man, Lady, Apex, Longevity 55+, Teens</em>) regulate the cortisol curve first—raising or lowering it via adaptogenic nutrition according to individual biological need—delivering <strong>3 core results</strong>: <strong>1) Abdominal fat reduction</strong>, <strong>2) Lean muscle mass gain &amp; preservation</strong>, and <strong>3) Sustained available energy all day</strong>.</div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">' +
       '<a href="' + stripeUrl + '" target="_blank" style="flex:1;min-width:220px;padding:12px 14px;border-radius:8px;background:linear-gradient(135deg,#2ecc71,#23a85b);color:#07130c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">GET YOUR PERSONALIZED PDF DOSSIER (67 €) →</a>' +
@@ -1067,7 +1084,8 @@ function calcBioReset() {
   ) : (
     '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">DIAGNOSI METABOLICA, CORTISOLO &amp; ORMONALE • JOE FENIX METHOD</div>' +
     '<div style="margin-bottom:8px;">• <strong>Metabolismo &amp; Ripartizione Build · Protect · Fuel:</strong> BMR <strong>' + bmr + ' kcal</strong> | TDEE <strong>' + tdee + ' kcal</strong> | Target Operativo: <strong>' + targetKcal + ' kcal/giorno</strong> (' + prot + 'g Proteine · ' + fat + 'g Grassi · ' + carb + 'g Carboidrati · ' + water + 'L Acqua).</div>' +
-    '<div style="margin-bottom:8px;padding:10px;background:#14141a;border-left:3px solid #ff5500;border-radius:6px;">• <strong>Diagnosi Curva del Cortisolo:</strong> ' + cortDiagIt + '<br><span style="font-size:12px;color:#bbb;"><em>Nota Fisiologica:</em> Il cortisolo non va mai portato letteralmente a zero (sarebbe dannoso): il nostro obiettivo è la <strong>stabilizzazione modulare della curva</strong>, sostenendolo al mattino quando è basso e abbassando l\'eccesso serale quanto basta.</span></div>' +
+    '<div style="margin-bottom:8px;">• <strong>Ossido Nitrico (NO), Vitalità Intima &amp; Picco GH Notturno:</strong> Esegui 3 Sospiri Fisiologici di scarico (60 sec) per spegnere il cortisolo che blocca l\'enzima endoteliale eNOS; stop zuccheri 3h prima dello sforzo per massimizzare l\'Ossido Nitrico (perfusione vascolare, forza muscolare e vitalità intima naturale); chiudi la cena entro le <strong>' + ghStop + '</strong> (3,5h prima di dormire alle ' + sleep + ') per sbloccare il rilascio notturno di Ormone della Crescita (GH).</div>' +
+
     '<div style="margin-bottom:8px;">• <strong>Finestra Ossido Nitrico (NO) &amp; Picco GH Notturno:</strong> Stop zuccheri 3h prima dello sforzo per massimizzare l\'Ossido Nitrico; chiudi la cena entro le <strong>' + ghStop + '</strong> (3,5h prima di dormire alle ' + sleep + ') per sbloccare il rilascio notturno di Ormone della Crescita (GH).</div>' +
     '<div style="margin-bottom:10px;padding:10px;background:#14141a;border-left:3px solid #2ecc71;border-radius:6px;">• <strong>Protocollo Modulare Assegnato — ' + hazrLine + ':</strong> Tutti e 5 i protocolli HAZR (<em>Man, Lady, Apex, Longevity 55+, Teens</em>) regolano prima di tutto il cortisolo abbassandolo o alzandolo secondo la necessità biologica individuale tramite nutrienti adattogeni senza stimolanti, generando <strong>3 benefici chiave</strong>: <strong>1) Riduzione del grasso addominale</strong>, <strong>2) Aumento e mantenimento della massa magra muscolare</strong>, <strong>3) Aumento e mantenimento dell\'energia disponibile</strong>.</div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">' +
