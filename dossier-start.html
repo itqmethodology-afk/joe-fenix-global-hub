@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attivazione Dossier Bioenergetico — Joe Fenix Method</title>
+  <style>
+    :root { --bg:#0b0b0e; --card:#141419; --border:#26262f; --gold:#e5b869; --green:#2ecc71; --text:#f4f4f6; --muted:#9a9aa6; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:740px; margin:0 auto; padding:32px 20px 60px; }
+    .box { background:var(--card); border:1px solid var(--border); border-top:3px solid var(--gold); border-radius:14px; padding:26px; }
+    .badge { display:inline-block; background:rgba(46,204,113,0.14); border:1px solid rgba(46,204,113,0.4); color:var(--green); font-size:11px; font-weight:800; padding:5px 12px; border-radius:999px; letter-spacing:1px; margin-bottom:12px; }
+    h1 { margin:0 0 10px; font-size:24px; line-height:1.25; }
+    .sub { color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 22px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    @media(max-width:600px){ .grid2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:12px; font-weight:700; color:#dcdce6; margin-bottom:6px; }
+    input, select, textarea { width:100%; background:#0e0e13; border:1px solid var(--border); border-radius:8px; padding:11px 12px; color:#fff; font-size:14px; font-family:inherit; }
+    textarea { min-height:86px; resize:vertical; }
+    .chk { display:flex; align-items:flex-start; gap:10px; background:#0e0e13; border:1px solid var(--border); border-radius:8px; padding:12px; margin:16px 0; font-size:13px; line-height:1.45; color:#d0d0dc; cursor:pointer; }
+    .chk input { width:auto; margin-top:3px; }
+    .btn { width:100%; background:linear-gradient(135deg,var(--gold),#c9963e); color:#0b0b0e; border:none; border-radius:10px; padding:15px; font-size:15px; font-weight:800; cursor:pointer; letter-spacing:0.4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <div class="badge">✓ PAGAMENTO CONFERMATO • CREDITO 67 € ATTIVO</div>
+      <h1>Compila la tua Scheda di Telemetria per il Dossier Bioenergetico</h1>
+      <p class="sub">Inserisci i tuoi parametri reali già validati dal tuo medico curante. Il nostro motore concettuale elaborerà il tuo Dossier PDF su misura (grammature <em>Build · Protect · Fuel</em>, <em>Meal Prep</em> settimanale, Sospiro Fisiologico e finestra Ossido Nitrico / GH).</p>
+
+      <!-- Sostituisci info@joe-fenix-method.com con la tua email reale di ricezione -->
+      <form action="https://formsubmit.co/joefenixmethod@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="NUOVO DOSSIER 67€ PAGATO — Scheda Committente">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="grid2">
+          <div>
+            <label>Nome e Cognome *</label>
+            <input type="text" name="Nome_Cognome" required placeholder="Es. Marco Rossi">
+          </div>
+          <div>
+            <label>Email dove ricevere il Dossier PDF *</label>
+            <input type="email" name="Email_Cliente" required placeholder="nome@email.it">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label>Età e Sesso Biologico *</label>
+            <input type="text" name="Eta_Sesso" required placeholder="Es. 42 anni, Uomo">
+          </div>
+          <div>
+            <label>Peso (kg) e Altezza (cm) *</label>
+            <input type="text" name="Peso_Altezza" required placeholder="Es. 84 kg, 178 cm">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label>Orario Sveglia / Cena / Sonno *</label>
+            <input type="text" name="Orari_Circadiani" required placeholder="Es. Sveglia 06:30, Cena 20:00, Sonno 23:30">
+          </div>
+          <div>
+            <label>Obiettivo Prioritario *</label>
+            <select name="Obiettivo">
+              <option value="Riduzione grasso addominale + Energia">Riduzione grasso addominale + Energia pulita</option>
+              <option value="Aumento massa magra + Forza">Aumento massa magra + Forza fisica</option>
+              <option value="Stop Cortisolo + Sonno profondo">Stop Cortisolo + Recupero e Sonno profondo</option>
+              <option value="Vitalita intima + Longevita">Vitalità intima, Perfusione NO + Longevità</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label>Esami recenti, intolleranze, allergie o note validate dal medico curante *</label>
+          <textarea name="Note_Cliniche_Mediche" required placeholder="Indica eventuali intolleranze alimentari, farmaci assunti, valori ematici rilevanti (glicemia, tiroide, vitamina D, ecc.) o preferenze alimentari."></textarea>
+        </div>
+
+        <label class="chk">
+          <input type="checkbox" name="Conferma_Validazione_Medica" required>
+          <span>Confermo che i parametri inseriti corrispondono al mio quadro reale già validato dal mio medico curante in fase di ingresso e autorizzo l'elaborazione del mio Dossier Bioenergetico personalizzato.</span>
+        </label>
+
+        <button type="submit" class="btn">INVIA I DATI E AVVIA L'ELABORAZIONE DEL MIO DOSSIER →</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
