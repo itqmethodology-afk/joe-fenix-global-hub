@@ -21,6 +21,7 @@
     .chk { display:flex; align-items:flex-start; gap:10px; background:#0e0e13; border:1px solid var(--border); border-radius:8px; padding:12px; margin:16px 0; font-size:13px; line-height:1.45; color:#d0d0dc; cursor:pointer; }
     .chk input { width:auto; margin-top:3px; }
     .btn { width:100%; background:linear-gradient(135deg,var(--gold),#c9963e); color:#0b0b0e; border:none; border-radius:10px; padding:15px; font-size:15px; font-weight:800; cursor:pointer; letter-spacing:0.4px; }
+    #confirmBox { display:none; margin-top:20px; background:rgba(46,204,113,0.08); border:1px solid rgba(46,204,113,0.45); border-radius:10px; padding:18px; }
   </style>
 </head>
 <body>
@@ -30,62 +31,88 @@
       <h1>Compila la tua Scheda di Telemetria per il Dossier Bioenergetico</h1>
       <p class="sub">Inserisci i tuoi parametri reali già validati dal tuo medico curante. Il nostro motore concettuale elaborerà il tuo Dossier PDF su misura (grammature <em>Build · Protect · Fuel</em>, <em>Meal Prep</em> settimanale, Sospiro Fisiologico e finestra Ossido Nitrico / GH).</p>
 
-      <!-- Sostituisci info@joe-fenix-method.com con la tua email reale di ricezione -->
-      <form action="https://formsubmit.co/joefenixmethod@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="NUOVO DOSSIER 67€ PAGATO — Scheda Committente">
-        <input type="hidden" name="_captcha" value="false">
-
+      <form id="dossierForm" onsubmit="sendDossier(event)">
         <div class="grid2">
           <div>
             <label>Nome e Cognome *</label>
-            <input type="text" name="Nome_Cognome" required placeholder="Es. Marco Rossi">
+            <input type="text" id="f_nome" required placeholder="Es. Marco Rossi">
           </div>
           <div>
             <label>Email dove ricevere il Dossier PDF *</label>
-            <input type="email" name="Email_Cliente" required placeholder="nome@email.it">
+            <input type="email" id="f_email" required placeholder="nome@email.it">
           </div>
         </div>
 
         <div class="grid2">
           <div>
             <label>Età e Sesso Biologico *</label>
-            <input type="text" name="Eta_Sesso" required placeholder="Es. 42 anni, Uomo">
+            <input type="text" id="f_eta" required placeholder="Es. 42 anni, Uomo">
           </div>
           <div>
             <label>Peso (kg) e Altezza (cm) *</label>
-            <input type="text" name="Peso_Altezza" required placeholder="Es. 84 kg, 178 cm">
+            <input type="text" id="f_peso" required placeholder="Es. 84 kg, 178 cm">
           </div>
         </div>
 
         <div class="grid2">
           <div>
             <label>Orario Sveglia / Cena / Sonno *</label>
-            <input type="text" name="Orari_Circadiani" required placeholder="Es. Sveglia 06:30, Cena 20:00, Sonno 23:30">
+            <input type="text" id="f_orari" required placeholder="Es. Sveglia 06:30, Cena 20:00, Sonno 23:30">
           </div>
           <div>
             <label>Obiettivo Prioritario *</label>
-            <select name="Obiettivo">
-              <option value="Riduzione grasso addominale + Energia">Riduzione grasso addominale + Energia pulita</option>
-              <option value="Aumento massa magra + Forza">Aumento massa magra + Forza fisica</option>
-              <option value="Stop Cortisolo + Sonno profondo">Stop Cortisolo + Recupero e Sonno profondo</option>
-              <option value="Vitalita intima + Longevita">Vitalità intima, Perfusione NO + Longevità</option>
+            <select id="f_ob">
+              <option value="Riduzione grasso addominale + Energia pulita">Riduzione grasso addominale + Energia pulita</option>
+              <option value="Aumento massa magra + Forza fisica">Aumento massa magra + Forza fisica</option>
+              <option value="Stop Cortisolo + Recupero e Sonno profondo">Stop Cortisolo + Recupero e Sonno profondo</option>
+              <option value="Vitalità intima, Perfusione NO + Longevità">Vitalità intima, Perfusione NO + Longevità</option>
             </select>
           </div>
         </div>
 
         <div style="margin-bottom:14px;">
           <label>Esami recenti, intolleranze, allergie o note validate dal medico curante *</label>
-          <textarea name="Note_Cliniche_Mediche" required placeholder="Indica eventuali intolleranze alimentari, farmaci assunti, valori ematici rilevanti (glicemia, tiroide, vitamina D, ecc.) o preferenze alimentari."></textarea>
+          <textarea id="f_note" required placeholder="Indica eventuali intolleranze alimentari, farmaci assunti, valori ematici rilevanti (glicemia, tiroide, vitamina D, ecc.) o preferenze alimentari."></textarea>
         </div>
 
         <label class="chk">
-          <input type="checkbox" name="Conferma_Validazione_Medica" required>
+          <input type="checkbox" required>
           <span>Confermo che i parametri inseriti corrispondono al mio quadro reale già validato dal mio medico curante in fase di ingresso e autorizzo l'elaborazione del mio Dossier Bioenergetico personalizzato.</span>
         </label>
 
         <button type="submit" class="btn">INVIA I DATI E AVVIA L'ELABORAZIONE DEL MIO DOSSIER →</button>
       </form>
+
+      <div id="confirmBox">
+        <div style="font-weight:800;color:var(--green);margin-bottom:8px;">✓ SCHEDA PRONTA PER L'INVIO A joefenixmethod@gmail.com</div>
+        <p style="font-size:13px;color:#e5e5ef;margin:0 0 10px;line-height:1.5;">Se la tua app email non si è aperta automaticamente, copia il riepilogo qui sotto e invialo a <strong>joefenixmethod@gmail.com</strong>:</p>
+        <textarea id="summaryText" readonly style="min-height:135px;font-size:12.5px;margin-bottom:10px;"></textarea>
+        <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('summaryText').value);this.innerText='✓ COPIATO NEGLI APPUNTI!';" style="background:#2ecc71;color:#07130c;border:none;border-radius:8px;padding:10px 14px;font-weight:800;font-size:12.5px;cursor:pointer;">COPIA RIEPILOGO SCHEDA</button>
+      </div>
     </div>
   </div>
+
+  <script>
+    function sendDossier(e) {
+      e.preventDefault();
+      const body =
+        "NUOVO DOSSIER BIOENERGETICO (67€ PAGATO)\n" +
+        "----------------------------------------\n" +
+        "Nome e Cognome: " + document.getElementById('f_nome').value + "\n" +
+        "Email Consegna PDF: " + document.getElementById('f_email').value + "\n" +
+        "Età e Sesso: " + document.getElementById('f_eta').value + "\n" +
+        "Peso e Altezza: " + document.getElementById('f_peso').value + "\n" +
+        "Orari Circadiani: " + document.getElementById('f_orari').value + "\n" +
+        "Obiettivo Prioritario: " + document.getElementById('f_ob').value + "\n" +
+        "Dati Clinici Validati dal Medico: " + document.getElementById('f_note').value + "\n" +
+        "Conferma Validazione Medica: SI\n";
+      document.getElementById('summaryText').value = body;
+      document.getElementById('confirmBox').style.display = 'block';
+                 window.location.href = "mailto:joefenixmethod@gmail.com?subject=" +
+        encodeURIComponent("NUOVO DOSSIER 67€ — " + document.getElementById('f_nome').value) +
+        "&body=" + encodeURIComponent(body);
+ }
+  </script>
 </body>
 </html>
+
