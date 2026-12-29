@@ -1023,6 +1023,21 @@ function toggleLang() {
   window._jfmTargets.forEach(item => {
     item.el.innerHTML = isEn ? item.en : item.it;
   });
+  const boxSci = Array.from(document.querySelectorAll('.engine-box')).find(b => b.innerHTML.includes('COSA SONO I 5 VETTORI') || b.innerHTML.includes('WHAT ARE THE 5 HAZR'));
+  if (boxSci) {
+    if (!boxSci.dataset.it) boxSci.dataset.it = boxSci.innerHTML;
+    boxSci.innerHTML = isEn ? boxSci.dataset.it
+      .replace('1. COSA SONO I 5 VETTORI BIOLOGICI HAZR', '1. WHAT ARE THE 5 HAZR BIOLOGICAL VECTORS')
+      .replace('Nel <em>Joe Fenix Method</em>, i 5 Vettori Biologici sono calibrazioni fisiologiche di nutrienti ad altissima biodisponibilità (<strong>Ubichinolo ridotto, Acetil-L-Carnitina HCl, Niacinamide Vit. B3, PQQ Novel Food UE e Minerali Bisglicinati</strong>) progettate per sostenere la biogenesi mitocondriale e la normale bioenergetica cellulare in soggetti sani, senza stimolanti.', 'In the <em>Joe Fenix Method</em>, the 5 Biological Vectors are high-bioavailability physiological nutrient calibrations (<strong>Reduced Ubiquinol, Acetyl-L-Carnitine HCl, Niacinamide Vit. B3, EU Novel Food PQQ, and Bisglycinate Minerals</strong>) designed to support mitochondrial biogenesis and normal cellular bioenergetics in healthy individuals, with zero stimulants.')
+      .replace('2. RIGORE SCIENTIFICO &amp; CONFORMITÀ NORMATIVA', '2. SCIENTIFIC RIGOR &amp; REGULATORY COMPLIANCE')
+      .replace('3. NUCLEO MITOCONDRIALE COMPLETO SULLE 5 REFERENZE CLEAN LABEL', '3. COMPLETE MITOCHONDRIAL CORE ACROSS ALL 5 CLEAN LABEL FORMULAS')
+      .replace('<strong>HAZR MAN:</strong> Biogenesi mitocondriale e asse HPA (Ubichinolo, ALCAR, PQQ, Niacinamide).', '<strong>HAZR MAN:</strong> Mitochondrial biogenesis and HPA axis support (Ubiquinol, ALCAR, PQQ, Niacinamide).')
+      .replace('<strong>HAZR LADY:</strong> Supporto mitocondriale ed equilibrio neuro-ormonale femminile (Rodiola, Agnocasto, Ubichinolo, PQQ).', '<strong>HAZR LADY:</strong> Mitochondrial support and female neuro-hormonal balance (Rhodiola, Chasteberry, Ubiquinol, PQQ).')
+      .replace('<strong>HAZR APEX:</strong> Bioenergetica pura e vitalità neuromuscolare (Creatina, ALCAR, Ubichinolo, PQQ).', '<strong>HAZR APEX:</strong> Pure bioenergetics and neuromuscular vitality (Creatine, ALCAR, Ubiquinol, PQQ).')
+      .replace('<strong>HAZR LONGEVITY 55+:</strong> Biogenesi mitocondriale e lucidità cognitiva (ALCAR, Hericium, Alfa-GPC, Ubichinolo, PQQ).', '<strong>HAZR LONGEVITY 55+:</strong> Mitochondrial biogenesis and cognitive clarity (ALCAR, Hericium, Alpha-GPC, Ubiquinol, PQQ).')
+      .replace('<strong>HAZR TEENS 14–22:</strong> Supporto cognitivo e mitocondriale senza stimolanti né PQQ (Mio-Inositolo, ALCAR, Citicolina, L-Teanina).', '<strong>HAZR TEENS 14–22:</strong> Cognitive and mitochondrial support without stimulants or PQQ (Myo-Inositol, ALCAR, Citicoline, L-Theanine).')
+      : boxSci.dataset.it;
+  }
 
 renderVec();
 renderProd();
