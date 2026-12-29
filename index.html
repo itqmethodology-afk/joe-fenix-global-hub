@@ -162,6 +162,45 @@
     <div style="font-size:13px;color:#e5e5ef;line-height:1.5;" id="cb-desc">Il tuo protocollo è stato pre-selezionato automaticamente in base ai tuoi parametri bio-elettrici:</div>
     <div class="calc-metrics" id="cb-metrics"></div>
   </div>
+  <!-- MODULO 0: CARTA D'IDENTITÀ UNICA DEL METODO & I 7 VANTAGGI SULLE 5 TIPOLOGIE -->
+<div class="engine-box" id="t-id-box" style="border-top:3px solid var(--gold); margin-bottom:24px; background:linear-gradient(145deg,#13141a 0%,#0b0b0f 100%);">
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:22px; align-items:center;">
+
+    <!-- COLONNA SINISTRA: IMMAGINE HERO SCIENTIFIC SYNTHESIS -->
+    <div style="background:#08080c; border:1px solid rgba(229,184,105,0.45); border-radius:12px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.65);">
+      <img src="joe-hub-opening.jpg" alt="Joe Fenix Method - Scientific Synthesis & Method Architecture" style="width:100%; height:auto; display:block;" loading="eager">
+    </div>
+
+    <!-- COLONNA DESTRA: SINTESI UNICA & I 7 VANTAGGI SULLE 5 TIPOLOGIE -->
+    <div>
+      <div class="sec-label" id="t-id-lbl" style="color:var(--gold);">SINTESI SCIENTIFICA &amp; ARCHITETTURA UNICA</div>
+      <h2 class="engine-title" id="t-id-h2" style="font-size:22px; line-height:1.25; margin-bottom:10px;">
+        IL Metodo Completo di Rigenerazione Mitocondriale, Sovranità Biologica e Liberazione dalle Limitazioni Comportamentali Acquisite nel Tempo
+      </h2>
+      <p class="engine-intro" id="t-id-intro" style="margin-bottom:14px; font-size:13.5px;">
+        Il <strong>Joe Fenix Method</strong> non è una dieta né un integratore tra tanti: è <strong>il primo sistema scientifico integrato</strong> che ripolarizza il potenziale elettrico cellulare (<strong>-70mV</strong>), sincronizza gli assi neuro-vascolari ed endocrini (<strong>Cortisolo, Ossido Nitrico, Insulina, GH</strong>) e disinnesca i copioni reattivi acquisiti per consolidare l'<strong>Adulto Biologico</strong>.
+      </p>
+
+      <!-- ELENCO DEI 7 VANTAGGI CONCRETI SULLE 5 TIPOLOGIE UMANE -->
+      <div id="t-id-benefits" style="background:#0d0d12; border:1px solid rgba(46,213,115,0.4); border-radius:10px; padding:14px;">
+        <div style="font-size:11px; font-weight:800; color:var(--green); letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">
+          I 7 VANTAGGI REALI SULLE 5 TIPOLOGIE UMANE (MAN · LADY · APEX · LONGEVITY 55+ · TEENS)
+        </div>
+        <div style="display:grid; grid-template-columns:1fr; gap:7px; font-size:13px; color:#f0f0f7; line-height:1.45;">
+          <div><strong style="color:var(--gold);">1. Riduzione del grasso addominale:</strong> sblocco metabolico e controllo insulinico senza fame.</div>
+          <div><strong style="color:var(--gold);">2. Aumento della massa magra armonica:</strong> sintesi proteica e tono muscolare proporzionato.</div>
+          <div><strong style="color:var(--gold);">3. Forza fisica e resilienza:</strong> maggiore capacità di carico e recupero rapido post-sforzo.</div>
+          <div><strong style="color:var(--gold);">4. Energia fisica e mentale pulita:</strong> vitalità costante tutto il giorno senza cali né caffeina.</div>
+          <div><strong style="color:var(--gold);">5. Funzioni sessuali potenziate (Donna &amp; Uomo):</strong> perfusione vascolare via Ossido Nitrico e risposta neuro-endocrina.</div>
+          <div><strong style="color:var(--gold);">6. Benefici psicologici e stabilità:</strong> fine dei copioni reattivi da stress e sonno profondo rigenerante.</div>
+          <div><strong style="color:var(--green);">7. Capacità decisionale e Visione Lucida:</strong> padronanza strategica per governare scelte, lavoro e obiettivi futuri.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
   <!-- MODULO 1: MANIFESTO POSIZIONAMENTO -->
 <div class="engine-box" id="t-manifesto-box" style="border-top:3px solid var(--gold); margin-bottom:24px;">
   <div class="sec-label" id="t-man-lbl">UN CAMBIO DI PARADIGMA • PERCORSO TRASFORMATIVO</div>
@@ -850,6 +889,21 @@ function toggleLang() {
     if (!el.dataset.it) el.dataset.it = el.innerHTML;
     el.innerHTML = isEn ? en : (it || el.dataset.it);
   };
+  setHtml('t-id-lbl', 'SCIENTIFIC SYNTHESIS &amp; UNIQUE ARCHITECTURE');
+  setHtml('t-id-h2', 'THE Complete Method of Mitochondrial Regeneration, Biological Sovereignty &amp; Freedom from Acquired Behavioral Limitations');
+  setHtml('t-id-intro', 'The <strong>Joe Fenix Method</strong> is not just another diet or supplement: it is <strong>THE first integrated scientific system</strong> that repolarizes cellular electrical potential (<strong>-70mV</strong>), synchronizes neuro-vascular and endocrine axes (<strong>Cortisol, Nitric Oxide, Insulin, GH</strong>), and dismantles acquired reactive scripts to consolidate the <strong>Biological Adult</strong>.');
+  setHtml('t-id-benefits',
+    '<div style="font-size:11px;font-weight:800;color:var(--green);letter-spacing:0.6px;text-transform:uppercase;margin-bottom:6px;">THE 7 REAL-WORLD ADVANTAGES ACROSS THE 5 HUMAN PROFILES (MAN · LADY · APEX · LONGEVITY 55+ · TEENS)</div>' +
+    '<div style="display:grid;grid-template-columns:1fr;gap:7px;font-size:13px;color:#f0f0f7;line-height:1.45;">' +
+    '<div><strong style="color:var(--gold);">1. Reduction of abdominal fat:</strong> metabolic unlock and insulin control without starvation.</div>' +
+    '<div><strong style="color:var(--gold);">2. Increase in harmonic lean muscle mass:</strong> targeted protein synthesis and balanced muscle tone.</div>' +
+    '<div><strong style="color:var(--gold);">3. Physical strength &amp; resilience:</strong> higher output capacity and rapid post-exertion recovery.</div>' +
+    '<div><strong style="color:var(--gold);">4. Clean physical &amp; mental energy:</strong> steady all-day vitality with zero crashes or caffeine.</div>' +
+    '<div><strong style="color:var(--gold);">5. Enhanced sexual function (Women &amp; Men):</strong> Nitric Oxide vascular perfusion and neuro-endocrine responsiveness.</div>' +
+    '<div><strong style="color:var(--gold);">6. Psychological benefits &amp; stability:</strong> freedom from stress-driven reactive scripts and deep restorative sleep.</div>' +
+    '<div><strong style="color:var(--green);">7. Decision-making mastery &amp; Clear Vision:</strong> strategic focus to govern choices, work, and future goals.</div>' +
+    '</div>'
+  );
 
   setHtml('t-man-lbl', 'A PARADIGM SHIFT • TRANSFORMATIVE JOURNEY');
   setHtml('t-man-h2', 'Not a diet. Not a supplement sales pitch.');
