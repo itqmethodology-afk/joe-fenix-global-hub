@@ -1189,26 +1189,25 @@ function calcBioReset() {
     cortDiagIt = 'CURVA CIRCADIANA IN EQUILIBRIO: l\'obiettivo è stabilizzare modularmente questo ritmo (alto il giusto al mattino, basso quanto basta la sera) per proteggere massa magra ed energia.';
     cortDiagEn = 'BALANCED CIRCADIAN CURVE: the goal is modular stabilization (optimal in the morning, low enough in the evening) to protect lean muscle mass and sustained energy.';
   }
-  const empIt = (cWake === 'flat' && (cEve === 'awake' || cEve === 'crave'))
-    ? 'Il tuo profilo mostra una <strong>inversione circadiana classica</strong>: al mattino i mitocondri faticano ad accendersi, mentre la sera il cortisolo resta alto frenando il sonno profondo, l\'enzima eNOS (Ossido Nitrico) e il recupero.'
+    const empIt = (cWake === 'flat' && (cEve === 'awake' || cEve === 'crave'))
+    ? "Il tuo profilo mostra una <strong>inversione circadiana classica</strong>: al mattino i mitocondri faticano ad accendersi, mentre la sera il cortisolo resta alto frenando il sonno profondo, l'enzima eNOS (Ossido Nitrico) e il recupero."
     : (cCaff === 'high')
-      ? 'Stai chiedendo agli stimolanti di coprire un <strong>calo bioenergetico cellulare (-70mV)</strong>: l\'adrenalina maschera la stanchezza di giorno ma svuota le riserve mitocondriali e frena la rigenerazione notturna.'
+      ? "Stai chiedendo agli stimolanti di coprire un <strong>calo bioenergetico cellulare (-70mV)</strong>: l'adrenalina maschera la stanchezza di giorno ma svuota le riserve mitocondriali e frena la rigenerazione notturna."
       : (cEve === 'awake' || cEve === 'crave')
-        ? 'Il tuo asse dello stress resta in allerta nelle ore serali: questo picco tardivo blocca la vasodilatazione da Ossido Nitrico e frena il rilascio notturno di Ormone della Crescita (GH).'
-        : 'La tua base circadiana è reattiva: con la giusta sincronizzazione <strong>Build · Protect · Fuel</strong> e il supporto dei 5 Vettori Biologici puoi sbloccare rapidamente energia pulita, tono muscolare e lucidità.';
+        ? "Il tuo asse dello stress resta in allerta nelle ore serali: questo picco tardivo blocca la vasodilatazione da Ossido Nitrico e frena il rilascio notturno di Ormone della Crescita (GH)."
+        : "La tua base circadiana è reattiva: con la giusta sincronizzazione <strong>Build · Protect · Fuel</strong> e il supporto dei 5 Vettori Biologici puoi sbloccare rapidamente energia pulita, tono muscolare e lucidità.";
 
   const empEn = (cWake === 'flat' && (cEve === 'awake' || cEve === 'crave'))
-    ? 'Your profile shows a <strong>classic circadian inversion</strong>: mitochondria struggle to ignite in the morning, while evening cortisol stays elevated—blunting deep sleep, endothelial eNOS (Nitric Oxide), and recovery.'
+    ? "Your profile shows a <strong>classic circadian inversion</strong>: mitochondria struggle to ignite in the morning, while evening cortisol stays elevated—blunting deep sleep, endothelial eNOS (Nitric Oxide), and recovery."
     : (cCaff === 'high')
-      ? 'You are relying on stimulants to mask a <strong>cellular bioenergetic deficit (-70mV)</strong>: adrenaline hides daytime fatigue but drains mitochondrial reserves and blocks nocturnal regeneration.'
+      ? "You are relying on stimulants to mask a <strong>cellular bioenergetic deficit (-70mV)</strong>: adrenaline hides daytime fatigue but drains mitochondrial reserves and blocks nocturnal regeneration."
       : (cEve === 'awake' || cEve === 'crave')
-        ? 'Your stress axis remains hyper-aroused in the evening: this late surge inhibits Nitric Oxide vasodilation and suppresses nocturnal Growth Hormone (GH) release.'
-        : 'Your circadian baseline is responsive: with targeted <strong>Build · Protect · Fuel</strong> timing and the 5 Biological Vectors you can rapidly unlock clean energy, muscle tone, and mental clarity.';
+        ? "Your stress axis remains hyper-aroused in the evening: this late surge inhibits Nitric Oxide vasodilation and suppresses nocturnal Growth Hormone (GH) release."
+        : "Your circadian baseline is responsive: with targeted <strong>Build · Protect · Fuel</strong> timing and the 5 Biological Vectors you can rapidly unlock clean energy, muscle tone, and mental clarity.";
 
-  const act24It = '<strong>LA TUA PRIMA VITTORIA NELLE PROSSIME 24 ORE (A COSTO ZERO):</strong> Stasera chiudi la cena entro le <strong>' + ghStop + '</strong> evitando zuccheri semplici dopo quell\'ora, ed esegui <strong>3 Sospiri Fisiologici da 60 secondi</strong> prima di coricarti (2 inspirazioni dal naso + 1 espirazione lunga dalla bocca) per spegnere il cortisolo e riattivare Ossido Nitrico e GH.';
-  const act24En = '<strong>YOUR FIRST WIN IN THE NEXT 24 HOURS (ZERO COST):</strong> Tonight finish dinner by <strong>' + ghStop + '</strong> avoiding simple sugars afterward, and practice <strong>3 Physiological Sighs (60 seconds)</strong> before bed (2 nasal inhales + 1 long mouth exhale) to lower cortisol and unlock Nitric Oxide and GH.';
+  const act24It = "<strong>LA TUA PRIMA VITTORIA NELLE PROSSIME 24 ORE (A COSTO ZERO):</strong> Stasera chiudi la cena entro le <strong>" + ghStop + "</strong> evitando zuccheri semplici dopo quell'ora, ed esegui <strong>3 Sospiri Fisiologici da 60 secondi</strong> prima di coricarti (2 inspirazioni dal naso + 1 espirazione lunga dalla bocca) per spegnere il cortisolo e riattivare Ossido Nitrico e GH.";
+  const act24En = "<strong>YOUR FIRST WIN IN THE NEXT 24 HOURS (ZERO COST):</strong> Tonight finish dinner by <strong>" + ghStop + "</strong> avoiding simple sugars afterward, and practice <strong>3 Physiological Sighs (60 seconds)</strong> before bed (2 nasal inhales + 1 long mouth exhale) to lower cortisol and unlock Nitric Oxide and GH.";
 
-  const box = document.getElementById('bioRes');
   box.style.display = 'block';
   box.innerHTML = isEn ? (
     '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">BIOMETRIC, CORTISOL &amp; HORMONAL DIAGNOSIS</div>' +
