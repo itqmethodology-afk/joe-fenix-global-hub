@@ -1189,33 +1189,54 @@ function calcBioReset() {
     cortDiagIt = 'CURVA CIRCADIANA IN EQUILIBRIO: l\'obiettivo è stabilizzare modularmente questo ritmo (alto il giusto al mattino, basso quanto basta la sera) per proteggere massa magra ed energia.';
     cortDiagEn = 'BALANCED CIRCADIAN CURVE: the goal is modular stabilization (optimal in the morning, low enough in the evening) to protect lean muscle mass and sustained energy.';
   }
+  const empIt = (cWake === 'flat' && (cEve === 'awake' || cEve === 'crave'))
+    ? 'Il tuo profilo mostra una <strong>inversione circadiana classica</strong>: al mattino i mitocondri faticano ad accendersi, mentre la sera il cortisolo resta alto frenando il sonno profondo, l\'enzima eNOS (Ossido Nitrico) e il recupero.'
+    : (cCaff === 'high')
+      ? 'Stai chiedendo agli stimolanti di coprire un <strong>calo bioenergetico cellulare (-70mV)</strong>: l\'adrenalina maschera la stanchezza di giorno ma svuota le riserve mitocondriali e frena la rigenerazione notturna.'
+      : (cEve === 'awake' || cEve === 'crave')
+        ? 'Il tuo asse dello stress resta in allerta nelle ore serali: questo picco tardivo blocca la vasodilatazione da Ossido Nitrico e frena il rilascio notturno di Ormone della Crescita (GH).'
+        : 'La tua base circadiana è reattiva: con la giusta sincronizzazione <strong>Build · Protect · Fuel</strong> e il supporto dei 5 Vettori Biologici puoi sbloccare rapidamente energia pulita, tono muscolare e lucidità.';
+
+  const empEn = (cWake === 'flat' && (cEve === 'awake' || cEve === 'crave'))
+    ? 'Your profile shows a <strong>classic circadian inversion</strong>: mitochondria struggle to ignite in the morning, while evening cortisol stays elevated—blunting deep sleep, endothelial eNOS (Nitric Oxide), and recovery.'
+    : (cCaff === 'high')
+      ? 'You are relying on stimulants to mask a <strong>cellular bioenergetic deficit (-70mV)</strong>: adrenaline hides daytime fatigue but drains mitochondrial reserves and blocks nocturnal regeneration.'
+      : (cEve === 'awake' || cEve === 'crave')
+        ? 'Your stress axis remains hyper-aroused in the evening: this late surge inhibits Nitric Oxide vasodilation and suppresses nocturnal Growth Hormone (GH) release.'
+        : 'Your circadian baseline is responsive: with targeted <strong>Build · Protect · Fuel</strong> timing and the 5 Biological Vectors you can rapidly unlock clean energy, muscle tone, and mental clarity.';
+
+  const act24It = '<strong>LA TUA PRIMA VITTORIA NELLE PROSSIME 24 ORE (A COSTO ZERO):</strong> Stasera chiudi la cena entro le <strong>' + ghStop + '</strong> evitando zuccheri semplici dopo quell\'ora, ed esegui <strong>3 Sospiri Fisiologici da 60 secondi</strong> prima di coricarti (2 inspirazioni dal naso + 1 espirazione lunga dalla bocca) per spegnere il cortisolo e riattivare Ossido Nitrico e GH.';
+  const act24En = '<strong>YOUR FIRST WIN IN THE NEXT 24 HOURS (ZERO COST):</strong> Tonight finish dinner by <strong>' + ghStop + '</strong> avoiding simple sugars afterward, and practice <strong>3 Physiological Sighs (60 seconds)</strong> before bed (2 nasal inhales + 1 long mouth exhale) to lower cortisol and unlock Nitric Oxide and GH.';
 
   const box = document.getElementById('bioRes');
   box.style.display = 'block';
   box.innerHTML = isEn ? (
-    '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">BIOMETRIC, CORTISOL &amp; HORMONAL DIAGNOSIS • JOE FENIX METHOD</div>' +
-    '<div style="margin-bottom:8px;">• <strong>Metabolism &amp; Build · Protect · Fuel:</strong> BMR <strong>' + bmr + ' kcal</strong> | TDEE <strong>' + tdee + ' kcal</strong> | Operational Target: <strong>' + targetKcal + ' kcal/day</strong> (' + prot + 'g Protein · ' + fat + 'g Fats · ' + carb + 'g Carbs · ' + water + 'L Water).</div>' +
-    '<div style="margin-bottom:8px;padding:10px;background:#14141a;border-left:3px solid #ff5500;border-radius:6px;">• <strong>Cortisol Curve Diagnosis:</strong> ' + cortDiagEn + '<br><span style="font-size:12px;color:#bbb;"><em>Physiological Note:</em> Cortisol must never drop literally to zero (which would be harmful); our method aims at <strong>modular curve stabilization</strong>—supporting it in the morning when low and lowering evening excess.</span></div>' +
-   '<div style="margin-bottom:8px;">• <strong>Nitric Oxide (NO), Intimate Vitality &amp; Nocturnal GH:</strong> Practice 3 Physiological Sighs (60 sec) to lower cortisol that inhibits endothelial eNOS; stop sugars 3h before exertion to maximize Nitric Oxide (vascular perfusion, muscular strength &amp; natural intimate vitality); finish dinner by <strong>' + ghStop + '</strong> (3.5h before sleeping at ' + sleep + ') to unlock nocturnal GH.</div>' +
-
-    '<div style="margin-bottom:10px;padding:10px;background:#14141a;border-left:3px solid #2ecc71;border-radius:6px;">• <strong>Modular Protocol Assigned — ' + hazrLine + ':</strong> All 5 HAZR protocols (<em>Man, Lady, Apex, Longevity 55+, Teens</em>) regulate the cortisol curve first—raising or lowering it via adaptogenic nutrition according to individual biological need—delivering <strong>3 core results</strong>: <strong>1) Abdominal fat reduction</strong>, <strong>2) Lean muscle mass gain &amp; preservation</strong>, and <strong>3) Sustained available energy all day</strong>.</div>' +
+    '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">BIOMETRIC, CORTISOL &amp; HORMONAL DIAGNOSIS</div>' +
+    '<div style="margin-bottom:8px;padding:10px;background:#15161e;border-left:3px solid var(--gold);border-radius:6px;line-height:1.5;">' + empEn + '</div>' +
+    '<div style="margin-bottom:8px;">• <strong>Metabolism &amp; Build · Protect · Fuel:</strong> BMR <strong>' + bmr + ' kcal</strong> • Daily Target <strong>' + targetKcal + ' kcal</strong> (BMI ' + bmi + ') → <strong>' + prot + 'g</strong> Protein · <strong>' + carb + 'g</strong> Low-GI Carbs · <strong>' + fat + 'g</strong> Healthy Fats · <strong>' + water + ' L</strong> Water.</div>' +
+    '<div style="margin-bottom:8px;padding:10px;background:#14141a;border-left:3px solid #ff5500;border-radius:6px;">• <strong>Cortisol Curve Diagnosis:</strong> ' + cortDiagEn + '</div>' +
+    '<div style="margin-bottom:8px;">• <strong>Nitric Oxide (NO), Intimate Vitality &amp; Nocturnal GH:</strong> Practice 3 Physiological Sighs (60 sec) to lower cortisol that inhibits endothelial eNOS; stop sugars 3h before exertion to maximize Nitric Oxide (vascular perfusion, muscular strength &amp; natural intimate vitality); finish dinner by <strong>' + ghStop + '</strong> (3.5h before sleeping at ' + sleep + ') to unlock nocturnal GH.</div>' +
+    '<div style="margin-bottom:10px;padding:10px;background:#14141a;border-left:3px solid #2ecc71;border-radius:6px;">• <strong>Assigned Modular Protocol (90 Days ON + 4th Month OFF):</strong> ' + hazrLineEn + '</div>' +
+    '<div style="margin-bottom:10px;padding:10px;background:rgba(46,213,115,0.08);border:1px solid rgba(46,213,115,0.35);border-radius:6px;line-height:1.5;">' + act24En + '<br><span style="color:#b8b8c8;font-size:12px;">Want exact gram portions, 60-min Meal Prep &amp; clinical calibration? Unlock your <strong>€67 Custom Dossier</strong> below (100% credited toward any HAZR Protocol).</span></div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">' +
-      '<a href="' + stripeUrl + '" target="_blank" style="flex:1;min-width:220px;padding:12px 14px;border-radius:8px;background:linear-gradient(135deg,#2ecc71,#23a85b);color:#07130c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">GET YOUR PERSONALIZED PDF DOSSIER (67 €) →</a>' +
-      '<a href="' + cortBookUrl + '" target="_blank" style="flex:1;min-width:200px;padding:12px 14px;border-radius:8px;background:#1f1f28;border:1px solid #e6b85c;color:#e6b85c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">BOOK: ZERO CORTISOL (AMAZON) →</a>' +
+      '<a href="' + stripeUrl + '" target="_blank" style="flex:1;min-width:220px;padding:12px 14px;border-radius:8px;background:linear-gradient(135deg,#e5b869,#c9963e);color:#0b0b0e;font-weight:800;font-size:12px;text-align:center;text-decoration:none;">GET €67 CUSTOM DOSSIER (100% CREDITED ON HAZR) →</a>' +
+      '<a href="' + cortBookUrl + '" target="_blank" style="flex:1;min-width:200px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);color:#fff;font-weight:700;font-size:12px;text-align:center;text-decoration:none;">READ ZERO CORTISOL BOOK (AMAZON) →</a>' +
     '</div>'
   ) : (
-    '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">DIAGNOSI METABOLICA, CORTISOLO &amp; ORMONALE • JOE FENIX METHOD</div>' +
-    '<div style="margin-bottom:8px;">• <strong>Metabolismo &amp; Ripartizione Build · Protect · Fuel:</strong> BMR <strong>' + bmr + ' kcal</strong> | TDEE <strong>' + tdee + ' kcal</strong> | Target Operativo: <strong>' + targetKcal + ' kcal/giorno</strong> (' + prot + 'g Proteine · ' + fat + 'g Grassi · ' + carb + 'g Carboidrati · ' + water + 'L Acqua).</div>' +
+    '<div style="color:#e6b85c;font-weight:800;font-size:12px;margin-bottom:8px;text-transform:uppercase;">DIAGNOSI BIOMETRICA, CORTISOLO &amp; ORMONALE</div>' +
+    '<div style="margin-bottom:8px;padding:10px;background:#15161e;border-left:3px solid var(--gold);border-radius:6px;line-height:1.5;">' + empIt + '</div>' +
+    '<div style="margin-bottom:8px;">• <strong>Metabolismo &amp; Ripartizione Build · Protect · Fuel:</strong> BMR <strong>' + bmr + ' kcal</strong> • Target Giornaliero <strong>' + targetKcal + ' kcal</strong> (BMI ' + bmi + ') → <strong>' + prot + 'g</strong> Proteine · <strong>' + carb + 'g</strong> Carboidrati basso IG · <strong>' + fat + 'g</strong> Grassi nobili · <strong>' + water + ' L</strong> Acqua.</div>' +
+    '<div style="margin-bottom:8px;padding:10px;background:#14141a;border-left:3px solid #ff5500;border-radius:6px;">• <strong>Diagnosi Curva del Cortisolo:</strong> ' + cortDiagIt + '</div>' +
     '<div style="margin-bottom:8px;">• <strong>Ossido Nitrico (NO), Vitalità Intima &amp; Picco GH Notturno:</strong> Esegui 3 Sospiri Fisiologici di scarico (60 sec) per spegnere il cortisolo che blocca l\'enzima endoteliale eNOS; stop zuccheri 3h prima dello sforzo per massimizzare l\'Ossido Nitrico (perfusione vascolare, forza muscolare e vitalità intima naturale); chiudi la cena entro le <strong>' + ghStop + '</strong> (3,5h prima di dormire alle ' + sleep + ') per sbloccare il rilascio notturno di Ormone della Crescita (GH).</div>' +
-
-    
-    '<div style="margin-bottom:10px;padding:10px;background:#14141a;border-left:3px solid #2ecc71;border-radius:6px;">• <strong>Protocollo Modulare Assegnato — ' + hazrLine + ':</strong> Tutti e 5 i protocolli HAZR (<em>Man, Lady, Apex, Longevity 55+, Teens</em>) regolano prima di tutto il cortisolo abbassandolo o alzandolo secondo la necessità biologica individuale tramite nutrienti adattogeni senza stimolanti, generando <strong>3 benefici chiave</strong>: <strong>1) Riduzione del grasso addominale</strong>, <strong>2) Aumento e mantenimento della massa magra muscolare</strong>, <strong>3) Aumento e mantenimento dell\'energia disponibile</strong>.</div>' +
+    '<div style="margin-bottom:10px;padding:10px;background:#14141a;border-left:3px solid #2ecc71;border-radius:6px;">• <strong>Protocollo Modulare Assegnato (90 Giorni ON + 4° Mese OFF):</strong> ' + hazrLineIt + '</div>' +
+    '<div style="margin-bottom:10px;padding:10px;background:rgba(46,213,115,0.08);border:1px solid rgba(46,213,115,0.35);border-radius:6px;line-height:1.5;">' + act24It + '<br><span style="color:#b8b8c8;font-size:12px;">Vuoi grammature esatte per pasto, Meal Prep in 60 min e calibrazione sulle tue analisi? Sblocca ora il tuo <strong>Dossier Personalizzato da 67 €</strong> qui sotto (scalabile al 100% sul Protocollo HAZR).</span></div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">' +
-      '<a href="' + stripeUrl + '" target="_blank" style="flex:1;min-width:220px;padding:12px 14px;border-radius:8px;background:linear-gradient(135deg,#2ecc71,#23a85b);color:#07130c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">RICEVI IL TUO DOSSIER PDF PERSONALIZZATO (67 €) →</a>' +
-      '<a href="' + cortBookUrl + '" target="_blank" style="flex:1;min-width:200px;padding:12px 14px;border-radius:8px;background:#1f1f28;border:1px solid #e6b85c;color:#e6b85c;font-weight:800;text-decoration:none;text-align:center;font-size:12.5px;">LIBRO: CORTISOLO ZERO (AMAZON) →</a>' +
+      '<a href="' + stripeUrl + '" target="_blank" style="flex:1;min-width:220px;padding:12px 14px;border-radius:8px;background:linear-gradient(135deg,#e5b869,#c9963e);color:#0b0b0e;font-weight:800;font-size:12px;text-align:center;text-decoration:none;">OTTIENI DOSSIER SU MISURA 67 € (SCALABILI AL 100%) →</a>' +
+      '<a href="' + cortBookUrl + '" target="_blank" style="flex:1;min-width:200px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);color:#fff;font-weight:700;font-size:12px;text-align:center;text-decoration:none;">LEGGI IL LIBRO ZERO CORTISOL (AMAZON) →</a>' +
     '</div>'
   );
 }
+
 
 
 </script>
