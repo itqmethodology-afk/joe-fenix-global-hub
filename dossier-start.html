@@ -8,20 +8,13 @@
     :root { --bg:#0b0b0e; --card:#141419; --border:#26262f; --gold:#e5b869; --green:#2ecc71; --text:#f4f4f6; --muted:#9a9aa6; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:740px; margin:0 auto; padding:32px 20px 60px; }
-    .box { background:var(--card); border:1px solid var(--border); border-top:3px solid var(--gold); border-radius:14px; padding:26px; }
+    .wrap { max-width:780px; margin:0 auto; padding:28px 16px 60px; }
+    .box { background:var(--card); border:1px solid var(--border); border-top:3px solid var(--gold); border-radius:14px; padding:24px 20px; }
     .badge { display:inline-block; background:rgba(46,204,113,0.14); border:1px solid rgba(46,204,113,0.4); color:var(--green); font-size:11px; font-weight:800; padding:5px 12px; border-radius:999px; letter-spacing:1px; margin-bottom:12px; }
-    h1 { margin:0 0 10px; font-size:24px; line-height:1.25; }
-    .sub { color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 22px; }
-    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
-    @media(max-width:600px){ .grid2 { grid-template-columns:1fr; } }
-    label { display:block; font-size:12px; font-weight:700; color:#dcdce6; margin-bottom:6px; }
-    input, select, textarea { width:100%; background:#0e0e13; border:1px solid var(--border); border-radius:8px; padding:11px 12px; color:#fff; font-size:14px; font-family:inherit; }
-    textarea { min-height:86px; resize:vertical; }
-    .chk { display:flex; align-items:flex-start; gap:10px; background:#0e0e13; border:1px solid var(--border); border-radius:8px; padding:12px; margin:16px 0; font-size:13px; line-height:1.45; color:#d0d0dc; cursor:pointer; }
-    .chk input { width:auto; margin-top:3px; }
-    .btn { width:100%; background:linear-gradient(135deg,var(--gold),#c9963e); color:#0b0b0e; border:none; border-radius:10px; padding:15px; font-size:15px; font-weight:800; cursor:pointer; letter-spacing:0.4px; }
-    #confirmBox { display:none; margin-top:20px; background:rgba(46,204,113,0.08); border:1px solid rgba(46,204,113,0.45); border-radius:10px; padding:18px; }
+    h1 { margin:0 0 10px; font-size:23px; line-height:1.25; }
+    .sub { color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 18px; }
+    .frame-wrap { background:#ffffff; border-radius:10px; overflow:hidden; border:1px solid var(--gold); }
+    iframe { width:100%; height:1520px; border:none; display:block; }
   </style>
 </head>
 <body>
@@ -29,90 +22,14 @@
     <div class="box">
       <div class="badge">✓ PAGAMENTO CONFERMATO • CREDITO 67 € ATTIVO</div>
       <h1>Compila la tua Scheda di Telemetria per il Dossier Bioenergetico</h1>
-      <p class="sub">Inserisci i tuoi parametri reali già validati dal tuo medico curante. Il nostro motore concettuale elaborerà il tuo Dossier PDF su misura (grammature <em>Build · Protect · Fuel</em>, <em>Meal Prep</em> settimanale, Sospiro Fisiologico e finestra Ossido Nitrico / GH).</p>
+      <p class="sub">Inserisci qui sotto i tuoi parametri reali già validati dal tuo medico curante. Riceverai automaticamente il tuo <strong>Dossier Bioenergetico PDF</strong> su misura all'indirizzo email indicato (grammature <em>Build · Protect · Fuel</em>, <em>Meal Prep</em> settimanale, Sospiro Fisiologico, Ossido Nitrico / Ghiandola Pineale &amp; Picco GH).</p>
 
-      <form id="dossierForm" onsubmit="sendDossier(event)">
-        <div class="grid2">
-          <div>
-            <label>Nome e Cognome *</label>
-            <input type="text" id="f_nome" required placeholder="Es. Marco Rossi">
-          </div>
-          <div>
-            <label>Email dove ricevere il Dossier PDF *</label>
-            <input type="email" id="f_email" required placeholder="nome@email.it">
-          </div>
-        </div>
-
-        <div class="grid2">
-          <div>
-            <label>Età e Sesso Biologico *</label>
-            <input type="text" id="f_eta" required placeholder="Es. 42 anni, Uomo">
-          </div>
-          <div>
-            <label>Peso (kg) e Altezza (cm) *</label>
-            <input type="text" id="f_peso" required placeholder="Es. 84 kg, 178 cm">
-          </div>
-        </div>
-
-        <div class="grid2">
-          <div>
-            <label>Orario Sveglia / Cena / Sonno *</label>
-            <input type="text" id="f_orari" required placeholder="Es. Sveglia 06:30, Cena 20:00, Sonno 23:30">
-          </div>
-          <div>
-            <label>Obiettivo Prioritario *</label>
-            <select id="f_ob">
-              <option value="Riduzione grasso addominale + Energia pulita">Riduzione grasso addominale + Energia pulita</option>
-              <option value="Aumento massa magra + Forza fisica">Aumento massa magra + Forza fisica</option>
-              <option value="Stop Cortisolo + Recupero e Sonno profondo">Stop Cortisolo + Recupero e Sonno profondo</option>
-              <option value="Vitalità intima, Perfusione NO + Longevità">Vitalità intima, Perfusione NO + Longevità</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="margin-bottom:14px;">
-          <label>Esami recenti, intolleranze, allergie o note validate dal medico curante *</label>
-          <textarea id="f_note" required placeholder="Indica eventuali intolleranze alimentari, farmaci assunti, valori ematici rilevanti (glicemia, tiroide, vitamina D, ecc.) o preferenze alimentari."></textarea>
-        </div>
-
-        <label class="chk">
-          <input type="checkbox" required>
-          <span>Confermo che i parametri inseriti corrispondono al mio quadro reale già validato dal mio medico curante in fase di ingresso e autorizzo l'elaborazione del mio Dossier Bioenergetico personalizzato.</span>
-        </label>
-
-        <button type="submit" class="btn">INVIA I DATI E AVVIA L'ELABORAZIONE DEL MIO DOSSIER →</button>
-      </form>
-
-      <div id="confirmBox">
-        <div style="font-weight:800;color:var(--green);margin-bottom:8px;">✓ SCHEDA PRONTA PER L'INVIO A joefenixmethod@gmail.com</div>
-        <p style="font-size:13px;color:#e5e5ef;margin:0 0 10px;line-height:1.5;">Se la tua app email non si è aperta automaticamente, copia il riepilogo qui sotto e invialo a <strong>joefenixmethod@gmail.com</strong>:</p>
-        <textarea id="summaryText" readonly style="min-height:135px;font-size:12.5px;margin-bottom:10px;"></textarea>
-        <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('summaryText').value);this.innerText='✓ COPIATO NEGLI APPUNTI!';" style="background:#2ecc71;color:#07130c;border:none;border-radius:8px;padding:10px 14px;font-weight:800;font-size:12.5px;cursor:pointer;">COPIA RIEPILOGO SCHEDA</button>
+      <div class="frame-wrap">
+        <iframe src="https://google.com">Caricamento modulo in corso…</iframe>
       </div>
     </div>
   </div>
-
-  <script>
-    function sendDossier(e) {
-      e.preventDefault();
-      const body =
-        "NUOVO DOSSIER BIOENERGETICO (67€ PAGATO)\n" +
-        "----------------------------------------\n" +
-        "Nome e Cognome: " + document.getElementById('f_nome').value + "\n" +
-        "Email Consegna PDF: " + document.getElementById('f_email').value + "\n" +
-        "Età e Sesso: " + document.getElementById('f_eta').value + "\n" +
-        "Peso e Altezza: " + document.getElementById('f_peso').value + "\n" +
-        "Orari Circadiani: " + document.getElementById('f_orari').value + "\n" +
-        "Obiettivo Prioritario: " + document.getElementById('f_ob').value + "\n" +
-        "Dati Clinici Validati dal Medico: " + document.getElementById('f_note').value + "\n" +
-        "Conferma Validazione Medica: SI\n";
-      document.getElementById('summaryText').value = body;
-      document.getElementById('confirmBox').style.display = 'block';
-                 window.location.href = "mailto:joefenixmethod@gmail.com?subject=" +
-        encodeURIComponent("NUOVO DOSSIER 67€ — " + document.getElementById('f_nome').value) +
-        "&body=" + encodeURIComponent(body);
- }
-  </script>
 </body>
 </html>
+
 
